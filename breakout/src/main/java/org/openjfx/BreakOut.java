@@ -33,9 +33,38 @@ public class BreakOut extends Application {
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
     private int score = 0;
+    private int currentLevel = 1; //ajout attribut pour stocker niveau dans lequel on se trouve
 
+    private boolean stageCleared(){ //vérifie si le niveau est réussi
+        for(int i =0; i<brickRows; i++){
+            for(int j = 0; j<brickCols; j++){
+                if(bricks[i][j]){
+                    return false; //s'il reste des briques, on return false
+                }
+            }
+        }
+        return true; //si toutes les briques sont détruites on return true
+    }
 
+    private void nextLevel(){ //méthode pour passer au niveau suivant
+        currentLevel++;
 
+        resetBricks(); //on réaffiche les briques
+        ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
+        ballYSpeed += currentLevel;
+
+        ballXPos = width / 2; //reset position de la balle
+        ballYPos = width / 2;
+    }
+
+    private void resetBricks(){ //méthode pour reset le tableau de briques
+        bricks = new boolean[brickRows][brickCols]; //on crée un nouveau tableau de briques
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                bricks[i][j] = true; // Toutes les briques sont présentes au début de chaque niveau
+            }
+        }
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -102,6 +131,10 @@ public class BreakOut extends Application {
                         }
                     }
                 }
+            }
+
+            if(stageCleared()){
+                nextLevel();
             }
             
             if (ballXPos <= 0 || ballXPos >= width - ballSize) {
