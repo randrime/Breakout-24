@@ -32,7 +32,8 @@ public class BreakOut extends Application {
     private final double brickWidth = 80;
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
-    private int score = 0;
+    private Score score;
+    
 
 
 
@@ -40,6 +41,7 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+        
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -58,6 +60,7 @@ public class BreakOut extends Application {
         
         stage.show();
         tl.play();
+        this.score = new Score(); 
     }
 
     private void run(GraphicsContext gc) {
@@ -98,11 +101,17 @@ public class BreakOut extends Application {
             
                             ballYSpeed = -ballYSpeed; 
                             bricks[i][j] = false; 
-                            score += 10; 
+                            score.incrementScore(10);
                         }
                     }
                 }
             }
+
+            //code pour le score 
+            gc.setFill(Color.WHITE);
+            gc.setFont(Font.font(20));
+            gc.fillText("Score: " + score.getCurrentScore() + " High Score: " + score.getHighScore(), 10, 30);
+
             
             if (ballXPos <= 0 || ballXPos >= width - ballSize) {
                 ballXSpeed = -ballXSpeed; // Rebond horizontal
@@ -130,7 +139,7 @@ public class BreakOut extends Application {
                             bricks[i][j] = true; // Toutes les briques sont présentes au début
                         }
                     }
-                    score = 0;
+                    score.resetScore(); 
                 }
 
 		} else {
