@@ -8,7 +8,7 @@ header {
     padding-top : 5px;
     font-family : "Cambria";
 }
-
+  
 header img {
     width : 200px;
     margin-top : 10px;
@@ -86,7 +86,6 @@ body {
     text-align : center;
     justify-content : center;
     align-items : center;
-    
 }
   
 #contenu p {
@@ -136,4 +135,41 @@ body {
 figcaption {
     color : lightgrey;
     font-style : italic;
+}
+  
+#sections {
+    text-align : center;
+    justify-content : center;
+    align-items : center;
+}
+  
+#sections un {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+}
+  
+#sections un li {
+    width: 40%;
+    margin: 15px;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  
+#sections un li a {
+    color: blue;
+    text-decoration: none;
+    margin-left : 5px;
+    margin-right : 5px;
+}
+  
+#sections un li img {
+    max-width: 100%;
+    margin-right : 10px;
 }
