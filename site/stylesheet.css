@@ -168,6 +168,10 @@ figcaption {
     margin-left : 5px;
     margin-right : 5px;
 }
+
+#sections un li a:hover {
+    text-decoration: underline;
+}
   
 #sections un li img {
     max-width: 100%;

@@ -11,17 +11,18 @@
         <img src="https://i.ibb.co/4MVTZbK/Cassse-Briique-logo.jpg">
         <ul id="menu">
             <a href = "index.html"><li>Accueil</li></a>
-            <a href = "telechargement.html"><li id="actuel">Téléchargement</li></a>
+            <a href = "telechargement.php"><li id="actuel">Téléchargement</li></a>
             <a href = "progression.html"><li>Progression</li></a>
             <a href = "equipe.html"><li>Équipe</li></a>
         </ul>
     </center>
 </header>
-  
+
 <body>
     <br>
     <div id="contenu">
         <h1>Téléchargement :</h1>
+        <a href="https://moule.informatique.u-paris.fr/longd/projet-pro-casse-brique-2024-25"><h3>Lien du projet</h3></a>
         <div id="sections">
             <un>
             <?php
