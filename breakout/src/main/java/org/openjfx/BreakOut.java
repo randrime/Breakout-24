@@ -73,7 +73,7 @@ public class BreakOut extends Application {
         
 
 		if(gameStarted) {
-            gc.fillText("Score: " + score, width/2, height/2);
+            gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
 			ballXPos+=ballXSpeed;
 			ballYPos+=ballYSpeed;
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
@@ -109,8 +109,8 @@ public class BreakOut extends Application {
 
             //code pour le score 
             gc.setFill(Color.WHITE);
-            gc.setFont(Font.font(20));
-            gc.fillText("Score: " + score.getCurrentScore() + " High Score: " + score.getHighScore(), 10, 30);
+            gc.setFont(Font.font(25));
+            gc.fillText(" High Score: " + score.getHighScore(),100 , 50);
 
             
             if (ballXPos <= 0 || ballXPos >= width - ballSize) {
