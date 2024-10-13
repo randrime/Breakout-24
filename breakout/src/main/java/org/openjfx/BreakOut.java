@@ -21,10 +21,11 @@ public class BreakOut extends Application {
     private int racketHeight = 10;
     private double racketXPos = width / 2.;
 	private double racketYPos = height - 40;
+    private int racketSpeed = 3;
     private double ballXPos = width / 2; // ball at the center at game start
     private double ballYPos = height / 2;
-    private int ballYSpeed = 1;
-	private int ballXSpeed = 1;
+    private double ballYSpeed = 1.0;
+	private double ballXSpeed = 1.0;
     private int ballSize = 10;    
     private boolean gameStarted = false;
     private final int brickRows = 5;
@@ -36,7 +37,36 @@ public class BreakOut extends Application {
     
 
 
+    private boolean stageCleared(){ //vérifie si le niveau est réussi
+        for(int i =0; i<brickRows; i++){
+            for(int j = 0; j<brickCols; j++){
+                if(bricks[i][j]){
+                    return false; //s'il reste des briques, on return false
+                }
+            }
+        }
+        return true; //si toutes les briques sont détruites on return true
+    }
 
+    private void nextLevel(){ //méthode pour passer au niveau suivant
+        currentLevel++;
+
+        resetBricks(); //on réaffiche les briques
+        ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
+        ballYSpeed += currentLevel;
+
+        ballXPos = width / 2; //reset position de la balle
+        ballYPos = width / 2;
+    }
+
+    private void resetBricks(){ //méthode pour reset le tableau de briques
+        bricks = new boolean[brickRows][brickCols]; //on crée un nouveau tableau de briques
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                bricks[i][j] = true; // Toutes les briques sont présentes au début de chaque niveau
+            }
+        }
+    }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -45,25 +75,67 @@ public class BreakOut extends Application {
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-		tl.setCycleCount(Timeline.INDEFINITE);
-		canvas.setOnMouseMoved(e ->  racketXPos  = e.getX());
-		canvas.setOnMouseClicked(e ->  gameStarted = true);
+        tl.setCycleCount(Timeline.INDEFINITE);
+
+        // Détecter les touches pressées
+        Scene scene = new Scene(new StackPane(canvas));
+        scene.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = true;  // La touche gauche est maintenue
+                    break;
+                case RIGHT:
+                    rightPressed = true; // La touche droite est maintenue
+                    break;
+                default:
+                    break;
+            }
+        });
+
+        scene.setOnKeyReleased(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = false; // La touche gauche est relâchée
+                    break;
+                case RIGHT:
+                    rightPressed = false; // La touche droite est relâchée
+                    break;
+                default:
+                    break;
+            }
+        });
+
+        canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
+
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setTitle("Breakout");
-        stage.setScene(new Scene(new StackPane(canvas)));
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true; // Toutes les briques sont présentes au début
-            }
-        }
-        
+        stage.setScene(scene);
+
+        resetBricks();
+
         stage.show();
         tl.play();
         this.score = new Score(); 
     }
 
+
+
     private void run(GraphicsContext gc) {
+
+        if (leftPressed) {
+            racketXPos -= racketSpeed; // Déplacement fluide vers la gauche
+            if (racketXPos - racketWidth / 2 < 0) {
+                racketXPos = racketWidth / 2; // Limite à gauche
+            }
+        }
+        if (rightPressed) {
+            racketXPos += racketSpeed; // Déplacement fluide vers la droite
+            if (racketXPos + racketWidth / 2 > width) {
+                racketXPos = width - racketWidth / 2; // Limite à droite
+            }
+        }
+
         // black background: TODO add better graphics using layers.
 		gc.setFill(Color.BLACK); 
 		gc.fillRect(0, 0, width, height);
@@ -98,7 +170,7 @@ public class BreakOut extends Application {
                             ballXPos <= brickX + brickWidth &&
                             ballYPos + ballSize >= brickY &&
                             ballYPos <= brickY + brickHeight) {
-            
+                            
                             ballYSpeed = -ballYSpeed; 
                             bricks[i][j] = false; 
                             score.incrementScore(10);

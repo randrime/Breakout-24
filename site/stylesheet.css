@@ -1,0 +1,179 @@
+header {
+    background-color: black;
+    background-image : url("https://i.pinimg.com/originals/f2/8b/62/f28b62e3c73e0991d51e6c0dcb412360.gif");
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size: cover;
+    border-radius : 10px;
+    padding-top : 5px;
+    font-family : "Cambria";
+}
+  
+header img {
+    width : 200px;
+    margin-top : 10px;
+    margin-bottom : 10px;
+    border-radius : 15px;
+}
+  
+#menu {
+    background-color : darkgrey;
+    list-style-type : none;
+    margin : 0;
+    padding : 0;
+    display : flex;
+    justify-content : space-around;
+    align-items : stretch;
+    border-bottom-left-radius : 10px;
+    border-bottom-right-radius : 10px;
+    border-top : 3px solid lightgrey;
+}
+  
+#menu li {
+    font-size : 25px;
+    flex-grow : 1;
+    text-align : center;
+    display : flex;
+    justify-content : center;
+    align-items : center;
+    padding : 20px 0;
+    box-sizing : border-box;
+    border-bottom-right-radius : 10px;
+    border-bottom-left-radius : 10px;
+    border : 2px solid transparent;
+}
+  
+#menu li:hover {
+    background-color : gray;
+    text-decoration : underline;
+    font-weight : bold;
+    border-color : black;
+}
+  
+#menu a {
+    color : black;
+    text-decoration : none;
+    display : block;
+    width : 100%;
+    height : 100%;
+    box-sizing : border-box;
+}
+  
+#actuel {
+    background-color : lightgrey;
+    font-weight : normal;
+    font-style : italic;
+    border : 2px solid transparent;
+}
+  
+#actuel:hover {
+    background-color : lightgrey;
+    font-weight : normal;
+    text-decoration : none;
+    border : 2px solid transparent;
+}
+  
+body {
+    background-color : black;
+    background-image : url("https://mir-s3-cdn-cf.behance.net/project_modules/disp/d6905d117095069.606f10e990d25.gif");
+    background-repeat : no-repeat;
+    background-position: center;
+    background-size: cover;
+    color : white;
+}
+  
+#contenu {
+    text-align : center;
+    justify-content : center;
+    align-items : center;
+}
+  
+#contenu p {
+    font-size : 20px;
+}
+  
+#contenu ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+}
+  
+#contenu ul li {
+    width: 30%;
+    margin: 15px;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+  
+#contenu ul li img {
+    max-width: 100%;
+    border-radius: 100px;
+    margin-right : 10px;
+}
+  
+#contenu ul li a {
+    color: blue;
+    text-decoration: none;
+    margin-left : 5px;
+    margin-right : 5px;
+}
+  
+#contenu ul li a:hover {
+    text-decoration: underline;
+}
+  
+#screen {
+    width : 600px;
+}
+  
+figcaption {
+    color : lightgrey;
+    font-style : italic;
+}
+  
+#sections {
+    text-align : center;
+    justify-content : center;
+    align-items : center;
+}
+  
+#sections un {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+}
+  
+#sections un li {
+    width: 40%;
+    margin: 15px;
+    text-align: center;
+    box-sizing: border-box;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  
+#sections un li a {
+    color: blue;
+    text-decoration: none;
+    margin-left : 5px;
+    margin-right : 5px;
+}
+
+#sections un li a:hover {
+    text-decoration: underline;
+}
+  
+#sections un li img {
+    max-width: 100%;
+    margin-right : 10px;
+}
