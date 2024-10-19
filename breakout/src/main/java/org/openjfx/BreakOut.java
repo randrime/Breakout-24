@@ -49,6 +49,7 @@ public class BreakOut extends Application {
     }
 
     private void nextLevel(){ //méthode pour passer au niveau suivant
+        racketDash = 3;
         currentLevel++;
 
         resetBricks(); //on réaffiche les briques
@@ -114,6 +115,9 @@ public class BreakOut extends Application {
 
         resetBricks();
 
+        // Création d'une scène pour le menu
+        Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
+        stage.setScene(sceneMenu);
         stage.show();
         tl.play();
         this.score = new Score(); 
@@ -133,6 +137,38 @@ public class BreakOut extends Application {
             racketXPos += racketSpeed; // Déplacement fluide vers la droite
             if (racketXPos + racketWidth / 2 > width) {
                 racketXPos = width - racketWidth / 2; // Limite à droite
+            }
+        }
+        if (spacePressed) {
+            if (racketDash>0) {
+                if(!dashInUse && !dashCooldown) {
+                    spacePressed = false;
+                    dashInUse = true;
+                    racketDash--;
+                    racketSpeed+=3;
+                    racketColor = Color.GREEN;
+                    Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                        racketSpeed -= 3;  // Rétablir la vitesse normale après 5 secondes
+                        racketColor = Color.BLUE;
+                        dashInUse = false;
+                        dashCooldown = true;
+                        dashCooldownaux = true;
+                    }));
+                    timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                    timeline.play();
+                }
+            }
+        }
+        if (dashCooldown) {
+            if(dashCooldownaux) {
+                dashCooldownaux = false;
+                racketColor = Color.RED;
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(15), event -> {
+                    dashCooldown = false;
+                    racketColor = Color.BLUE;
+                }));
+                timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                timeline.play();
             }
         }
 
@@ -221,7 +257,8 @@ public class BreakOut extends Application {
 			ballXPos = width / 2;
 			ballYPos = height / 2;
 		}
-		
+
+        gc.setFill(racketColor);
 		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
 	}
 
