@@ -38,6 +38,9 @@ public class BreakOut extends Application {
     private boolean leftPressed = false;
     private boolean rightPressed = false;
     private boolean spacePressed = false;
+    private boolean dashInUse = false;
+    private boolean dashCooldown = false;
+    private boolean dashCooldownaux = false;
     private Color racketColor = Color.BLUE;
 
 
@@ -159,15 +162,33 @@ public class BreakOut extends Application {
             }
         }
         if (spacePressed) {
-            spacePressed = false;
-            racketSpeed+=3;
-            racketColor = Color.GREEN;
-            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
-                racketSpeed -= 3;  // Rétablir la vitesse normale après 5 secondes
-                racketColor = Color.BLUE;
-            }));
-            timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
-            timeline.play();
+            if(!dashInUse && !dashCooldown) {
+                spacePressed = false;
+                dashInUse = true;
+                racketSpeed+=3;
+                racketColor = Color.GREEN;
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                    racketSpeed -= 3;  // Rétablir la vitesse normale après 5 secondes
+                    racketColor = Color.BLUE;
+                    dashInUse = false;
+                    dashCooldown = true;
+                    dashCooldownaux = true;
+                }));
+                timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                timeline.play();
+            }
+        }
+        if (dashCooldown) {
+            if(dashCooldownaux) {
+                dashCooldownaux = false;
+                racketColor = Color.RED;
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(15), event -> {
+                    dashCooldown = false;
+                    racketColor = Color.BLUE;
+                }));
+                timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                timeline.play();
+            }
         }
 
         // black background: TODO add better graphics using layers.
