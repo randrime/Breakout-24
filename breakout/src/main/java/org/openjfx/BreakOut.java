@@ -37,6 +37,12 @@ public class BreakOut extends Application {
     private int currentLevel = 1; //ajout attribut pour stocker niveau dans lequel on se trouve
     private boolean leftPressed = false;
     private boolean rightPressed = false;
+    private boolean spacePressed = false;
+    private boolean dashInUse = false;
+    private boolean dashCooldown = false;
+    private boolean dashCooldownaux = false;
+    private Color racketColor = Color.BLUE;
+    private int racketDash = 3;
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -51,6 +57,7 @@ public class BreakOut extends Application {
     }
 
     private void nextLevel(){ //méthode pour passer au niveau suivant
+        racketDash = 3;
         currentLevel++;
 
         resetBricks(); //on réaffiche les briques
@@ -103,6 +110,9 @@ public class BreakOut extends Application {
                     case RIGHT:
                         rightPressed = true; // La touche droite est maintenue
                         break;
+                    case SPACE:
+                        spacePressed = true; // La touche espace est maintenue
+                        break;
                     default:
                         break;
                 }
@@ -116,6 +126,8 @@ public class BreakOut extends Application {
                     case RIGHT:
                         rightPressed = false; // La touche droite est relâchée
                         break;
+                    case SPACE:
+                        spacePressed = false; // La touche espace est relâchée
                     default:
                         break;
                 }
@@ -151,6 +163,38 @@ public class BreakOut extends Application {
                 racketXPos = width - racketWidth / 2; // Limite à droite
             }
         }
+        if (spacePressed) {
+            if (racketDash>0) {
+                if(!dashInUse && !dashCooldown) {
+                    spacePressed = false;
+                    dashInUse = true;
+                    racketDash--;
+                    racketSpeed+=3;
+                    racketColor = Color.GREEN;
+                    Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                        racketSpeed -= 3;  // Rétablir la vitesse normale après 5 secondes
+                        racketColor = Color.BLUE;
+                        dashInUse = false;
+                        dashCooldown = true;
+                        dashCooldownaux = true;
+                    }));
+                    timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                    timeline.play();
+                }
+            }
+        }
+        if (dashCooldown) {
+            if(dashCooldownaux) {
+                dashCooldownaux = false;
+                racketColor = Color.RED;
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(15), event -> {
+                    dashCooldown = false;
+                    racketColor = Color.BLUE;
+                }));
+                timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                timeline.play();
+            }
+        }
 
         // black background: TODO add better graphics using layers.
 		gc.setFill(Color.BLACK); 
@@ -162,6 +206,7 @@ public class BreakOut extends Application {
 
 		if(gameStarted) {
             gc.fillText("Score: " + score, width/2, height/2);
+            gc.fillText("Dash : " + racketDash, width/2, height/2+30);
 			ballXPos+=ballXSpeed;
 			ballYPos+=ballYSpeed;
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
@@ -235,7 +280,8 @@ public class BreakOut extends Application {
 			ballXPos = width / 2;
 			ballYPos = height / 2;
 		}
-		
+
+        gc.setFill(racketColor);
 		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
 	}
 
