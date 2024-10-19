@@ -37,6 +37,7 @@ public class BreakOut extends Application {
     private int currentLevel = 1; //ajout attribut pour stocker niveau dans lequel on se trouve
     private boolean leftPressed = false;
     private boolean rightPressed = false;
+    private boolean spacePressed = false;
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -103,6 +104,9 @@ public class BreakOut extends Application {
                     case RIGHT:
                         rightPressed = true; // La touche droite est maintenue
                         break;
+                    case SPACE:
+                        spacePressed = true; // La touche espace est maintenue
+                        break;
                     default:
                         break;
                 }
@@ -116,6 +120,8 @@ public class BreakOut extends Application {
                     case RIGHT:
                         rightPressed = false; // La touche droite est relâchée
                         break;
+                    case SPACE:
+                        spacePressed = false; // La touche espace est relâchée
                     default:
                         break;
                 }
@@ -150,6 +156,10 @@ public class BreakOut extends Application {
             if (racketXPos + racketWidth / 2 > width) {
                 racketXPos = width - racketWidth / 2; // Limite à droite
             }
+        }
+        if (spacePressed) {
+            spacePressed = false;
+            racketSpeed+=3;
         }
 
         // black background: TODO add better graphics using layers.
