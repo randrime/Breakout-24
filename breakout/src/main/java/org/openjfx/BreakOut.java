@@ -33,16 +33,8 @@ public class BreakOut extends Application {
     private final double brickWidth = 80;
     private final double brickHeight = 20;
     private boolean[][] bricks = new boolean[brickRows][brickCols];
-    private int score = 0;
-    private int currentLevel = 1; //ajout attribut pour stocker niveau dans lequel on se trouve
-    private boolean leftPressed = false;
-    private boolean rightPressed = false;
-    private boolean spacePressed = false;
-    private boolean dashInUse = false;
-    private boolean dashCooldown = false;
-    private boolean dashCooldownaux = false;
-    private Color racketColor = Color.BLUE;
-    private int racketDash = 3;
+    private Score score;
+    
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -80,71 +72,55 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        // Création du menu
-        MenuPrincipal menu = new MenuPrincipal();
+        
+        Canvas canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        tl.setCycleCount(Timeline.INDEFINITE);
+
+        // Détecter les touches pressées
+        Scene scene = new Scene(new StackPane(canvas));
+        scene.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = true;  // La touche gauche est maintenue
+                    break;
+                case RIGHT:
+                    rightPressed = true; // La touche droite est maintenue
+                    break;
+                default:
+                    break;
+            }
+        });
+
+        scene.setOnKeyReleased(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = false; // La touche gauche est relâchée
+                    break;
+                case RIGHT:
+                    rightPressed = false; // La touche droite est relâchée
+                    break;
+                default:
+                    break;
+            }
+        });
+
+        canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
+
+        stage.setWidth(width);
+        stage.setHeight(height);
+        stage.setTitle("Breakout");
+        stage.setScene(scene);
+
+        resetBricks();
 
         // Création d'une scène pour le menu
         Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
         stage.setScene(sceneMenu);
         stage.show();
-
-        // Ajout du event handler pour quitter le jeu
-        menu.getBoutonQuitter().setOnAction(e -> {
-            System.exit(0); // Exit the JVM
-        });
-
-        // Ajout du event handler pour commencer le jeu
-        menu.getBoutonJouer().setOnAction(event -> { 
-            Canvas canvas = new Canvas(width, height);
-            GraphicsContext gc = canvas.getGraphicsContext2D();
-            Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-            tl.setCycleCount(Timeline.INDEFINITE);
-
-            // Détecter les touches pressées
-            Scene scene = new Scene(new StackPane(canvas));
-            scene.setOnKeyPressed(e -> {
-                switch (e.getCode()) {
-                    case LEFT:
-                        leftPressed = true;  // La touche gauche est maintenue
-                        break;
-                    case RIGHT:
-                        rightPressed = true; // La touche droite est maintenue
-                        break;
-                    case SPACE:
-                        spacePressed = true; // La touche espace est maintenue
-                        break;
-                    default:
-                        break;
-                }
-            });
-
-            scene.setOnKeyReleased(e -> {
-                switch (e.getCode()) {
-                    case LEFT:
-                        leftPressed = false; // La touche gauche est relâchée
-                        break;
-                    case RIGHT:
-                        rightPressed = false; // La touche droite est relâchée
-                        break;
-                    case SPACE:
-                        spacePressed = false; // La touche espace est relâchée
-                    default:
-                        break;
-                }
-            });
-
-            canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
-
-            stage.setWidth(width);
-            stage.setHeight(height);
-            stage.setTitle("Breakout");
-            stage.setScene(scene);
-
-            resetBricks();
-
-            stage.show();
-            tl.play();
-        });
+        tl.play();
+        this.score = new Score(); 
     }
 
 
@@ -205,8 +181,7 @@ public class BreakOut extends Application {
         
 
 		if(gameStarted) {
-            gc.fillText("Score: " + score, width/2, height/2);
-            gc.fillText("Dash : " + racketDash, width/2, height/2+30);
+            gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
 			ballXPos+=ballXSpeed;
 			ballYPos+=ballYSpeed;
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
@@ -234,15 +209,17 @@ public class BreakOut extends Application {
                             
                             ballYSpeed = -ballYSpeed; 
                             bricks[i][j] = false; 
-                            score += 10; 
+                            score.incrementScore(10);
                         }
                     }
                 }
             }
 
-            if(stageCleared()){
-                nextLevel();
-            }
+            //code pour le score 
+            gc.setFill(Color.WHITE);
+            gc.setFont(Font.font(25));
+            gc.fillText(" High Score: " + score.getHighScore(),100 , 50);
+
             
             if (ballXPos <= 0 || ballXPos >= width - ballSize) {
                 ballXSpeed = -ballXSpeed; // Rebond horizontal
@@ -270,7 +247,7 @@ public class BreakOut extends Application {
                             bricks[i][j] = true; // Toutes les briques sont présentes au début
                         }
                     }
-                    score = 0;
+                    score.resetScore(); 
                 }
 
 		} else {
