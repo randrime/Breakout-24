@@ -38,6 +38,7 @@ public class BreakOut extends Application {
     private boolean leftPressed = false;
     private boolean rightPressed = false;
     private boolean spacePressed = false;
+    private Color racketColor = Color.BLUE;
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -160,6 +161,13 @@ public class BreakOut extends Application {
         if (spacePressed) {
             spacePressed = false;
             racketSpeed+=3;
+            racketColor = Color.GREEN;
+            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                racketSpeed -= 3;  // Rétablir la vitesse normale après 5 secondes
+                racketColor = Color.BLUE;
+            }));
+            timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+            timeline.play();
         }
 
         // black background: TODO add better graphics using layers.
@@ -245,7 +253,8 @@ public class BreakOut extends Application {
 			ballXPos = width / 2;
 			ballYPos = height / 2;
 		}
-		
+
+        gc.setFill(racketColor);
 		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
 	}
 
