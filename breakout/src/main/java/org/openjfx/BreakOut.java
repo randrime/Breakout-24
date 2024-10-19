@@ -73,50 +73,66 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        Canvas canvas = new Canvas(width, height);
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-        tl.setCycleCount(Timeline.INDEFINITE);
+        // Création du menu
+        MenuPrincipal menu = new MenuPrincipal();
 
-        // Détecter les touches pressées
-        Scene scene = new Scene(new StackPane(canvas));
-        scene.setOnKeyPressed(e -> {
-            switch (e.getCode()) {
-                case LEFT:
-                    leftPressed = true;  // La touche gauche est maintenue
-                    break;
-                case RIGHT:
-                    rightPressed = true; // La touche droite est maintenue
-                    break;
-                default:
-                    break;
-            }
-        });
-
-        scene.setOnKeyReleased(e -> {
-            switch (e.getCode()) {
-                case LEFT:
-                    leftPressed = false; // La touche gauche est relâchée
-                    break;
-                case RIGHT:
-                    rightPressed = false; // La touche droite est relâchée
-                    break;
-                default:
-                    break;
-            }
-        });
-
-        canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
-
-        stage.setWidth(width);
-        stage.setHeight(height);
-        stage.setTitle("Breakout");
-        stage.setScene(scene);
-
-        resetBricks();
-
+        // Création d'une scène pour le menu
+        Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
+        stage.setScene(sceneMenu);
         stage.show();
-        tl.play();
+
+        // Ajout du event handler pour quitter le jeu
+        menu.getBoutonQuitter().setOnAction(e -> {
+            System.exit(0); // Exit the JVM
+        });
+
+        // Ajout du event handler pour commencer le jeu
+        menu.getBoutonJouer().setOnAction(event -> { 
+            Canvas canvas = new Canvas(width, height);
+            GraphicsContext gc = canvas.getGraphicsContext2D();
+            Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+            tl.setCycleCount(Timeline.INDEFINITE);
+
+            // Détecter les touches pressées
+            Scene scene = new Scene(new StackPane(canvas));
+            scene.setOnKeyPressed(e -> {
+                switch (e.getCode()) {
+                    case LEFT:
+                        leftPressed = true;  // La touche gauche est maintenue
+                        break;
+                    case RIGHT:
+                        rightPressed = true; // La touche droite est maintenue
+                        break;
+                    default:
+                        break;
+                }
+            });
+
+            scene.setOnKeyReleased(e -> {
+                switch (e.getCode()) {
+                    case LEFT:
+                        leftPressed = false; // La touche gauche est relâchée
+                        break;
+                    case RIGHT:
+                        rightPressed = false; // La touche droite est relâchée
+                        break;
+                    default:
+                        break;
+                }
+            });
+
+            canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
+
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.setTitle("Breakout");
+            stage.setScene(scene);
+
+            resetBricks();
+
+            stage.show();
+            tl.play();
+        });
     }
 
 
