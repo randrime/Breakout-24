@@ -18,7 +18,7 @@ public class BreakOut extends Application {
     private static final int width = 1024;
 	private static final int height = 768;
     private int racketWidth = 50;
-    private int racketHeight = 10;
+    private int racketHeight = 20;
     private double racketXPos = width / 2.;
 	private double racketYPos = height - 40;
     private int racketSpeed = 3;
@@ -285,6 +285,7 @@ public class BreakOut extends Application {
                 ballXPos <= racketXPos + racketWidth / 2) {
     
                 ballYSpeed = -ballYSpeed; // Rebond de la balle
+                ballYPos = racketYPos - racketHeight / 2 - ballSize;
             }
             if (ballYPos > racketYPos)
                 {
