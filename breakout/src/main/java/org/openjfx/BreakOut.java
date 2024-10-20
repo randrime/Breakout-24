@@ -18,7 +18,7 @@ public class BreakOut extends Application {
     private static final int width = 1024;
 	private static final int height = 768;
     private int racketWidth = 50;
-    private int racketHeight = 10;
+    private int racketHeight = 20;
     private double racketXPos = width / 2.;
 	private double racketYPos = height - 40;
     private double ballXPos = width / 2; // ball at the center at game start
@@ -87,12 +87,21 @@ public class BreakOut extends Application {
                             ballXPos <= brickX + brickWidth &&
                             ballYPos + ballSize >= brickY &&
                             ballYPos <= brickY + brickHeight) {
-                                
-                                if(bricks[i][j].resistance>0 && bricks[i][j].resistance==0){ // si negative elle ne se casse jamais
+
+                                // resistance de la brique
+                                if(bricks[i][j].color == Color.WHITE || bricks[i][j].resistance==0 ){ //si blanche elle va ce casser
                                     bricks[i][j].exist = false; 
                                 }
     
-                                else{ bricks[i][j].resistance-=1; } // diminuer la resistance de la bricks
+                                else{ 
+                                    bricks[i][j].resistance-=1; 
+                                    if(bricks[i][j].color == Color.VIOLET){
+                                        bricks[i][j].color = Color.BLUE;
+                                    }
+                                    else if(bricks[i][j].color == Color.BLUE){
+                                        bricks[i][j].color = Color.WHITE;
+                                    }
+                                } // diminuer la resistance de la bricks
 
                                 ballYSpeed = -ballYSpeed;
                                 score +=10; 
@@ -114,12 +123,15 @@ public class BreakOut extends Application {
                 gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             }
             // collision raquette
-            if (ballYPos + ballSize >= racketYPos - racketHeight / 2 &&
+           if (ballYPos + ballSize >= racketYPos - racketHeight / 2 &&
                 ballXPos + ballSize >= racketXPos - racketWidth / 2 &&
                 ballXPos <= racketXPos + racketWidth / 2) {
     
                 ballYSpeed = -ballYSpeed; // Rebond de la balle
-            }
+                ballYPos = racketYPos - racketHeight/2 - ballSize;
+                }
+
+
             if (ballYPos > racketYPos)
                 {
                     gameStarted=false;
@@ -145,7 +157,7 @@ public class BreakOut extends Application {
     public void initialBricks(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                int randomColor = (int)(Math.random()*4);
+                int randomColor = (int)(Math.random()*3);
                 Color color;
                 int resistance;
 
@@ -158,10 +170,6 @@ public class BreakOut extends Application {
                         color = Color.VIOLET;
                         resistance = 2; // double resistance
                         break;  
-                    case 3:
-                        color = Color.RED;
-                        resistance = -1; // incassable
-                        break;   
 
                     default:
                         color = Color.WHITE;
