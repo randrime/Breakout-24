@@ -216,16 +216,6 @@ public class BreakOut extends Application {
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
             // collision mur
             miseEnPlaceBrique(gc); // leach : mise en place des brique selon leur couleur;
-            // for (int i = 0; i < brickRows; i++) {
-            //     for (int j = 0; j < brickCols; j++) {
-            //         if (bricks[i][j].exist) {
-            //             double brickX = j * (brickWidth + 5);
-            //             double brickY = i * (brickHeight + 5);
-            //             gc.setFill(Color.BLUE);
-            //             gc.fillRect(brickX, brickY, brickWidth, brickHeight);
-            //         }
-            //     }
-            // }
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     if (bricks[i][j].exist) {
