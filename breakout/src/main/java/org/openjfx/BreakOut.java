@@ -18,7 +18,7 @@ public class BreakOut extends Application {
     private static final int width = 1024;
 	private static final int height = 768;
     private int racketWidth = 50;
-    private int racketHeight = 10;
+    private int racketHeight = 20;
     private double racketXPos = width / 2.;
 	private double racketYPos = height - 40;
     private int racketSpeed = 3;
@@ -32,8 +32,9 @@ public class BreakOut extends Application {
     private final int brickCols = 12;
     private final double brickWidth = 80;
     private final double brickHeight = 20;
-    private boolean[][] bricks = new boolean[brickRows][brickCols];
-    private int currentLevel = 1; //ajout attribut pour stocker niveau dans lequel on se trouve
+    private Bricks[][] bricks = new Bricks[brickRows][brickCols];
+    //ajout attribut pour stocker niveau dans lequel on se trouve
+    private int currentLevel = 1; 
     private boolean leftPressed = false;
     private boolean rightPressed = false;
     private boolean spacePressed = false;
@@ -48,7 +49,7 @@ public class BreakOut extends Application {
     private boolean stageCleared(){ //vérifie si le niveau est réussi
         for(int i =0; i<brickRows; i++){
             for(int j = 0; j<brickCols; j++){
-                if(bricks[i][j]){
+                if(bricks[i][j].exist){
                     return false; //s'il reste des briques, on return false
                 }
             }
@@ -60,7 +61,7 @@ public class BreakOut extends Application {
         racketDash = 3;
         currentLevel++;
 
-        easyLevel(); //on réaffiche les briques
+        initialBricks();; //on réaffiche les briques
         ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
         ballYSpeed += currentLevel;
 
@@ -68,35 +69,18 @@ public class BreakOut extends Application {
         ballYPos = width / 2;
     }
 
-    private void easyLevel(){
-        brickRows = (int)(Math.random()*10)+1;
-        bricks = new boolean[brickRows][brickCols];
+    private void resetBricks(){ //méthode pour reset le tableau de briques
+        bricks = new Bricks[brickRows][brickCols]; //on crée un nouveau tableau de briques
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                int temp = (int)(Math.random()*3) ;
-                if(temp!=0){
-                    bricks[i][j] = true;
-                }   
+                bricks[i][j] = new Bricks(Color.WHITE, 0);
+                bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
             }
         }
     }
 
-    // private void resetBricks(){ //méthode pour reset le tableau de briques
-    //     bricks = new boolean[brickRows][brickCols]; //on crée un nouveau tableau de briques
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             bricks[i][j] = true; // Toutes les briques sont présentes au début de chaque niveau
-    //         }
-    //     }
-    // }
-
     @Override
     public void start(Stage stage) throws Exception {
-
-        // Canvas canvas = new Canvas(width, height);
-        // GraphicsContext gc = canvas.getGraphicsContext2D();
-        // Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-        // tl.setCycleCount(Timeline.INDEFINITE);
 
         // Création du menu
         MenuPrincipal menu = new MenuPrincipal();
@@ -117,6 +101,8 @@ public class BreakOut extends Application {
             GraphicsContext gc = canvas.getGraphicsContext2D();
             Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
             tl.setCycleCount(Timeline.INDEFINITE);
+
+            initialBricks();
 
             // Détecter les touches pressées
             Scene scene = new Scene(new StackPane(canvas));
@@ -158,7 +144,7 @@ public class BreakOut extends Application {
             stage.setTitle("Breakout");
             stage.setScene(scene);
 
-            resetBricks();
+            initialBricks();;
 
             stage.show();
             tl.play();
@@ -229,19 +215,20 @@ public class BreakOut extends Application {
 			ballYPos+=ballYSpeed;
 			gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
             // collision mur
+            miseEnPlaceBrique(gc); // leach : mise en place des brique selon leur couleur;
+            // for (int i = 0; i < brickRows; i++) {
+            //     for (int j = 0; j < brickCols; j++) {
+            //         if (bricks[i][j].exist) {
+            //             double brickX = j * (brickWidth + 5);
+            //             double brickY = i * (brickHeight + 5);
+            //             gc.setFill(Color.BLUE);
+            //             gc.fillRect(brickX, brickY, brickWidth, brickHeight);
+            //         }
+            //     }
+            // }
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
-                        double brickX = j * (brickWidth + 5);
-                        double brickY = i * (brickHeight + 5);
-                        gc.setFill(Color.BLUE);
-                        gc.fillRect(brickX, brickY, brickWidth, brickHeight);
-                    }
-                }
-            }
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    if (bricks[i][j]) {
+                    if (bricks[i][j].exist) {
                         double brickX = j * (brickWidth + 5);
                         double brickY = i * (brickHeight + 5);
             
@@ -249,9 +236,22 @@ public class BreakOut extends Application {
                             ballXPos <= brickX + brickWidth &&
                             ballYPos + ballSize >= brickY &&
                             ballYPos <= brickY + brickHeight) {
-                            
+                            // resistance de la brique
+                            if(bricks[i][j].color == Color.WHITE || bricks[i][j].resistance==0 ){ //si blanche elle va ce casser
+                                bricks[i][j].exist = false; 
+                            }
+
+                            else{ 
+                                bricks[i][j].resistance-=1; 
+                                if(bricks[i][j].color == Color.VIOLET){
+                                    bricks[i][j].color = Color.BLUE;
+                                }
+                                else if(bricks[i][j].color == Color.BLUE){
+                                    bricks[i][j].color = Color.WHITE;
+                                }
+                            } // diminuer la resistance de la bricks
+
                             ballYSpeed = -ballYSpeed; 
-                            bricks[i][j] = false; 
                             score.incrementScore(10);
                         }
                     }
@@ -285,6 +285,7 @@ public class BreakOut extends Application {
                 ballXPos <= racketXPos + racketWidth / 2) {
     
                 ballYSpeed = -ballYSpeed; // Rebond de la balle
+                ballYPos = racketYPos - racketHeight / 2 - ballSize;
             }
             if (ballYPos > racketYPos)
                 {
@@ -292,7 +293,7 @@ public class BreakOut extends Application {
 <<<<<<< HEAD
                     for (int i = 0; i < brickRows; i++) {
                         for (int j = 0; j < brickCols; j++) {
-                            bricks[i][j] = true; // Toutes les briques sont présentes au début
+                            bricks[i][j].exist = true; // Toutes les briques sont présentes au début
                         }
                     }
                     score.resetScore(); 
@@ -318,6 +319,48 @@ public class BreakOut extends Application {
         gc.setFill(racketColor);
 		gc.fillRect(racketXPos - racketWidth/2, racketYPos - racketHeight/2, racketWidth, racketHeight);
 	}
+
+    public void initialBricks(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                int randomColor = (int)(Math.random()*3);
+                Color color;
+                int resistance;
+
+                switch (randomColor) {
+                    case 1:
+                        color = Color.BLUE;
+                        resistance = 1; // triple resistance
+                        break;  
+                    case 2:
+                        color = Color.VIOLET;
+                        resistance = 2; // double resistance
+                        break;  
+
+                    default:
+                        color = Color.WHITE;
+                        resistance = 0; // simple resistance
+                        break;
+                }
+                bricks[i][j] = new Bricks(color, resistance);
+            }
+        }    
+    }
+
+    public void miseEnPlaceBrique(GraphicsContext gc){ // leach : mise en place des brique selon leur couleur;
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                if (bricks[i][j].exist) {
+                    double brickX = j * (brickWidth + 5);
+                    double brickY = i * (brickHeight + 5);
+                    gc.setFill(bricks[i][j].color); // prendre la couleur de chaque brick
+                    gc.fillRect(brickX, brickY, brickWidth, brickHeight);
+                }
+            }
+        }
+    }
+
+
 
     public static void main(String[] args) {
         launch(args);
