@@ -290,22 +290,12 @@ public class BreakOut extends Application {
             if (ballYPos > racketYPos)
                 {
                     gameStarted=false;
-<<<<<<< HEAD
                     for (int i = 0; i < brickRows; i++) {
                         for (int j = 0; j < brickCols; j++) {
                             bricks[i][j].exist = true; // Toutes les briques sont présentes au début
                         }
                     }
                     score.resetScore(); 
-=======
-                    //d : Pour que ça reset pas tout à true quand on passe au nextlevel
-                    // for (int i = 0; i < brickRows; i++) {
-                    //     for (int j = 0; j < brickCols; j++) {
-                    //         bricks[i][j] = true; // Toutes les briques sont présentes au début
-                    //     }
-                    // }
-                    score = 0;
->>>>>>> 876dd89403f70c39804fa106250c48a06249784a
                 }
 
 		} else {
