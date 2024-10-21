@@ -28,7 +28,7 @@ public class BreakOut extends Application {
 	private double ballXSpeed = 1.0;
     private int ballSize = 10;    
     private boolean gameStarted = false;
-    private final int brickRows = 5;
+    private int brickRows = 5; // d : je retire final pr varier les lvl
     private final int brickCols = 12;
     private final double brickWidth = 80;
     private final double brickHeight = 20;
@@ -60,7 +60,7 @@ public class BreakOut extends Application {
         racketDash = 3;
         currentLevel++;
 
-        resetBricks(); //on réaffiche les briques
+        easyLevel(); //on réaffiche les briques
         ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
         ballYSpeed += currentLevel;
 
@@ -68,14 +68,27 @@ public class BreakOut extends Application {
         ballYPos = width / 2;
     }
 
-    private void resetBricks(){ //méthode pour reset le tableau de briques
-        bricks = new boolean[brickRows][brickCols]; //on crée un nouveau tableau de briques
+    private void easyLevel(){
+        brickRows = (int)(Math.random()*10)+1;
+        bricks = new boolean[brickRows][brickCols];
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
-                bricks[i][j] = true; // Toutes les briques sont présentes au début de chaque niveau
+                int temp = (int)(Math.random()*3) ;
+                if(temp!=0){
+                    bricks[i][j] = true;
+                }   
             }
         }
     }
+
+    // private void resetBricks(){ //méthode pour reset le tableau de briques
+    //     bricks = new boolean[brickRows][brickCols]; //on crée un nouveau tableau de briques
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             bricks[i][j] = true; // Toutes les briques sont présentes au début de chaque niveau
+    //         }
+    //     }
+    // }
 
     @Override
     public void start(Stage stage) throws Exception {
@@ -276,12 +289,22 @@ public class BreakOut extends Application {
             if (ballYPos > racketYPos)
                 {
                     gameStarted=false;
+<<<<<<< HEAD
                     for (int i = 0; i < brickRows; i++) {
                         for (int j = 0; j < brickCols; j++) {
                             bricks[i][j] = true; // Toutes les briques sont présentes au début
                         }
                     }
                     score.resetScore(); 
+=======
+                    //d : Pour que ça reset pas tout à true quand on passe au nextlevel
+                    // for (int i = 0; i < brickRows; i++) {
+                    //     for (int j = 0; j < brickCols; j++) {
+                    //         bricks[i][j] = true; // Toutes les briques sont présentes au début
+                    //     }
+                    // }
+                    score = 0;
+>>>>>>> 876dd89403f70c39804fa106250c48a06249784a
                 }
 
 		} else {
