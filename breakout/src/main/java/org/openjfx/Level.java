@@ -1,109 +1,227 @@
 package main.java.org.openjfx;
 
-public class Level {
+// import org.openjfx.Bricks;
 
-    private int brickRows ; // d : je retire final pr varier les levels
-    private final int brickCols ;
-    private Bricks[][] bricks ;
-    private int difficulté ;
+// import javafx.scene.canvas.GraphicsContext;
+// import javafx.scene.paint.Color;
+
+public class Level { 
+
+    // private int brickRows ;
+    // private final int brickCols ;
+    // private Bricks[][] bricks ;
+    // private int difficulté ;
+    // private int currentLevel = 1;
+    // private Ball b = new Ball() ;
+    private Raquette r ;
 
     public Level(){
-        this.brickCols = 12 ;
-        this.brickRows = 5;
-        this.bricks = new Bricks[brickRows][brickCols] ;
-        this.difficulté = difficulté() ;
+        this.r = new Raquette() ;
+    //     this.brickCols = 12 ;
+    //     this.brickRows = 5;
+    //     this.bricks = new Bricks[brickRows][brickCols] ;
+    //     this.difficulté = difficulté() ;
     }
 
-    private int difficulté(){
-        return (int)((Math.random()*5)+1) ;
-    }
+    public Raquette getRaquette(){ return this.r ; }
 
-    private void easyLevel(){
-        brickRows = (double)(Math.random()*10)+1;
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                int temp = (int)(Math.random()*3) ;
-                if(temp!=0){
-                    bricks[i][j].exist = true;
-                }   
-            }
-        }
-    }
+    // private boolean stageCleared(){ //vérifie si le niveau est réussi
+    //     for(int i =0; i<brickRows; i++){
+    //         for(int j = 0; j<brickCols; j++){
+    //             if(bricks[i][j].exist){
+    //                 return false; //s'il reste des briques, on return false
+    //             }
+    //         }
+    //     }
+    //     return true; //si toutes les briques sont détruites on return true
+    // }
 
-    private void hardLevel(int d){
-        brickRows = 12 ;
-        bricks[i][j].exist = true;
-        switch (d) {
-            case 3:
-                for (int i = 0; i < brickRows; i++) {
-                    for (int j = 0; j < brickCols; j++) {
-                        int temp = (int)(Math.random()*2) ;
-                        if(temp!=0){
-                            bricks[i][j].resistance = 0 ;
-                        } else{
-                            bricks[i][j].resistance = 1 ;
-                        }
-                    }
-                }
-                break;
-            case 4:
-                for (int i = 0; i < brickRows; i++) {
-                    for (int j = 0; j < brickCols; j++) {
-                        int temp = (int)(Math.random()*10) ;
-                        if(temp<=3){
-                            bricks[i][j].resistance = 0 ;
-                        } else if (temps<=6){
-                            bricks[i][j].resistance = 1 ;
-                        } else {
-                            bricks[i][j].resistance = 2 ;
-                        }
-                    }
-                }
-                break;
-            case 5:
-            for (int i = 0; i < brickRows; i++) {
-                for (int j = 0; j < brickCols; j++) {
-                    int temp = (int)(Math.random()*10) ;
-                    if(temp==0){
-                        bricks[i][j].resistance = 0 ;
-                    } else if (temps<=4){
-                        bricks[i][j].resistance = 1 ;
-                    } else {
-                        bricks[i][j].resistance = 2 ;
-                    }
-                }
-            }
-                break;
-            default:
-                break;
-        }
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                int temp = (int)(Math.random()*3) ;
-                if(temp!=0){
-                    bricks[i][j].exist = true;
-                }   
-            }
-        }
-    }
+    // private void nextLevel(){ //méthode pour passer au niveau suivant
+    //     racketDash = 3;
+    //     currentLevel++;
 
-    private void level(){
-        switch (difficulté) {
-            case 1:
-                easyLevel();
-                break;
-            case 2:
-                for (int i = 0; i < brickRows; i++) {
-                    for (int j = 0; j < brickCols; j++) {
-                        bricks[i][j].exist = true;
-                        bricks[i][j] = new Bricks(Color.WHITE, 0);
-                    }
-                }
-            default:
-                hardLevel(difficulté);
-                break;
-        }
-    }
+    //     initialBricks();; //on réaffiche les briques
+    //     ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
+    //     ballYSpeed += currentLevel;
 
-    
+    //     ballXPos = width / 2; //reset position de la balle
+    //     ballYPos = width / 2;
+    // }
+
+    // private void resetBricks(){ //méthode pour reset le tableau de briques
+    //     bricks = new Bricks[brickRows][brickCols]; //on crée un nouveau tableau de briques
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             bricks[i][j] = new Bricks(Color.WHITE, 0);
+    //             bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
+    //         }
+    //     }
+    // }
+
+    // public void miseEnPlaceBrique(GraphicsContext gc){ // leach : mise en place des brique selon leur couleur;
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             if (bricks[i][j].exist) {
+    //                 double brickX = j * (brickWidth + 5);
+    //                 double brickY = i * (brickHeight + 5);
+    //                 gc.setFill(bricks[i][j].color); // prendre la couleur de chaque brick
+    //                 gc.fillRect(brickX, brickY, brickWidth, brickHeight);
+    //             }
+    //         }
+    //     }
+    // }
+
+    // public void initialBricks(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             int randomColor = (int)(Math.random()*3);
+    //             Color color;
+    //             int resistance;
+
+    //             switch (randomColor) {
+    //                 case 1:
+    //                     color = Color.BLUE;
+    //                     resistance = 1; // triple resistance
+    //                     break;  
+    //                 case 2:
+    //                     color = Color.VIOLET;
+    //                     resistance = 2; // double resistance
+    //                     break;  
+
+    //                 default:
+    //                     color = Color.WHITE;
+    //                     resistance = 0; // simple resistance
+    //                     break;
+    //             }
+    //             bricks[i][j] = new Bricks(color, resistance);
+    //         }
+    //     }    
+    // }
+
+    // public void setNewColor(){
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             if (bricks[i][j].exist) {
+    //                 double brickX = j * (brickWidth + 5);
+    //                 double brickY = i * (brickHeight + 5);
+        
+    //                 if (ballXPos + ballSize >= brickX &&
+    //                     ballXPos <= brickX + brickWidth &&
+    //                     ballYPos + ballSize >= brickY &&
+    //                     ballYPos <= brickY + brickHeight) {
+    //                     // resistance de la brique
+    //                     if(bricks[i][j].color == Color.WHITE || bricks[i][j].resistance==0 ){ //si blanche elle va ce casser
+    //                         bricks[i][j].exist = false; 
+    //                     }
+
+    //                     else{ 
+    //                         bricks[i][j].resistance-=1; 
+    //                         if(bricks[i][j].color == Color.VIOLET){
+    //                             bricks[i][j].color = Color.BLUE;
+    //                         }
+    //                         else if(bricks[i][j].color == Color.BLUE){
+    //                             bricks[i][j].color = Color.WHITE;
+    //                         }
+    //                     } // diminuer la resistance de la bricks
+
+    //                     ballYSpeed = -ballYSpeed; 
+    //                     score.incrementScore(10);
+    //                 }
+    //             }
+    //         }
+    //     }
+    // }
+
+    // // private int difficulté(){
+    // //     return (int)((Math.random()*5)+1) ;
+    // // }
+
+    // // private void easyLevel(){
+    // //     brickRows = (double)(Math.random()*10)+1;
+    // //     for (int i = 0; i < brickRows; i++) {
+    // //         for (int j = 0; j < brickCols; j++) {
+    // //             int temp = (int)(Math.random()*3) ;
+    // //             if(temp!=0){
+    // //                 bricks[i][j].exist = true;
+    // //             }   
+    // //         }
+    // //     }
+    // // }
+
+    // // private void hardLevel(int d){
+    // //     brickRows = 12 ;
+    // //     bricks[i][j].exist = true;
+    // //     switch (d) {
+    // //         case 3:
+    // //             for (int i = 0; i < brickRows; i++) {
+    // //                 for (int j = 0; j < brickCols; j++) {
+    // //                     int temp = (int)(Math.random()*2) ;
+    // //                     if(temp!=0){
+    // //                         bricks[i][j].resistance = 0 ;
+    // //                     } else{
+    // //                         bricks[i][j].resistance = 1 ;
+    // //                     }
+    // //                 }
+    // //             }
+    // //             break;
+    // //         case 4:
+    // //             for (int i = 0; i < brickRows; i++) {
+    // //                 for (int j = 0; j < brickCols; j++) {
+    // //                     int temp = (int)(Math.random()*10) ;
+    // //                     if(temp<=3){
+    // //                         bricks[i][j].resistance = 0 ;
+    // //                     } else if (temps<=6){
+    // //                         bricks[i][j].resistance = 1 ;
+    // //                     } else {
+    // //                         bricks[i][j].resistance = 2 ;
+    // //                     }
+    // //                 }
+    // //             }
+    // //             break;
+    // //         case 5:
+    // //         for (int i = 0; i < brickRows; i++) {
+    // //             for (int j = 0; j < brickCols; j++) {
+    // //                 int temp = (int)(Math.random()*10) ;
+    // //                 if(temp==0){
+    // //                     bricks[i][j].resistance = 0 ;
+    // //                 } else if (temps<=4){
+    // //                     bricks[i][j].resistance = 1 ;
+    // //                 } else {
+    // //                     bricks[i][j].resistance = 2 ;
+    // //                 }
+    // //             }
+    // //         }
+    // //             break;
+    // //         default:
+    // //             break;
+    // //     }
+    // //     for (int i = 0; i < brickRows; i++) {
+    // //         for (int j = 0; j < brickCols; j++) {
+    // //             int temp = (int)(Math.random()*3) ;
+    // //             if(temp!=0){
+    // //                 bricks[i][j].exist = true;
+    // //             }   
+    // //         }
+    // //     }
+    // // }
+
+    // // private void level(){
+    // //     switch (difficulté) {
+    // //         case 1:
+    // //             easyLevel();
+    // //             break;
+    // //         case 2:
+    // //             for (int i = 0; i < brickRows; i++) {
+    // //                 for (int j = 0; j < brickCols; j++) {
+    // //                     bricks[i][j].exist = true;
+    // //                     bricks[i][j] = new Bricks(Color.WHITE, 0);
+    // //                 }
+    // //             }
+    // //         default:
+    // //             hardLevel(difficulté);
+    // //             break;
+    // //     }
+    // // }
+
 }
+
