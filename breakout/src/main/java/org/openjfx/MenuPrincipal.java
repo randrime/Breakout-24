@@ -1,4 +1,6 @@
 package org.openjfx;
+
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -11,6 +13,7 @@ public class MenuPrincipal {
     private Button btnOption;
     private Button btnMeilleursScores;
     private Button btnQuitter;
+    private Button btnNiveaux ; 
 
 
     public MenuPrincipal() {
@@ -27,9 +30,10 @@ public class MenuPrincipal {
         btnOption = new Button("Options");
         btnMeilleursScores = new Button("Meilleurs scores");
         btnQuitter = new Button("Quitter");
+        btnNiveaux = new Button("Niveaux"); 
 
         // Ajout des boutons dans la box du menu
-        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnQuitter);
+        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores,btnNiveaux, btnQuitter);
     }
 
     public VBox getMenuBox() {
@@ -50,5 +54,9 @@ public class MenuPrincipal {
 
     public Button getBoutonQuitter() {
         return btnQuitter;
+    }
+
+    public Button getBoutonNiveaux(){
+        return btnNiveaux ; 
     }
 }
