@@ -44,7 +44,7 @@ public class BreakOut extends Application {
     private Color racketColor = Color.BLUE;
     private int racketDash = 3;
     private Score score = new Score();
-    private Level levelSelection;
+    private MenuLevel levelSelection;
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -165,7 +165,7 @@ public class BreakOut extends Application {
 
     //Fonction auxiliaire 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        levelSelection = new Level();
+        levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         stage.setScene(levelScene);
     

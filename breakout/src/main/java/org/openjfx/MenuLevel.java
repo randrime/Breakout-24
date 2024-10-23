@@ -7,12 +7,12 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 
-public class Level {
+public class MenuLevel {
     private VBox levelBox ; 
     private Button[] levelButtons ; 
     private Button btnRetour ; 
 
-    public Level(){
+    public MenuLevel(){
         this.levelBox = new VBox(20); 
         this.levelBox.setPadding(new Insets(20));
         this.levelBox.setAlignment(Pos.CENTER);
