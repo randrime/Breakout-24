@@ -1,5 +1,8 @@
 package main.java.org.openjfx;
 
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+
 // import org.openjfx.Bricks;
 
 // import javafx.scene.canvas.GraphicsContext;
@@ -7,16 +10,28 @@ package main.java.org.openjfx;
 
 public class Level { 
 
+    // ---------- TOUCHE CLAVIER ----------
+    private boolean leftPressed = false ;
+    private boolean rightPressed = false ;
+    private boolean spacePressed = false ;
+
+    // ---------- BRIQUES ----------
     // private int brickRows ;
     // private final int brickCols ;
     // private Bricks[][] bricks ;
+
+    // ---------- LEVEL ----------
     // private int difficulté ;
     // private int currentLevel = 1;
     // private Ball b = new Ball() ;
+    // private Score score = new Score();
     private Raquette r ;
 
     public Level(){
         this.r = new Raquette() ;
+        this.leftPressed = false ;
+        this.rightPressed = false ;
+        this.spacePressed = false ;
     //     this.brickCols = 12 ;
     //     this.brickRows = 5;
     //     this.bricks = new Bricks[brickRows][brickCols] ;
@@ -24,6 +39,46 @@ public class Level {
     }
 
     public Raquette getRaquette(){ return this.r ; }
+    public boolean getLeftPressed(){return leftPressed ;}
+    public boolean getRightPressed(){return rightPressed ;}
+    public boolean getSpacePressed(){return spacePressed ;}
+
+    public void setSpacePressed(boolean b){ this.spacePressed=b;}
+    public void setLeftPressed(boolean b){ this.leftPressed=b;}
+    public void setRightPressed(boolean b){ this.rightPressed=b;}
+
+    // Détecter les touches pressées
+    public void isPress(Scene scene){
+        scene.setOnKeyPressed(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = true;  // La touche gauche est maintenue
+                    break;
+                case RIGHT:
+                    rightPressed = true; // La touche droite est maintenue
+                    break;
+                case SPACE:
+                    spacePressed = true; // La touche espace est maintenue
+                    break;
+                default:
+                    break;
+            }
+        });
+        scene.setOnKeyReleased(e -> {
+            switch (e.getCode()) {
+                case LEFT:
+                    leftPressed = false; // La touche gauche est relâchée
+                    break;
+                case RIGHT:
+                    rightPressed = false; // La touche droite est relâchée
+                    break;
+                case SPACE:
+                    spacePressed = false; // La touche espace est relâchée
+                default:
+                    break;
+            }
+        });    
+    }
 
     // private boolean stageCleared(){ //vérifie si le niveau est réussi
     //     for(int i =0; i<brickRows; i++){

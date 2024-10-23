@@ -34,6 +34,50 @@ public class BreakOut extends Application {
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
 
+    public double getRaquetteXPos(){ return this.racketXPos ;}
+    public double getRaquetteYPos(){ return this.racketYPos ;}
+
+    public void handleRacketMovement() {
+        if (l.getLeftPressed()) {
+            racketXPos = l.getRaquette().moveLeft(racketXPos) ;
+        }
+        if (l.getRightPressed()) {
+            racketXPos = l.getRaquette().moveRight(racketXPos,width);
+        }
+        // if (l.getSpacePressed()) {
+        //     if (l.getRaquette().getRacketDash()>0) {
+        //         if(!l.getRaquette().getDashInUse() && !l.getRaquette().getDashCooldown()) {
+        //             l.getRaquette().setSpacePressed(false);
+        //             l.getRaquette().setDashInUse(true);
+        //             l.getRaquette().setRacketDash(l.getRaquette().getRacketDash()-1);
+        //             l.getRaquette().setRacketSpeed(l.getRaquette().getRacketSpeed()+3);
+        //             l.getRaquette().setRacketColor(Color.GREEN);
+        //             Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+        //                 l.getRaquette().setRacketSpeed(l.getRaquette().getRacketSpeed()-3);  // Rétablir la vitesse normale après 5 secondes
+        //                 l.getRaquette().setRacketColor(Color.BLUE);
+        //                 l.getRaquette().setDashInUse(false);
+        //                 l.getRaquette().setDashCooldown(true);
+        //                 l.getRaquette().setDashCooldownaux(true);
+        //             }));
+        //             timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+        //             timeline.play();
+        //         }
+        //     }
+        // }
+        // if (l.getRaquette().getDashCooldown()) {
+        //     if(l.getRaquette().getDashCooldownaux()) {
+        //         l.getRaquette().setDashCooldownaux(false) ;
+        //         l.getRaquette().setRacketColor(Color.RED);
+        //         Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(15), event -> {
+        //             l.getRaquette().setDashCooldown(false);
+        //             l.getRaquette().setRacketColor(Color.BLUE);
+        //         }));
+        //         timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+        //         timeline.play();
+        //     }
+        // }
+    }
+
     @Override
     public void start(Stage stage) throws Exception {
         // --------------------------
@@ -70,7 +114,7 @@ public class BreakOut extends Application {
             stage.setScene(scene);
 
             // initialBricks();
-            // isPress() ;
+            l.isPress(scene);
 
             stage.show();
             tl.play();
@@ -95,7 +139,8 @@ public class BreakOut extends Application {
             gc.setFill(l.getRaquette().getRacketColor());
             gc.fillRect(racketXPos - l.getRaquette().getRacketWidth()/2, racketYPos - l.getRaquette().getRacketHeight()/2, l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
 
-        // handleRacketMovement();  
+            handleRacketMovement();  
+
         //     gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
         //     gc.fillText("Dash : " + racketDash, width/2, height/2+30);
 		// 	// ballXPos+=ballXSpeed;
