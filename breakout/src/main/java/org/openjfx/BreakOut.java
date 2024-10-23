@@ -45,7 +45,9 @@ public class BreakOut extends Application {
     private int racketDash = 3;
     private Score score = new Score();
     private MenuLevel levelSelection;
-
+    public boolean gamePaused = false;
+    private Pause menuPause;
+    private Scene gameScene;
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
         for(int i =0; i<brickRows; i++){
@@ -78,6 +80,22 @@ public class BreakOut extends Application {
                 bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
             }
         }
+    }
+
+    public void restartCurrentLevel(Stage stage) {
+        startGame(stage, currentLevel); 
+    }
+
+    public int getCurrentLevel() {
+        return this.currentLevel;
+    }
+
+    public double getWidth() {
+        return this.width;
+    }
+
+    public double getHeight() {
+        return this.height;
     }
 
     @Override
@@ -118,6 +136,7 @@ public class BreakOut extends Application {
 
             // Détecter les touches pressées
             Scene scene = new Scene(new StackPane(canvas));
+            menuPause = new Pause(stage, this, scene);
             scene.setOnKeyPressed(e -> {
                 switch (e.getCode()) {
                     case LEFT:
@@ -128,6 +147,16 @@ public class BreakOut extends Application {
                         break;
                     case SPACE:
                         spacePressed = true; // La touche espace est maintenue
+                        break;
+                    case ESCAPE: //échap pour mettre pause
+                        if (gamePaused) {
+                            gamePaused = false; //reprend le jeu
+                            stage.setScene(scene); //retourne à la scène du jeu
+                        } else {
+                            gamePaused = true; //pause le jeu
+                            Scene pauseScene = new Scene(menuPause.getPauseBox(), width, height);
+                            stage.setScene(pauseScene); //retourne à la scène de jeu
+                        }
                         break;
                     default:
                         break;
@@ -144,6 +173,7 @@ public class BreakOut extends Application {
                         break;
                     case SPACE:
                         spacePressed = false; // La touche espace est relâchée
+                        break;
                     default:
                         break;
                 }
@@ -158,6 +188,7 @@ public class BreakOut extends Application {
 
             initialBricks();
 
+            stage.setScene(scene);
             stage.show();
             tl.play();
         
@@ -185,7 +216,9 @@ public class BreakOut extends Application {
 
 
     private void run(GraphicsContext gc) {
-
+        if(gamePaused){
+            return;
+        }
         if (leftPressed) {
             racketXPos -= racketSpeed; // Déplacement fluide vers la gauche
             if (racketXPos - racketWidth / 2 < 0) {
