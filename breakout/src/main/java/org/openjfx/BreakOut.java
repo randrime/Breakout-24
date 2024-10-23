@@ -44,6 +44,7 @@ public class BreakOut extends Application {
     private Color racketColor = Color.BLUE;
     private int racketDash = 3;
     private Score score = new Score();
+    private MenuLevel levelSelection;
 
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
@@ -95,8 +96,19 @@ public class BreakOut extends Application {
             System.exit(0); // Exit the JVM
         });
 
-        // Ajout du event handler pour commencer le jeu
+        // Ajout du gestionnaire d'événements pour le bouton Niveaux
+        menu.getBoutonNiveaux().setOnAction(event -> {
+        showLevelSelection(stage, sceneMenu);
+        });
+
+        // Modification du gestionnaire d'événements pour le bouton Jouer
         menu.getBoutonJouer().setOnAction(event -> { 
+        startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
+    });
+    }
+
+    private void startGame(Stage stage, int level){
+            currentLevel = level ;  
             Canvas canvas = new Canvas(width, height);
             GraphicsContext gc = canvas.getGraphicsContext2D();
             Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -141,16 +153,35 @@ public class BreakOut extends Application {
 
             stage.setWidth(width);
             stage.setHeight(height);
-            stage.setTitle("Breakout");
+            stage.setTitle("Breakout - Niveau " + level);
             stage.setScene(scene);
 
-            initialBricks();;
+            initialBricks();
 
             stage.show();
             tl.play();
-        });
+        
     }
 
+    //Fonction auxiliaire 
+    private void showLevelSelection(Stage stage, Scene sceneMenu) {
+        levelSelection = new MenuLevel();
+        Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
+        stage.setScene(levelScene);
+    
+        // Gestionnaire d'événements pour les boutons de niveau
+        for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
+            final int level = i + 1;
+            levelSelection.getLevelButtons()[i].setOnAction(e -> {
+                startGame(stage, level);
+            });
+        }
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        levelSelection.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMenu);
+        });
+    }
 
 
     private void run(GraphicsContext gc) {
