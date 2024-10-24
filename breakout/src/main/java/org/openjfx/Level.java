@@ -22,52 +22,35 @@ public class Level {
     // private Bricks[][] bricks ;
 
     // ---------- LEVEL ----------
+    private Raquette r ;
+    private Ball b ;
     // private int difficulté ;
     // private int currentLevel = 1;
-    // private Ball b = new Ball() ;
     // private Score score = new Score();
-    private Raquette r ;
-
+   
     public Level(){
-        this.r = new Raquette() ;
         this.leftPressed = false ;
         this.rightPressed = false ;
         this.spacePressed = false ;
+        this.b = new Ball() ;
+        this.r = new Raquette() ;
     //     this.brickCols = 12 ;
     //     this.brickRows = 5;
     //     this.bricks = new Bricks[brickRows][brickCols] ;
     //     this.difficulté = difficulté() ;
     }
 
-    public Raquette getRaquette(){return this.r ;}
+    // ---------- GETTER ----------
     public boolean getLeftPressed(){return leftPressed ;}
     public boolean getRightPressed(){return rightPressed ;}
     public boolean getSpacePressed(){return spacePressed ;}
+    public Raquette getRaquette(){return this.r ;}
+    public Ball getBall(){return this.b ;}
 
+    // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
-
-    public double racketMovement(double racketXPos, int width){
-        if(leftPressed){
-            return r.moveLeft(racketXPos) ;
-        }
-        if(rightPressed){
-            return r.moveRight(racketXPos, width) ;
-        }
-        else{
-            return racketXPos;
-        }
-    }
-
-    public void dash(){
-        if (spacePressed) {
-            spacePressed = false ;
-            r.dash() ;
-        }
-        r.cooldown();
-    }
-
 
     // Détecter les touches pressées
     public void isPress(Scene scene){
@@ -101,6 +84,69 @@ public class Level {
             }
         });    
     }
+
+    // ---------- MOUVEMENT RAQUETTE ----------
+    public double racketMovement(double racketXPos, int width){
+        if(leftPressed){
+            return r.moveLeft(racketXPos) ;
+        }
+        if(rightPressed){
+            return r.moveRight(racketXPos, width) ;
+        }
+        else{
+            return racketXPos;
+        }
+    }
+
+    // ---------- DASH ----------
+    public void dash(){
+        if (spacePressed) {
+            spacePressed = false ;
+            r.dash() ;
+        }
+        r.cooldown();
+    }
+
+    // ---------- MOUVEMENT BALL ----------
+    public double ballMovementX(double ballXPos, int width){
+        if (ballXPos <= 0 || ballXPos >= width - b.getBallSize()) {
+            b.collisionX();
+        } 
+        return b.ballMovementX(ballXPos) ;
+    }
+
+    public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+        if (ballYPos <= 0) {
+            b.collisionY() ;
+        } 
+        if (isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
+            b.collisionY();
+            return b.collisionRacket(racketYPos, r.getRacketHeight()) ;
+        }
+        return b.ballMovementY(ballYPos) ;
+    }
+
+    // private boolean isBallTouchingRacket(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+    //     return ballYPos + b.getBallSize() >= racketYPos - r.getRacketHeight() / 2 &&
+    //            ballXPos + b.getBallSize() >= racketXPos - r.getracketWidth() / 2 &&                
+    //            ballXPos <= racketXPos + r.getRacketWidth() / 2 ;
+    // }
+
+    // TODO : Amélioration des collisions, c'est juste temporaire
+    private boolean isBallTouchingRacket(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+        boolean collisionY = ballYPos + b.getBallSize() >= racketYPos - r.getRacketHeight() / 2 &&
+                             ballYPos <= racketYPos + r.getRacketHeight() / 2;
+        boolean collisionX = ballXPos + b.getBallSize() >= racketXPos - r.getRacketWidth() / 2 &&
+                             ballXPos <= racketXPos + r.getRacketWidth() / 2;
+    
+        return collisionY && collisionX;
+    }
+    
+
+
+
+
+    
 
     // private boolean stageCleared(){ //vérifie si le niveau est réussi
     //     for(int i =0; i<brickRows; i++){

@@ -4,7 +4,6 @@ import javafx.animation.KeyFrame;
 import javafx.util.Duration;
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
-// import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 
 
@@ -51,6 +50,7 @@ public class Raquette {
     public void setDashCooldownaux(boolean b){this.dashCooldownaux=b;} ;
     public void setRacketDash(int i){this.racketDash=i;}
 
+    // ---------- MOUVEMENT GAUCHE/DROITE ----------
     public double moveLeft(double racketXPos){
         // Limite à gauche
         if (racketXPos-this.racketWidth/2 < 0) {
@@ -58,8 +58,7 @@ public class Raquette {
         }
         // Déplacement fluide vers la gauche
         return racketXPos - this.racketSpeed ;
-    }
-                     
+    }              
     public double moveRight(double racketXPos, int width){
         // Limite à droite
         if (racketXPos+this.racketWidth/2 > width ) {
@@ -69,6 +68,7 @@ public class Raquette {
         return racketXPos + this.racketSpeed ;
     }
 
+    // ---------- DASH ----------
     public void dash(){
         if (racketDash>0) {
             if(!dashInUse && !dashCooldown) {
@@ -89,6 +89,7 @@ public class Raquette {
         }
     }
 
+    // ---------- COOLDOWN ----------
     public void cooldown(){
         if (dashCooldown&&dashCooldownaux) {
             dashCooldownaux = false ;

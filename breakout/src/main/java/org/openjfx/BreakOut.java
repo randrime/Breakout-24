@@ -26,6 +26,10 @@ public class BreakOut extends Application {
     private double racketXPos = width / 2.;
 	private double racketYPos = height - 40 ;
 
+    // ---------- POSITION BALLE ----------
+    private double ballXPos = width / 2 ; // ball at the center at game start
+    private double ballYPos = height / 2 ;
+
 
     private boolean gameStarted = false;
     private Level l = new Level() ;
@@ -98,23 +102,34 @@ public class BreakOut extends Application {
             // ---------- AFFICHAGE RAQUETTE ----------
             gc.setFill(l.getRaquette().getRacketColor());
             gc.fillRect(racketXPos - l.getRaquette().getRacketWidth()/2, racketYPos - l.getRaquette().getRacketHeight()/2, l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
+            gc.setFill(Color.WHITE);
+            gc.fillText("Dash : " + l.getRaquette().getRacketDash(), width/2, height/2+30);
 
             // ---------- MOUVEMENT DE LA RAQUETTE ----------
             racketXPos = l.racketMovement(racketXPos, width); 
 
             // ---------- DASH ET COOLDOWN DE LA RAQUETE ----------
             l.dash();
+   
+            // ---------- AFFICHAGE BALLE ----------
+            gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
 
-        //     gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
-        //     gc.fillText("Dash : " + racketDash, width/2, height/2+30);
-		// 	// ballXPos+=ballXSpeed;
-		// 	// ballYPos+=ballYSpeed;
-		// 	// gc.fillOval(ballXPos, ballYPos, ballSize, ballSize);
-        //     // collision mur
+            // ---------- MOUVEMENT DE LA BALLE ----------
+            ballXPos = l.ballMovementX(ballXPos,width) ;
+            ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
+
+            
+            if (ballYPos > height) {
+                gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
+                ballXPos = width / 2 ; // ball at the center at game start
+                ballYPos = height / 2 ;
+            }
+
         //     miseEnPlaceBrique(gc); // leach : mise en place des brique selon leur couleur;
         //     setNewColor() ;
 
         //     //code pour le score 
+        //     gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
         //     gc.setFill(Color.WHITE);
         //     gc.setFont(Font.font(25));
         //     gc.fillText(" High Score: " + score.getHighScore(),100 , 50);
@@ -123,8 +138,6 @@ public class BreakOut extends Application {
         //     if(stageCleared()){
         //         nextLevel();
         //     }
-            
-        //     handleBallMovement() ;
             
         //     if (ballYPos > racketYPos){
         //         gameStarted=false;
