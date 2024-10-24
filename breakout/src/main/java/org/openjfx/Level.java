@@ -1,3 +1,4 @@
+// ---------- TOUT SUR LA MANIERE DONT LES OBJETS DOIVENT SE COMPORTER  ----------
 package main.java.org.openjfx;
 
 import javafx.stage.Stage;
@@ -38,7 +39,7 @@ public class Level {
     //     this.difficulté = difficulté() ;
     }
 
-    public Raquette getRaquette(){ return this.r ; }
+    public Raquette getRaquette(){return this.r ;}
     public boolean getLeftPressed(){return leftPressed ;}
     public boolean getRightPressed(){return rightPressed ;}
     public boolean getSpacePressed(){return spacePressed ;}
@@ -46,6 +47,27 @@ public class Level {
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
+
+    public double racketMovement(double racketXPos, int width){
+        if(leftPressed){
+            return r.moveLeft(racketXPos) ;
+        }
+        if(rightPressed){
+            return r.moveRight(racketXPos, width) ;
+        }
+        else{
+            return racketXPos;
+        }
+    }
+
+    public void dash(){
+        if (spacePressed) {
+            spacePressed = false ;
+            r.dash() ;
+        }
+        r.cooldown();
+    }
+
 
     // Détecter les touches pressées
     public void isPress(Scene scene){

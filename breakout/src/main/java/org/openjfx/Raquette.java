@@ -1,11 +1,12 @@
 package main.java.org.openjfx;
 
-// import javafx.animation.KeyFrame;
-// import javafx.animation.Timeline;
-// import javafx.scene.Scene;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
+import javafx.animation.Timeline;
+import javafx.scene.Scene;
 // import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
-// import javafx.util.Duration;
+
 
 public class Raquette {
     
@@ -50,8 +51,6 @@ public class Raquette {
     public void setDashCooldownaux(boolean b){this.dashCooldownaux=b;} ;
     public void setRacketDash(int i){this.racketDash=i;}
 
-
-
     public double moveLeft(double racketXPos){
         // Limite à gauche
         if (racketXPos-this.racketWidth/2 < 0) {
@@ -70,7 +69,38 @@ public class Raquette {
         return racketXPos + this.racketSpeed ;
     }
 
+    public void dash(){
+        if (racketDash>0) {
+            if(!dashInUse && !dashCooldown) {
+                dashInUse = true ;
+                racketDash -= 1 ;
+                racketSpeed +=3 ;
+                racketColor = Color.GREEN ;
+                Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(5), event -> {
+                    racketSpeed -=3 ; // Rétablir la vitesse normale après 5 secondes
+                    racketColor = Color.BLUE ;
+                    dashInUse = false ;
+                    dashCooldown = true ;
+                    dashCooldownaux = true ;
+                }));
+                timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+                timeline.play();
+            }
+        }
+    }
 
+    public void cooldown(){
+        if (dashCooldown&&dashCooldownaux) {
+            dashCooldownaux = false ;
+            racketColor = Color.RED ;
+            Timeline timeline = new Timeline(new KeyFrame(Duration.seconds(15), event -> {
+                dashCooldown = false ;
+                racketColor = Color.BLUE ;
+            }));
+            timeline.setCycleCount(1);  // On l'exécute une seule fois après 5 secondes
+            timeline.play();
+        }
+    }
 
 
 }
