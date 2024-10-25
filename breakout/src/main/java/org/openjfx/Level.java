@@ -168,39 +168,24 @@ public class Level {
         }
     }
 
-    // public void setNewColor(){
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             if (bricks[i][j].getExist()) {
-    //                 double brickX = j * (brickWidth + 5);
-    //                 double brickY = i * (brickHeight + 5);
-        
-    //                 if (ballXPos + ballSize >= brickX &&
-    //                     ballXPos <= brickX + brickWidth &&
-    //                     ballYPos + ballSize >= brickY &&
-    //                     ballYPos <= brickY + brickHeight) {
-    //                     // resistance de la brique
-    //                     if(bricks[i][j].color == Color.WHITE || bricks[i][j].resistance==0 ){ //si blanche elle va ce casser
-    //                         bricks[i][j].exist = false; 
-    //                     }
-
-    //                     else{ 
-    //                         bricks[i][j].resistance-=1; 
-    //                         if(bricks[i][j].color == Color.VIOLET){
-    //                             bricks[i][j].color = Color.BLUE;
-    //                         }
-    //                         else if(bricks[i][j].color == Color.BLUE){
-    //                             bricks[i][j].color = Color.WHITE;
-    //                         }
-    //                     } // diminuer la resistance de la bricks
-
-    //                     ballYSpeed = -ballYSpeed; 
-    //                     //score.incrementScore(10);
-    //                 }
-    //             }
-    //         }
-    //     }
-    // }
+    public void setNewColor(double ballXPos, double ballYPos){
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                if (bricks[i][j].getExist()) {
+                    double brickX = j * (bricks[i][j].getBrickWidth() + 5);
+                    double brickY = i * (bricks[i][j].getBrickHeight() + 5);
+                    if (ballXPos + b.getBallSize() >= brickX &&
+                        ballXPos <= brickX + bricks[i][j].getBrickWidth() &&
+                        ballYPos + b.getBallSize() >= brickY &&
+                        ballYPos <= brickY + bricks[i][j].getBrickHeight()) {
+                            bricks[i][j].setNewResistance();
+                            b.collisionY();
+                        //score.incrementScore(10);
+                    }
+                }
+            }
+        }
+    }
 
 
 

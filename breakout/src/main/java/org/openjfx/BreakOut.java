@@ -125,9 +125,7 @@ public class BreakOut extends Application {
 
             // ---------- BRIQUES ----------
             this.afficheBricks(gc);
-
-        //     miseEnPlaceBrique(gc); // leach : mise en place des brique selon leur couleur;
-        //     setNewColor() ;
+            l.setNewColor(ballXPos, ballYPos) ;
 
         //     //code pour le score 
         //     gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
@@ -160,6 +158,7 @@ public class BreakOut extends Application {
 
 	}
 
+    // TODO : Reset du nombre de dash, de la position de la raquette et du score
     public void isGameOver(){
         if (ballYPos > height) {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas

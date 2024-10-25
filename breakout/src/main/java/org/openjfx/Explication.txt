@@ -27,5 +27,9 @@ BreakOut.java : vous mettez là dedans tous ce qui permet de construire et affic
               -la position de la raquette est à l'intérieur car c'est ce fichier qui décide d'où est la raquette et quand elle
               apparait même si en théorie la position d'une raquette devrait être dans Raquette.java ou Level.java,
               même logique pour les autres composants d'un niveau
+              -évidemment toutes les fonctions (en théorie qui proviennent de Contrôleurs ?) qui font tourner le jeu
 
 Voilà si vous avez des questions hésitez pas à dm ou d'ouvrir un jolie ticket
+
+NB : si vous avez besoin de beaucouop de get et surtout beaucoup de set, il y a des chances que quelque chose ne soit pas au bon
+endroit (sauf pour affichage pour l'instant)

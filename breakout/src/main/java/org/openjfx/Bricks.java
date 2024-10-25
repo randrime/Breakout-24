@@ -22,7 +22,19 @@ public class Bricks {
     public double getBrickHeight(){return this.brickHeight;}
     public int getResistance(){return this.resistance;}
 
-    
+    public void setNewResistance(){
+        // resistance de la brique
+        if(this.color == Color.WHITE || this.resistance==0 ){ //si blanche elle va ce casser
+            this.exist = false; 
+        }else{ 
+            this.resistance-=1; 
+            if(this.color == Color.VIOLET){
+                this.color = Color.BLUE;
+            }else if(this.color == Color.BLUE){
+                this.color = Color.WHITE;
+            }
+        } // diminuer la resistance de la bricks
+    }
 
     
 }
