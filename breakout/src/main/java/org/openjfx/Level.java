@@ -57,6 +57,7 @@ public class Level {
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
 
+    
     // Détecter les touches pressées
     public void isPress(Scene scene){
         scene.setOnKeyPressed(e -> {
@@ -147,6 +148,7 @@ public class Level {
         return collisionY && collisionX;
     }
 
+    // ---------- INITIALISATION TAB BRIQUES ----------
     public void setTab(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
@@ -168,6 +170,7 @@ public class Level {
         }
     }
 
+    // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void setNewColor(double ballXPos, double ballYPos){
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {

@@ -16,24 +16,27 @@ public class Bricks {
         this.resistance = resistance;
     }
 
+    // ---------- GETTER ----------
     public boolean getExist(){return this.exist;}
     public Color getColor(){return this.color ;}
     public double getBrickWidth(){return this.brickWidth;}
     public double getBrickHeight(){return this.brickHeight;}
     public int getResistance(){return this.resistance;}
 
+    // ---------- COLLISION BALLE/BRIQUE ----------
     public void setNewResistance(){
         // resistance de la brique
         if(this.color == Color.WHITE || this.resistance==0 ){ //si blanche elle va ce casser
             this.exist = false; 
-        }else{ 
+        }else{  
+            // diminuer la resistance de la bricks
             this.resistance-=1; 
             if(this.color == Color.VIOLET){
                 this.color = Color.BLUE;
             }else if(this.color == Color.BLUE){
                 this.color = Color.WHITE;
             }
-        } // diminuer la resistance de la bricks
+        }
     }
 
     

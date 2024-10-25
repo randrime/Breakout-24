@@ -32,11 +32,12 @@ public class BreakOut extends Application {
     private double brickX = 0 ;
     private double brickY = 0;
 
+    // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
     private Level l = new Level() ;
-    
     // private Score score = new Score();
     
+    // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
 
@@ -78,7 +79,7 @@ public class BreakOut extends Application {
             Scene scene = new Scene(new StackPane(canvas));
             stage.setScene(scene);
 
-            // initialBricks();
+            // ---------- DETECTION SAISIE TOUCHE ----------
             l.isPress(scene);
 
             stage.show();
@@ -123,8 +124,10 @@ public class BreakOut extends Application {
             // TODO : tout ce qui est en rapport avec le gameover
             isGameOver();
 
-            // ---------- BRIQUES ----------
+            // ---------- AFFICHAGE BRIQUES ----------
             this.afficheBricks(gc);
+
+            // ---------- COLLISION BALLE/BRIQUES ----------
             l.setNewColor(ballXPos, ballYPos) ;
 
         //     //code pour le score 
@@ -158,7 +161,8 @@ public class BreakOut extends Application {
 
 	}
 
-    // TODO : Reset du nombre de dash, de la position de la raquette et du score
+    // ---------- FONCTIONS ----------
+    // TODO : Reset du nombre de dash, de la position de la raquette, des briques et du score
     public void isGameOver(){
         if (ballYPos > height) {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas

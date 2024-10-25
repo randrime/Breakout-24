@@ -11,36 +11,31 @@ public class Ball {
         this.ballSize = 10;
     }
 
+    // ---------- GETTER ----------
     public double getBallXSpeed(){ return this.ballXSpeed ;}
     public double getBallYSpeed(){ return this.ballYSpeed ;}
     public int getBallSize(){ return this.ballSize ;}
 
+    // ---------- MVT BALLE EN X ----------
     public double ballMovementX(double ballXPos){
         return ballXPos+ballXSpeed;
     }
-
     public void collisionX(){
         this.ballXSpeed=-ballXSpeed;
     }
 
+    // ---------- MVT BALLE EN Y ----------
     public double ballMovementY(double ballYPos){
         return ballYPos+ballYSpeed ;
     }
-
     public void collisionY(){
         this.ballYSpeed=-ballYSpeed;
     }
 
+    // ---------- COLLISION BALLE/RAQUETTE ----------
     public double collisionRacket(double racketYPos, int racketHeight){
         return racketYPos - racketHeight / 2 - ballSize ;
     }
-
-
-    // public void handleBallMovement(){
-    //     if (ballYPos > height) {
-    //         gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
-    //     }
-    // }
 
     
 }
