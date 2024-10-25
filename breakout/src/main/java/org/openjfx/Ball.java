@@ -1,4 +1,4 @@
-package main.java.org.openjfx;
+package org.openjfx;
 
 public class Ball {
     private double ballYSpeed ;

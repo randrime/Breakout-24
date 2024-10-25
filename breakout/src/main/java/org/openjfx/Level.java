@@ -1,13 +1,14 @@
 // ---------- TOUT SUR LA MANIERE DONT LES OBJETS DOIVENT SE COMPORTER  ----------
-package main.java.org.openjfx;
+package org.openjfx;
 
-import javafx.stage.Stage;
+//import javafx.stage.Stage;
 import javafx.scene.Scene;
+import javafx.scene.paint.Color;
 
 // import org.openjfx.Bricks;
 
 // import javafx.scene.canvas.GraphicsContext;
-// import javafx.scene.paint.Color;
+
 
 public class Level { 
 
@@ -17,9 +18,9 @@ public class Level {
     private boolean spacePressed = false ;
 
     // ---------- BRIQUES ----------
-    // private int brickRows ;
-    // private final int brickCols ;
-    // private Bricks[][] bricks ;
+    private int brickRows ;
+    private final int brickCols ;
+    private Bricks[][] bricks ;
 
     // ---------- LEVEL ----------
     private Raquette r ;
@@ -34,9 +35,10 @@ public class Level {
         this.spacePressed = false ;
         this.b = new Ball() ;
         this.r = new Raquette() ;
-    //     this.brickCols = 12 ;
-    //     this.brickRows = 5;
-    //     this.bricks = new Bricks[brickRows][brickCols] ;
+        this.brickCols = 12 ;
+        this.brickRows = 5;
+        this.bricks = new Bricks[brickRows][brickCols] ;
+        setTab();
     //     this.difficulté = difficulté() ;
     }
 
@@ -46,11 +48,22 @@ public class Level {
     public boolean getSpacePressed(){return spacePressed ;}
     public Raquette getRaquette(){return this.r ;}
     public Ball getBall(){return this.b ;}
+    public Bricks[][] getBricks(){return this.bricks;}
+    public int getBricksCols(){return this.brickCols;}
+    public int getBricksRows(){return this.brickRows;}
 
     // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
+
+    public void setTab(){
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                this.bricks[i][j]=new Bricks(Color.WHITE,1);
+            }
+        }
+    }
 
     // Détecter les touches pressées
     public void isPress(Scene scene){
@@ -142,58 +155,6 @@ public class Level {
         return collisionY && collisionX;
     }
     
-
-
-
-
-    
-
-    // private boolean stageCleared(){ //vérifie si le niveau est réussi
-    //     for(int i =0; i<brickRows; i++){
-    //         for(int j = 0; j<brickCols; j++){
-    //             if(bricks[i][j].exist){
-    //                 return false; //s'il reste des briques, on return false
-    //             }
-    //         }
-    //     }
-    //     return true; //si toutes les briques sont détruites on return true
-    // }
-
-    // private void nextLevel(){ //méthode pour passer au niveau suivant
-    //     racketDash = 3;
-    //     currentLevel++;
-
-    //     initialBricks();; //on réaffiche les briques
-    //     ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
-    //     ballYSpeed += currentLevel;
-
-    //     ballXPos = width / 2; //reset position de la balle
-    //     ballYPos = width / 2;
-    // }
-
-    // private void resetBricks(){ //méthode pour reset le tableau de briques
-    //     bricks = new Bricks[brickRows][brickCols]; //on crée un nouveau tableau de briques
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             bricks[i][j] = new Bricks(Color.WHITE, 0);
-    //             bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
-    //         }
-    //     }
-    // }
-
-    // public void miseEnPlaceBrique(GraphicsContext gc){ // leach : mise en place des brique selon leur couleur;
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             if (bricks[i][j].exist) {
-    //                 double brickX = j * (brickWidth + 5);
-    //                 double brickY = i * (brickHeight + 5);
-    //                 gc.setFill(bricks[i][j].color); // prendre la couleur de chaque brick
-    //                 gc.fillRect(brickX, brickY, brickWidth, brickHeight);
-    //             }
-    //         }
-    //     }
-    // }
-
     // public void initialBricks(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
     //     for (int i = 0; i < brickRows; i++) {
     //         for (int j = 0; j < brickCols; j++) {
@@ -254,6 +215,45 @@ public class Level {
     //         }
     //     }
     // }
+
+
+
+    
+
+    // private boolean stageCleared(){ //vérifie si le niveau est réussi
+    //     for(int i =0; i<brickRows; i++){
+    //         for(int j = 0; j<brickCols; j++){
+    //             if(bricks[i][j].exist){
+    //                 return false; //s'il reste des briques, on return false
+    //             }
+    //         }
+    //     }
+    //     return true; //si toutes les briques sont détruites on return true
+    // }
+
+    // private void nextLevel(){ //méthode pour passer au niveau suivant
+    //     racketDash = 3;
+    //     currentLevel++;
+
+    //     initialBricks();; //on réaffiche les briques
+    //     ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
+    //     ballYSpeed += currentLevel;
+
+    //     ballXPos = width / 2; //reset position de la balle
+    //     ballYPos = width / 2;
+    // }
+
+    // private void resetBricks(){ //méthode pour reset le tableau de briques
+    //     bricks = new Bricks[brickRows][brickCols]; //on crée un nouveau tableau de briques
+    //     for (int i = 0; i < brickRows; i++) {
+    //         for (int j = 0; j < brickCols; j++) {
+    //             bricks[i][j] = new Bricks(Color.WHITE, 0);
+    //             bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
+    //         }
+    //     }
+    // }
+
+    
 
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;

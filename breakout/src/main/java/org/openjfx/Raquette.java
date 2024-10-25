@@ -1,9 +1,9 @@
-package main.java.org.openjfx;
+package org.openjfx;
 
 import javafx.animation.KeyFrame;
 import javafx.util.Duration;
 import javafx.animation.Timeline;
-import javafx.scene.Scene;
+//import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 
 

@@ -10,11 +10,9 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.TextAlignment;
+//import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import main.java.org.openjfx.Level;
-import main.java.org.openjfx.Raquette;
 
 public class BreakOut extends Application {
 
@@ -30,6 +28,8 @@ public class BreakOut extends Application {
     private double ballXPos = width / 2 ; // ball at the center at game start
     private double ballYPos = height / 2 ;
 
+    // ---------- POSITION BRIQUES   ----------
+   
 
     private boolean gameStarted = false;
     private Level l = new Level() ;
@@ -118,12 +118,12 @@ public class BreakOut extends Application {
             ballXPos = l.ballMovementX(ballXPos,width) ;
             ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
 
-            
-            if (ballYPos > height) {
-                gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
-                ballXPos = width / 2 ; // ball at the center at game start
-                ballYPos = height / 2 ;
-            }
+            // ---------- GAME OVER ----------
+            // TODO : tout ce qui est en rapport avec le gameover
+            isGameOver();
+
+            // ---------- BRIQUES ----------
+            this.afficheBricks(gc);
 
         //     miseEnPlaceBrique(gc); // leach : mise en place des brique selon leur couleur;
         //     setNewColor() ;
@@ -158,6 +158,28 @@ public class BreakOut extends Application {
 		// }
 
 	}
+
+    public void isGameOver(){
+        if (ballYPos > height) {
+            gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
+            ballXPos = width / 2 ; // ball at the center at game start
+            ballYPos = height / 2 ;
+        }
+    }
+
+    // leach : mise en place des brique selon leur couleur;
+    public void afficheBricks(GraphicsContext gc){
+        for (int i = 0; i < l.getBricksRows(); i++) {
+            for (int j = 0; j < l.getBricksCols(); j++) {
+                if (l.getBricks()[i][j].getExist()) {
+                    double brickX = j * (l.getBricks()[i][j].getBrickWidth()+ 5);
+                    double brickY = i * (l.getBricks()[i][j].getBrickHeight() + 5);
+                    gc.setFill(l.getBricks()[i][j].getColor()); // prendre la couleur de chaque brick
+                    gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
+                }
+            }
+        }
+    }
 
     public static void main(String[] args) {
         launch(args);
