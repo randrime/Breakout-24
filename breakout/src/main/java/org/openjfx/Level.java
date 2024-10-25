@@ -38,8 +38,8 @@ public class Level {
         this.spacePressed = false ;
         this.b = new Ball() ;
         this.r = new Raquette() ;
-        this.brickCols = 1 ;
-        this.brickRows = 1 ;
+        this.brickCols = 12 ;
+        this.brickRows = 5 ;
         this.bricks = new Bricks[brickRows][brickCols] ;
         setTab();
         this.score = new Score() ;
