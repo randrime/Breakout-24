@@ -37,5 +37,10 @@ public class Ball {
         return racketYPos - racketHeight / 2 - ballSize ;
     }
 
+    // ---------- VITESSE NEXT LEVEL ----------
+    public void setNLSpeed(){
+        ballXSpeed+=0.2;
+        ballYSpeed+=0.2;
+    }
     
 }

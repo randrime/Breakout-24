@@ -17,17 +17,20 @@ public class Level {
     private boolean rightPressed = false ;
     private boolean spacePressed = false ;
 
+    // ---------- LEVEL ----------
     // ---------- BRIQUES ----------
     private int brickRows ;
     private final int brickCols ;
     private Bricks[][] bricks ;
-
-    // ---------- LEVEL ----------
+    // ---------- OBJETS ----------
     private Raquette r ;
     private Ball b ;
+    private Score score ;
+    // ---------- PROPRE A LEVEL ----------
+    private int currentLevel ;
     // private int difficulté ;
-    // private int currentLevel = 1;
-    // private Score score = new Score();
+    
+    
    
     public Level(){
         this.leftPressed = false ;
@@ -35,10 +38,12 @@ public class Level {
         this.spacePressed = false ;
         this.b = new Ball() ;
         this.r = new Raquette() ;
-        this.brickCols = 12 ;
-        this.brickRows = 5;
+        this.brickCols = 1 ;
+        this.brickRows = 1 ;
         this.bricks = new Bricks[brickRows][brickCols] ;
         setTab();
+        this.score = new Score() ;
+        this.currentLevel = 1;
     //     this.difficulté = difficulté() ;
     }
 
@@ -51,6 +56,7 @@ public class Level {
     public Bricks[][] getBricks(){return this.bricks;}
     public int getBricksCols(){return this.brickCols;}
     public int getBricksRows(){return this.brickRows;}
+    public Score getScore(){return this.score;}
 
     // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
@@ -171,7 +177,7 @@ public class Level {
     }
 
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
-    public void setNewColor(double ballXPos, double ballYPos){
+    public void updateBrick(double ballXPos, double ballYPos){
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 if (bricks[i][j].getExist()) {
@@ -181,54 +187,40 @@ public class Level {
                         ballXPos <= brickX + bricks[i][j].getBrickWidth() &&
                         ballYPos + b.getBallSize() >= brickY &&
                         ballYPos <= brickY + bricks[i][j].getBrickHeight()) {
-                            bricks[i][j].setNewResistance();
+                            //Update de la brique
+                            bricks[i][j].updateBrick();
+                            //Update de la balle
                             b.collisionY();
-                        //score.incrementScore(10);
+                            //Update du score
+                            score.incrementScore(10);
                     }
                 }
             }
         }
     }
-
-
-
     
+    // ---------- NEXT LEVEL ----------
+    private boolean stageCleared(){ //vérifie si le niveau est réussi
+        for(int i =0; i<brickRows; i++){
+            for(int j = 0; j<brickCols; j++){
+                if(bricks[i][j].getExist()){
+                    return false; //s'il reste des briques, on return false
+                }
+            }
+        }
+        return true; //si toutes les briques sont détruites on return true
+    }
 
-    // private boolean stageCleared(){ //vérifie si le niveau est réussi
-    //     for(int i =0; i<brickRows; i++){
-    //         for(int j = 0; j<brickCols; j++){
-    //             if(bricks[i][j].exist){
-    //                 return false; //s'il reste des briques, on return false
-    //             }
-    //         }
-    //     }
-    //     return true; //si toutes les briques sont détruites on return true
-    // }
-
-    // private void nextLevel(){ //méthode pour passer au niveau suivant
-    //     racketDash = 3;
-    //     currentLevel++;
-
-    //     initialBricks();; //on réaffiche les briques
-    //     ballXSpeed += currentLevel; //on augmente la vitesse de la balle à chaque niveau
-    //     ballYSpeed += currentLevel;
-
-    //     ballXPos = width / 2; //reset position de la balle
-    //     ballYPos = width / 2;
-    // }
-
-    // private void resetBricks(){ //méthode pour reset le tableau de briques
-    //     bricks = new Bricks[brickRows][brickCols]; //on crée un nouveau tableau de briques
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             bricks[i][j] = new Bricks(Color.WHITE, 0);
-    //             bricks[i][j].exist = true; // Toutes les briques sont présentes au début de chaque niveau
-    //         }
-    //     }
-    // }
-
+    public void nextLevel(){ //méthode pour passer au niveau suivant
+        if (stageCleared()) {
+            currentLevel++;
+            r.resetDashAndCD();
+            setTab();
+            b.setNLSpeed() ;//on augmente la vitesse de la balle à chaque niveau
+            BreakOut.resetBallPos();
+        } 
+    }
     
-
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;
     // // }

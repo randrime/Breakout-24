@@ -24,7 +24,7 @@ public class Bricks {
     public int getResistance(){return this.resistance;}
 
     // ---------- COLLISION BALLE/BRIQUE ----------
-    public void setNewResistance(){
+    public void updateBrick(){
         // resistance de la brique
         if(this.color == Color.WHITE || this.resistance==0 ){ //si blanche elle va ce casser
             this.exist = false; 

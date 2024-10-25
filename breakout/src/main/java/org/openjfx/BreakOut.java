@@ -25,8 +25,8 @@ public class BreakOut extends Application {
 	private double racketYPos = height - 40 ;
 
     // ---------- POSITION BALLE ----------
-    private double ballXPos = width / 2 ; // ball at the center at game start
-    private double ballYPos = height / 2 ;
+    private static double ballXPos = width / 2 ; // ball at the center at game start
+    private static double ballYPos = height / 2 ;
 
     // ---------- POSITION BRIQUES   ----------
     private double brickX = 0 ;
@@ -128,28 +128,16 @@ public class BreakOut extends Application {
             this.afficheBricks(gc);
 
             // ---------- COLLISION BALLE/BRIQUES ----------
-            l.setNewColor(ballXPos, ballYPos) ;
+            l.updateBrick(ballXPos, ballYPos);
 
-        //     //code pour le score 
-        //     gc.fillText("Score: " + score.getCurrentScore(), width/2, height/2);
-        //     gc.setFill(Color.WHITE);
-        //     gc.setFont(Font.font(25));
-        //     gc.fillText(" High Score: " + score.getHighScore(),100 , 50);
+            // ---------- AFFICHAGE SCORE ----------
+            gc.setFill(Color.WHITE);
+            gc.fillText("Score: " + l.getScore().getCurrentScore(), width/2, height/2);
+            gc.setFont(Font.font(25));
+            gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
 
-
-        //     if(stageCleared()){
-        //         nextLevel();
-        //     }
-            
-        //     if (ballYPos > racketYPos){
-        //         gameStarted=false;
-        //         for (int i = 0; i < brickRows; i++) {
-        //             for (int j = 0; j < brickCols; j++) {
-        //                 bricks[i][j].exist = true; // Toutes les briques sont présentes au début
-        //             }
-        //         }
-        //         score.resetScore(); 
-        //     }
+            // ---------- NEXT LEVEL ----------
+            l.nextLevel() ;
 
 		} // else {
 		// 	gc.setStroke(Color.YELLOW);
@@ -162,12 +150,12 @@ public class BreakOut extends Application {
 	}
 
     // ---------- FONCTIONS ----------
-    // TODO : Reset du nombre de dash, de la position de la raquette, des briques et du score
+    // TODO : Reset du nombre de dash, de la position de la raquette et des briques
     public void isGameOver(){
-        if (ballYPos > height) {
+        if ((ballYPos > height) || (ballYPos > racketYPos)) {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
-            ballXPos = width / 2 ; // ball at the center at game start
-            ballYPos = height / 2 ;
+            resetBallPos();
+            l.getScore().resetScore();
         }
     }
 
@@ -183,6 +171,11 @@ public class BreakOut extends Application {
                 }
             }
         }
+    }
+
+    public static void resetBallPos(){
+        ballXPos = width / 2; //reset position de la balle
+        ballYPos = width / 2;
     }
 
     public static void main(String[] args) {

@@ -102,5 +102,13 @@ public class Raquette {
         }
     }
 
+    // ---------- RESET DU DASH ET DU COOLDOWN ----------
+    public void resetDashAndCD(){
+        this.dashInUse = false;
+        this.dashCooldown = false;
+        this.dashCooldownaux = false;
+        this.racketDash = 3;
+    }
+
 
 }
