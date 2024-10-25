@@ -57,14 +57,6 @@ public class Level {
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
 
-    public void setTab(){
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                this.bricks[i][j]=new Bricks(Color.WHITE,1);
-            }
-        }
-    }
-
     // Détecter les touches pressées
     public void isPress(Scene scene){
         scene.setOnKeyPressed(e -> {
@@ -154,38 +146,32 @@ public class Level {
     
         return collisionY && collisionX;
     }
-    
-    // public void initialBricks(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
-    //     for (int i = 0; i < brickRows; i++) {
-    //         for (int j = 0; j < brickCols; j++) {
-    //             int randomColor = (int)(Math.random()*3);
-    //             Color color;
-    //             int resistance;
 
-    //             switch (randomColor) {
-    //                 case 1:
-    //                     color = Color.BLUE;
-    //                     resistance = 1; // triple resistance
-    //                     break;  
-    //                 case 2:
-    //                     color = Color.VIOLET;
-    //                     resistance = 2; // double resistance
-    //                     break;  
+    public void setTab(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
+        for (int i = 0; i < brickRows; i++) {
+            for (int j = 0; j < brickCols; j++) {
+                int randomColor = (int)(Math.random()*3);
+                switch (randomColor) {
+                    case 1:
+                        this.bricks[i][j]=new Bricks(Color.BLUE,1);
+                        break;  
+                    case 2:
+                        this.bricks[i][j]=new Bricks(Color.VIOLET,2);
+                        break;  
 
-    //                 default:
-    //                     color = Color.WHITE;
-    //                     resistance = 0; // simple resistance
-    //                     break;
-    //             }
-    //             bricks[i][j] = new Bricks(color, resistance);
-    //         }
-    //     }    
-    // }
+                    default:
+                        this.bricks[i][j]=new Bricks(Color.WHITE,0);
+                        break;
+                }
+                
+            }
+        }
+    }
 
     // public void setNewColor(){
     //     for (int i = 0; i < brickRows; i++) {
     //         for (int j = 0; j < brickCols; j++) {
-    //             if (bricks[i][j].exist) {
+    //             if (bricks[i][j].getExist()) {
     //                 double brickX = j * (brickWidth + 5);
     //                 double brickY = i * (brickHeight + 5);
         
@@ -209,7 +195,7 @@ public class Level {
     //                     } // diminuer la resistance de la bricks
 
     //                     ballYSpeed = -ballYSpeed; 
-    //                     score.incrementScore(10);
+    //                     //score.incrementScore(10);
     //                 }
     //             }
     //         }

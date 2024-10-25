@@ -29,7 +29,8 @@ public class BreakOut extends Application {
     private double ballYPos = height / 2 ;
 
     // ---------- POSITION BRIQUES   ----------
-   
+    private double brickX = 0 ;
+    private double brickY = 0;
 
     private boolean gameStarted = false;
     private Level l = new Level() ;
@@ -172,8 +173,8 @@ public class BreakOut extends Application {
         for (int i = 0; i < l.getBricksRows(); i++) {
             for (int j = 0; j < l.getBricksCols(); j++) {
                 if (l.getBricks()[i][j].getExist()) {
-                    double brickX = j * (l.getBricks()[i][j].getBrickWidth()+ 5);
-                    double brickY = i * (l.getBricks()[i][j].getBrickHeight() + 5);
+                    brickX = j * (l.getBricks()[i][j].getBrickWidth()+ 5);
+                    brickY = i * (l.getBricks()[i][j].getBrickHeight() + 5);
                     gc.setFill(l.getBricks()[i][j].getColor()); // prendre la couleur de chaque brick
                     gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
                 }
