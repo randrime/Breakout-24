@@ -23,6 +23,9 @@ public class Bricks {
     public double getBrickHeight(){return this.brickHeight;}
     public int getResistance(){return this.resistance;}
 
+    // ---------- SETTER ----------
+    public void setExist(boolean b){ this.exist=b;}
+
     // ---------- COLLISION BALLE/BRIQUE ----------
     public void updateBrick(){
         // resistance de la brique

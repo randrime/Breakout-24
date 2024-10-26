@@ -62,6 +62,7 @@ public class BreakOut extends Application {
 
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
+            // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMenu);
         });
         
@@ -71,10 +72,6 @@ public class BreakOut extends Application {
             startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
         });
 
-         // Gestionnaire d'événements pour le bouton de retour
-        levelSelection.getBtnRetour().setOnAction(e -> {
-            stage.setScene(sceneMenu);
-        });
         
     }
 
@@ -205,11 +202,12 @@ public class BreakOut extends Application {
         ballYPos = width / 2;
     }
 
-    // ---------- AFFICHAGE MENU LEVEL ----------
+    // ---------- AFFICHAGE MENU LEVEL ---------- 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
+        levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         stage.setScene(levelScene);
-        
+    
         // Gestionnaire d'événements pour les boutons de niveau
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
             final int level = i + 1;
@@ -217,7 +215,13 @@ public class BreakOut extends Application {
                 startGame(stage, level);
             });
         }
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        levelSelection.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMenu);
+        });
     }
+
     
 
 }
