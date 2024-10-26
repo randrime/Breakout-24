@@ -62,6 +62,7 @@ public class Level {
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
+    public void setCurrentLevel(int i){this.currentLevel=i;}
 
     
     // Détecter les touches pressées

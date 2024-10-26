@@ -7,10 +7,11 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-//import javafx.scene.text.TextAlignment;
+import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -35,22 +36,19 @@ public class BreakOut extends Application {
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
     private Level l = new Level() ;
-    // private Score score = new Score();
+    private MenuLevel levelSelection = new MenuLevel() ;
+    private MenuPrincipal menu = new MenuPrincipal();
     
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
-
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
 
+    // ---------- FONCTIONS PRINCIPALES ----------
     @Override
     public void start(Stage stage) throws Exception {
-        // --------------------------
         // ---------- MENU ----------
-        // --------------------------
-        // Création du menu
-        MenuPrincipal menu = new MenuPrincipal();
 
         // Création d'une scène pour le menu
         Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
@@ -62,29 +60,47 @@ public class BreakOut extends Application {
             System.exit(0); // Exit the JVM
         });
 
-        // Ajout du event handler pour commencer le jeu
-        menu.getBoutonJouer().setOnAction(event -> { 
-
-            // ---------- FENETRE POUR JOUER ------------
-            Canvas canvas = new Canvas(width, height);
-            GraphicsContext gc = canvas.getGraphicsContext2D();
-            Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
-            tl.setCycleCount(Timeline.INDEFINITE);
-
-            canvas.setOnMouseClicked(e -> gameStarted = true); // Démarrer le jeu en cliquant
-
-            stage.setWidth(width);
-            stage.setHeight(height);
-            stage.setTitle("Breakout");
-            Scene scene = new Scene(new StackPane(canvas));
-            stage.setScene(scene);
-
-            // ---------- DETECTION SAISIE TOUCHE ----------
-            l.isPress(scene);
-
-            stage.show();
-            tl.play();
+        // Ajout du gestionnaire d'événements pour le bouton Niveaux
+        menu.getBoutonNiveaux().setOnAction(event -> {
+            showLevelSelection(stage, sceneMenu);
         });
+        
+        // Ajout du event handler pour commencer le jeu
+        // Modification du gestionnaire d'événements pour le bouton Jouer
+        menu.getBoutonJouer().setOnAction(event -> { 
+            startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
+        });
+
+         // Gestionnaire d'événements pour le bouton de retour
+        levelSelection.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMenu);
+        });
+        
+    }
+
+    private void startGame(Stage stage, int level){
+        // ---------- SET LEVEL ----------
+        l.setCurrentLevel(level);
+
+        // ---------- FENETRE POUR JOUER ------------
+        Canvas canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        tl.setCycleCount(Timeline.INDEFINITE);
+
+        canvas.setOnMouseClicked(e -> gameStarted = true); 
+        
+        stage.setWidth(width);
+        stage.setHeight(height);
+        stage.setTitle("Breakout");
+        Scene scene = new Scene(new StackPane(canvas));
+        stage.setScene(scene);
+
+        // ---------- DETECTION SAISIE TOUCHE ----------
+        l.isPress(scene);
+        
+        stage.show();
+        tl.play();
     }
 
 
@@ -139,17 +155,27 @@ public class BreakOut extends Application {
             // ---------- NEXT LEVEL ----------
             l.nextLevel() ;
 
-		} // else {
-		// 	gc.setStroke(Color.YELLOW);
-		// 	gc.setTextAlign(TextAlignment.CENTER);
-		// 	gc.strokeText("Click to Start", width / 2, height / 2);
-		// 	ballXPos = width / 2;
-		// 	ballYPos = height / 2;
-		// }
+		} else {
+			gc.setStroke(Color.YELLOW);
+			gc.setTextAlign(TextAlignment.CENTER);
+			gc.strokeText("Click to Start", width / 2, height / 2);
+			ballXPos = width / 2;
+			ballYPos = height / 2;
+		}
 
 	}
 
-    // ---------- FONCTIONS ----------
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+
+
+
+
+
+
+    // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
     public void isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
@@ -173,13 +199,25 @@ public class BreakOut extends Application {
         }
     }
 
+    // ---------- RESET DE LA POSITION DE LA BALLE ----------
     public static void resetBallPos(){
         ballXPos = width / 2; //reset position de la balle
         ballYPos = width / 2;
     }
 
-    public static void main(String[] args) {
-        launch(args);
+    // ---------- AFFICHAGE MENU LEVEL ----------
+    private void showLevelSelection(Stage stage, Scene sceneMenu) {
+        Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
+        stage.setScene(levelScene);
+        
+        // Gestionnaire d'événements pour les boutons de niveau
+        for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
+            final int level = i + 1;
+            levelSelection.getLevelButtons()[i].setOnAction(e -> {
+                startGame(stage, level);
+            });
+        }
     }
+    
 
 }
