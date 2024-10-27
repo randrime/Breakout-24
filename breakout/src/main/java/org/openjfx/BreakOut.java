@@ -100,25 +100,6 @@ public class BreakOut extends Application {
         tl.play();
     }
 
-    //Fonction auxiliaire 
-    private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        levelSelection = new MenuLevel();
-        Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
-        stage.setScene(levelScene);
-    
-        // Gestionnaire d'événements pour les boutons de niveau
-        for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
-            final int level = i + 1;
-            levelSelection.getLevelButtons()[i].setOnAction(e -> {
-                startGame(stage, level);
-            });
-        }
-    
-        // Gestionnaire d'événements pour le bouton de retour
-        levelSelection.getBtnRetour().setOnAction(e -> {
-            stage.setScene(sceneMenu);
-        });
-    }
 
 
     private void run(GraphicsContext gc) {     
