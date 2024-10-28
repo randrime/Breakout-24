@@ -33,7 +33,7 @@ public class MenuPrincipal {
         btnNiveaux = new Button("Niveaux"); 
 
         // Ajout des boutons dans la box du menu
-        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores,btnNiveaux, btnQuitter);
+        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnQuitter);
     }
 
     public VBox getMenuBox() {
@@ -55,8 +55,9 @@ public class MenuPrincipal {
     public Button getBoutonQuitter() {
         return btnQuitter;
     }
-
+    
     public Button getBoutonNiveaux(){
         return btnNiveaux ; 
     }
+
 }

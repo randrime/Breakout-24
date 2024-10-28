@@ -16,13 +16,9 @@ public class Score {
     }
 
     // les accesseurs des champs
-    public int getCurrentScore(){
-        return this.currentScore ; 
-    }
+    public int getCurrentScore(){return this.currentScore ;}
 
-    public int getHighScore(){
-        return this.highScore ; 
-    }
+    public int getHighScore(){return this.highScore ;}
 
     //Réinitialisation du score actuel
     public void resetScore(){
