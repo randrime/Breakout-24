@@ -40,7 +40,6 @@ public class BreakOut extends Application {
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
-    private StackPane mainContent;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
@@ -53,8 +52,6 @@ public class BreakOut extends Application {
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
     public void start(Stage stage) throws Exception {
-        mainContent = new StackPane(); //pour superposer le jeu et le menu pause
-
         //On initialise le menu pause
         menuPause = new MenuPause(
             this::resume,
@@ -81,7 +78,6 @@ public class BreakOut extends Application {
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
         menu.getBoutonJouer().setOnAction(event -> { 
-            System.out.println("Bouton cliqué");
             startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
         });
     }
@@ -94,18 +90,21 @@ public class BreakOut extends Application {
         l.setCurrentLevel(level);
 
         // ---------- FENETRE POUR JOUER ------------
+        StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        canvas.setOnMouseClicked(e -> gameStarted = true); 
+        canvas.setOnMouseClicked(e -> gameStarted = true);
 
-        //on les ajoute à mainContent afin de superposer menuPause sur canvas
-        mainContent.getChildren().addAll(canvas,menuPause);
+        //on vide gameContent
+        gameContent.getChildren().clear();
+        //on superpose menuPause sur canvas
+        gameContent.getChildren().addAll(canvas,menuPause);
 
         //créer la scène de jeu
-        sceneJeu = new Scene(mainContent, width, height);
+        sceneJeu = new Scene(gameContent, width, height);
         stage.setScene(sceneJeu);
         configurePauseControl(sceneJeu);
       
@@ -212,7 +211,7 @@ public class BreakOut extends Application {
     // ---------- RESET DE LA POSITION DE LA BALLE ----------
     public static void resetBallPos(){
         ballXPos = width / 2; //reset position de la balle
-        ballYPos = width / 2;
+        ballYPos = height / 2;
     }
 
     // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
@@ -241,15 +240,16 @@ public class BreakOut extends Application {
     }
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
-    private void showMainMenu(Stage stage) {
-        stage.setScene(sceneMainMenu);
+    private void showMainMenu(Stage stage) {        
+       stage.setScene(sceneMainMenu);
+       gameStarted = false;
     }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             menuPause.hideMenu(); //on ferme le menu pause
 
-            BreakOut.resetBallPos();
+            resetBallPos();
             l.getRaquette().resetDashAndCD();
             l.getRaquette().resetColorAndSpeed();
             resetRacketPos();
@@ -268,14 +268,18 @@ public class BreakOut extends Application {
         //fonction pour afficher le menu PAUSE quand on appuie sur ECHAP
         private void configurePauseControl(Scene scene) {
             scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> { //ajout d'un filtre d'event
-                if (event.getCode() == KeyCode.ESCAPE) {          //quand échap est pressée
-                    if (!menuPause.pausedProperty().get()) { //si le jeu n'est pas en pause
+                if (event.getCode() == KeyCode.ESCAPE) {
+                    if(gameStarted){
+                        if (!menuPause.pausedProperty().get()) { //si le jeu n'est pas en pause
                         //on stop la timeline et on affiche le menu
-                        tl.pause(); 
-                        menuPause.showPauseMenu();
-                    }
-                    event.consume(); //empêche les autres gestionnaires de recevoir ECHAP
-                }
+                            tl.pause(); 
+                            menuPause.showPauseMenu();
+                        }else{
+                            event.consume();
+                        }
+                    }          
+                    event.consume(); //empêche les autres gestionnaires de recevoir ECHAP   
+                }                    //quand échap est pressée
             });
         }
 }
