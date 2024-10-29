@@ -92,7 +92,6 @@ public class Level {
                     break;
                 case SPACE:
                     spacePressed = false; // La touche espace est relâchée
-                    break;
                 default:
                     break;
             }
