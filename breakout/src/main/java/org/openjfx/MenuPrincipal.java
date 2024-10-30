@@ -18,7 +18,7 @@ public class MenuPrincipal {
 
 
     public MenuPrincipal() {
-        menuBox = new VBox(20);
+        menuBox = new VBox(40);
         menuBox.setPadding(new Insets(20));
         menuBox.setAlignment(Pos.CENTER);
 
@@ -36,11 +36,21 @@ public class MenuPrincipal {
         menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnQuitter);
 
         // Ajouter un background à la VBox
-        Image backgroundImage = new Image("https://static.vecteezy.com/system/resources/previews/007/115/713/non_2x/the-old-vintage-black-brick-wall-background-with-lighting-decoration-and-dark-tone-style-for-background-design-concept-free-photo.jpg");
+        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
         BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, 
         new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
         Background bgMenu = new Background(bgImage);
         menuBox.setBackground(bgMenu);
+
+        // Modifications du label
+        titleLabel.setStyle("-fx-font-size: 100;");
+        titleLabel.getStyleClass().add("titre-menu");
+
+        // Modifications des boutons
+        btnJouer.getStyleClass().add("arcade-button");
+        btnOption.getStyleClass().add("arcade-button");
+        btnMeilleursScores.getStyleClass().add("arcade-button");
+        btnQuitter.getStyleClass().add("arcade-button");
     }
 
     public VBox getMenuBox() {

@@ -44,6 +44,8 @@ public class BreakOut extends Application {
     private Color racketColor = Color.BLUE;
     private int racketDash = 3;
 
+    
+
 
     private boolean stageCleared(){ //vérifie si le niveau est réussi
         for(int i =0; i<brickRows; i++){
@@ -80,11 +82,15 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
+        // Pour charger la police style arcade/rétro (ne fonctionne pas)
+        // Font.loadFont(getClass().getResourceAsStream("/fonts/PressStart2P-Regular.ttf"), 10);
+
         // Création du menu
         MenuPrincipal menu = new MenuPrincipal();
 
         // Création d'une scène pour le menu
         Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
+        sceneMenu.getStylesheets().add("org/openjfx/styles.css");
         stage.setScene(sceneMenu);
         stage.show();
 
