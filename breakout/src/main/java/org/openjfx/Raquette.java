@@ -1,9 +1,9 @@
 package org.openjfx;
 
 import javafx.animation.KeyFrame;
-import javafx.util.Duration;
 import javafx.animation.Timeline;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 
 public class Raquette {
@@ -110,5 +110,9 @@ public class Raquette {
         this.racketDash = 3;
     }
 
-
+    // ---------- RESET DE LA COULEUR ET DE LA VITESSE DE LA RAQUETTE ----------
+    public void resetColorAndSpeed(){
+        this.racketColor = Color.BLUE;
+        this.racketSpeed = 3;
+    }
 }

@@ -16,7 +16,6 @@ public class Level {
     private boolean leftPressed = false ;
     private boolean rightPressed = false ;
     private boolean spacePressed = false ;
-
     // ---------- LEVEL ----------
     // ---------- BRIQUES ----------
     private int brickRows ;
@@ -57,6 +56,7 @@ public class Level {
     public int getBricksCols(){return this.brickCols;}
     public int getBricksRows(){return this.brickRows;}
     public Score getScore(){return this.score;}
+    public int getCurrentLevel(){return this.currentLevel;}
 
     // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
@@ -64,7 +64,7 @@ public class Level {
     public void setRightPressed(boolean b){ this.rightPressed=b;}
     public void setCurrentLevel(int i){this.currentLevel=i;}
 
-    
+
     // Détecter les touches pressées
     public void isPress(Scene scene){
         scene.setOnKeyPressed(e -> {
@@ -221,7 +221,7 @@ public class Level {
             BreakOut.resetBallPos();
         } 
     }
-    
+
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;
     // // }

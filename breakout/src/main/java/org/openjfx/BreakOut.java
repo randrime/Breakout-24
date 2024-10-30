@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -22,7 +23,7 @@ public class BreakOut extends Application {
 	private static final int height = 768;
 
     // ---------- POSITION RAQUETTE ----------
-    private double racketXPos = width / 2.;
+    private static double racketXPos = width / 2.;
 	private double racketYPos = height - 40 ;
 
     // ---------- POSITION BALLE ----------
@@ -35,10 +36,13 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
-    private Level l = new Level() ;
+    private Level l = new Level();
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
-    
+    private MenuPause menuPause;
+    private Scene sceneMainMenu;
+    private Scene sceneJeu;
+    private Timeline tl;
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
@@ -48,11 +52,16 @@ public class BreakOut extends Application {
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
     public void start(Stage stage) throws Exception {
-        // ---------- MENU ----------
+        //On initialise le menu pause
+        menuPause = new MenuPause(
+            this::resume,
+            this::restartLevel,
+            () -> showMainMenu(stage)
+        );
 
-        // Création d'une scène pour le menu
-        Scene sceneMenu = new Scene(menu.getMenuBox(), width, height);
-        stage.setScene(sceneMenu);
+        // Création d'une scène pour le menu principal
+        sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
+        stage.setScene(sceneMainMenu);
         stage.show();
 
         // Ajout du event handler pour quitter le jeu
@@ -63,7 +72,7 @@ public class BreakOut extends Application {
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
             // ---------- AFFICHAGE MENU LEVEL ---------- 
-            showLevelSelection(stage, sceneMenu);
+            showLevelSelection(stage, sceneMainMenu);
         });
         
         // Ajout du event handler pour commencer le jeu
@@ -71,39 +80,44 @@ public class BreakOut extends Application {
         menu.getBoutonJouer().setOnAction(event -> { 
             startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
         });
-
-        
     }
 
     private void startGame(Stage stage, int level){
+        // ---------- MASQUER LE MENU PAUSE --------
+        menuPause.hideMenu();
+
         // ---------- SET LEVEL ----------
         l.setCurrentLevel(level);
 
         // ---------- FENETRE POUR JOUER ------------
+        StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(width, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
-        Timeline tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
+        tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        canvas.setOnMouseClicked(e -> gameStarted = true); 
-        
-        stage.setWidth(width);
-        stage.setHeight(height);
+        canvas.setOnMouseClicked(e -> gameStarted = true);
+
+        //on vide gameContent
+        gameContent.getChildren().clear();
+        //on superpose menuPause sur canvas
+        gameContent.getChildren().addAll(canvas,menuPause);
+
+        //créer la scène de jeu
+        sceneJeu = new Scene(gameContent, width, height);
+        stage.setScene(sceneJeu);
+        configurePauseControl(sceneJeu);
+      
         stage.setTitle("Breakout");
-        Scene scene = new Scene(new StackPane(canvas));
-        stage.setScene(scene);
 
         // ---------- DETECTION SAISIE TOUCHE ----------
-        l.isPress(scene);
-        
+        l.isPress(sceneJeu);
+
         stage.show();
         tl.play();
     }
 
-
-
-    private void run(GraphicsContext gc) {     
-
+    private void run(GraphicsContext gc) {  
         // ---------- AFFICHAGE FENETRE JOUER ----------
 		gc.setFill(Color.BLACK); 
 		gc.fillRect(0, 0, width, height);
@@ -111,6 +125,9 @@ public class BreakOut extends Application {
 		gc.setFont(Font.font(25));
         gc.setFill(Color.WHITE);
         
+        if(menuPause.pausedProperty().get()){
+          return;
+        }
 
 		if(gameStarted) {
 
@@ -167,11 +184,6 @@ public class BreakOut extends Application {
     }
 
 
-
-
-
-
-
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
     public void isGameOver(){
@@ -199,7 +211,12 @@ public class BreakOut extends Application {
     // ---------- RESET DE LA POSITION DE LA BALLE ----------
     public static void resetBallPos(){
         ballXPos = width / 2; //reset position de la balle
-        ballYPos = width / 2;
+        ballYPos = height / 2;
+    }
+
+    // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
+    public static void resetRacketPos(){
+        racketXPos = width / 2.;
     }
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
@@ -222,6 +239,47 @@ public class BreakOut extends Application {
         });
     }
 
-    
+    // --------- AFFICHAGE MENU PRINCIPAL ---------
+    private void showMainMenu(Stage stage) {        
+       stage.setScene(sceneMainMenu);
+       gameStarted = false;
+    }
 
+    //---------FONCTIONS POUR LE MENU PAUSE---------
+        public void restartLevel(){
+            menuPause.hideMenu(); //on ferme le menu pause
+
+            resetBallPos();
+            l.getRaquette().resetDashAndCD();
+            l.getRaquette().resetColorAndSpeed();
+            resetRacketPos();
+            l.setTab();     
+            l.getScore().resetScore();
+
+            gameStarted = false;
+            tl.play();
+        }
+
+        public void resume(){
+            menuPause.hideMenu();
+            tl.play();
+        }
+
+        //fonction pour afficher le menu PAUSE quand on appuie sur ECHAP
+        private void configurePauseControl(Scene scene) {
+            scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> { //ajout d'un filtre d'event
+                if (event.getCode() == KeyCode.ESCAPE) {
+                    if(gameStarted){
+                        if (!menuPause.pausedProperty().get()) { //si le jeu n'est pas en pause
+                        //on stop la timeline et on affiche le menu
+                            tl.pause(); 
+                            menuPause.showPauseMenu();
+                        }else{
+                            event.consume();
+                        }
+                    }          
+                    event.consume(); //empêche les autres gestionnaires de recevoir ECHAP   
+                }                    //quand échap est pressée
+            });
+        }
 }
