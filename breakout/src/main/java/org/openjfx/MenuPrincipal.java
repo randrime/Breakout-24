@@ -1,6 +1,4 @@
 package org.openjfx;
-
-
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -17,7 +15,7 @@ public class MenuPrincipal {
     private Button btnOption;
     private Button btnMeilleursScores;
     private Button btnQuitter;
-    private Button btnNiveaux ; 
+    private Button btnNiveaux;
 
 
     public MenuPrincipal() {
@@ -77,9 +75,8 @@ public class MenuPrincipal {
     public Button getBoutonQuitter() {
         return btnQuitter;
     }
-    
+
     public Button getBoutonNiveaux(){
         return btnNiveaux ; 
     }
-
 }
