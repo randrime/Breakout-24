@@ -25,13 +25,24 @@ public class GameOver {
         Text gameOverText = new Text("Game Over"); // texte we want to write in the layout
         gameOverText.setFont(Font.font(30));
 
+        Text scoreText = new Text("Score: " + this.breakout.getLevelScore());
+        
+        Button restarButton = new Button("Restart");
+        restarButton.setOnAction(event ->{this.breakout.restartLevel();
+                                      this.GOStage.close();});   
+
+        Button mainButton = new Button("Main Page");
+        mainButton.setOnAction(event ->{this.breakout.showMainFromGO(GOStage);
+                                    this.GOStage.close();});
+
         //creating the layout and adding elements
 
-        VBox layout = new VBox(10,gameOverText); // to create a vertical box 
+        VBox layout = new VBox(10,gameOverText, scoreText, restarButton, mainButton); // to create a vertical box 
         layout.setAlignment(Pos.CENTER); // pos of the vertical box in the center
 
-        Scene scene = new Scene(layout,300,200);
+        Scene scene = new Scene(layout,this.breakout.getWidth(),this.breakout.getHeight());
         this.GOStage.setScene(scene);
+
     }
 
     public void callWindow(){
