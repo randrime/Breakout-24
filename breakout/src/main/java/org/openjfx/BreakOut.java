@@ -191,6 +191,8 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             l.getScore().resetScore();
+            GameOver GOScreen = new GameOver(this);
+            GOScreen.callWindow();
         }
     }
 
