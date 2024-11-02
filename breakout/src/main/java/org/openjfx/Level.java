@@ -217,9 +217,17 @@ public class Level {
             currentLevel++;
             r.resetDashAndCD();
             setTab();
-            b.setNLSpeed() ;//on augmente la vitesse de la balle à chaque niveau
+            b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
             BreakOut.resetBallPos();
         } 
+    }
+
+    // --------- CURRENT LEVEL ----------
+
+    public void updateCurrentLevelDifficulty(){
+        if (score.getCurrentScore()%50 == 0 ){} //tous les 20 points
+        b.changeSpeed(0.1);
+        b.changeSize(-1);
     }
 
     // // private int difficulté(){
