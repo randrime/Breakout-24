@@ -129,12 +129,8 @@ public class Level {
     }
 
     public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
-        if (ballYPos <= 0) {
-            b.collisionY() ;
-        } 
-        if (isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
+        if (ballYPos <= 0 || isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
             b.collisionY();
-            return b.collisionRacket(racketYPos, r.getRacketHeight()) ;
         }
         return b.ballMovementY(ballYPos) ;
     }
