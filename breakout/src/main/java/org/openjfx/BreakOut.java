@@ -144,6 +144,7 @@ public class BreakOut extends Application {
             l.dash();
    
             // ---------- AFFICHAGE BALLE ----------
+            gc.setFill(l.getBall().getBallColor());
             gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
 
             // ---------- MOUVEMENT DE LA BALLE ----------

@@ -190,6 +190,8 @@ public class Level {
                             b.collisionY();
                             //Update du score
                             score.incrementScore(10);
+                            //update de la difficulté
+                            updateCurrentLevelDifficulty();
                     }
                 }
             }
@@ -221,10 +223,22 @@ public class Level {
     // --------- CURRENT LEVEL ----------
 
     public void updateCurrentLevelDifficulty(){
-        if (score.getCurrentScore()%50 == 0 ){} //tous les 20 points
-        b.changeSpeed(0.1);
-        b.changeSize(-1);
+        int currentScore = score.getCurrentScore();
+    
+        if (currentScore % 50 == 0) {
+            b.changeSpeed(0.2); // Augmente légèrement la vitesse tous les 50 points
+        }
+        
+        if (currentScore % 100 == 0) {
+            b.changeSize(-1); // Diminue la taille tous les 100 points
+        }
+        
+        if (currentScore % 20 == 0) {
+            b.changePower(1); // Augmente la puissance tous les 150 points
+        }
     }
+
+
 
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;

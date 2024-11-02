@@ -87,15 +87,15 @@ public class Ball {
     }
 
     public void resetToBallDefault(){
-        setBallXSpeed(1.0);
-        setBallYSpeed(1.0);
+        setBallXSpeed(1.5);
+        setBallYSpeed(1.5);
         setBallSize(10);
         setBallPower(1);
         this.ballColor = Color.WHITE; 
     }
 
     public void setNextLevelSpeed(){ 
-        changeSpeed(0.2);
+        changeSpeed(1.0);
     }
 
     // ---------- COLLISION BALLE/RAQUETTE ----------
