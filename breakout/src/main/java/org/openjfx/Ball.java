@@ -9,9 +9,9 @@ public class Ball {
     private int ballPower ;   
 
     private static final double MIN_SPEED = 0.5;
-    private static final double MAX_SPEED = 5.0;
+    private static final double MAX_SPEED = 10.0;
     private static final int MIN_SIZE = 5;
-    private static final int MAX_SIZE = 20;
+    private static final int MAX_SIZE = 25;
     private static final int MIN_POWER = 1;
     private static final int MAX_POWER = 10; 
     
@@ -89,7 +89,7 @@ public class Ball {
     public void resetToBallDefault(){
         setBallXSpeed(1.5);
         setBallYSpeed(1.5);
-        setBallSize(10);
+        setBallSize(MAX_SIZE);
         setBallPower(1);
         this.ballColor = Color.WHITE; 
     }

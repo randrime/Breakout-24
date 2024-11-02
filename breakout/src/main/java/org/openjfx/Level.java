@@ -216,6 +216,8 @@ public class Level {
             r.resetDashAndCD();
             setTab();
             b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
+            b.changeSize(-1); // on diminue la taille, minimum 5
+            b.changeColor(getColorForLevel(currentLevel));
             BreakOut.resetBallPos();
         } 
     }
@@ -229,15 +231,34 @@ public class Level {
             b.changeSpeed(0.2); // Augmente légèrement la vitesse tous les 50 points
         }
         
-        if (currentScore % 100 == 0) {
-            b.changeSize(-1); // Diminue la taille tous les 100 points
+        if (currentScore % 50 == 0) {
+            b.changeSize(-1); // Diminue la taille tous les 50 points
         }
         
         if (currentScore % 20 == 0) {
-            b.changePower(1); // Augmente la puissance tous les 150 points
+            b.changePower(1); // Augmente la puissance tous les 20 points
         }
     }
 
+    public Color getColorForLevel(int level) {
+        switch (level) {
+            case 1: return Color.WHITE;
+            case 2: return Color.YELLOW;
+            case 3: return Color.GREEN;
+            case 4: return Color.BLUE;
+            case 5: return Color.RED;
+            case 6: return Color.ORANGE;
+            case 7: return Color.PURPLE;
+            case 8: return Color.PINK;
+            case 9: return Color.CYAN;
+            case 10: return Color.MAGENTA;
+            default: return Color.WHITE;
+        }
+    }
+
+    public void resetBall() {
+        b.resetToBallDefault();
+    }
 
 
     // // private int difficulté(){
