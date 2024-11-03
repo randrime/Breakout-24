@@ -48,6 +48,7 @@ public class BreakOut extends Application {
     public int getHeight(){ return height ; }
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
+    public int getLevelScore(){ return l.getScore().getCurrentScore();}
 
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
@@ -190,6 +191,8 @@ public class BreakOut extends Application {
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
+            GameOver GOScreen = new GameOver(this);
+            GOScreen.callWindow();
             l.getScore().resetScore();
         }
     }
@@ -240,23 +243,36 @@ public class BreakOut extends Application {
     }
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
-    private void showMainMenu(Stage stage) {        
+    public void showMainMenu(Stage stage) {    
        stage.setScene(sceneMainMenu);
        gameStarted = false;
+
+    }
+
+    public void resetAll(){
+        gameStarted = false;
+        resetBallPos();
+        resetBallPos();
+        l.getRaquette().resetDashAndCD();
+        l.getRaquette().resetColorAndSpeed();
+        resetRacketPos();
+        l.setTab();     
+        l.getScore().resetScore();
+
+    }
+    public void showMainFromGO(Stage stage){
+        if(tl != null){
+            tl.stop();
+        }
+        resetAll();
+        Stage primaryStage = (Stage)sceneJeu.getWindow();
+        primaryStage.setScene(sceneMainMenu);
     }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             menuPause.hideMenu(); //on ferme le menu pause
-
-            resetBallPos();
-            l.getRaquette().resetDashAndCD();
-            l.getRaquette().resetColorAndSpeed();
-            resetRacketPos();
-            l.setTab();     
-            l.getScore().resetScore();
-
-            gameStarted = false;
+            resetAll();
             tl.play();
         }
 
