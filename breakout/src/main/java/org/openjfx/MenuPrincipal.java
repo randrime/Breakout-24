@@ -1,4 +1,5 @@
 package org.openjfx;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -10,13 +11,13 @@ import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.VBox;
 
 public class MenuPrincipal {
+
     private VBox menuBox;
     private Button btnJouer;
     private Button btnOption;
     private Button btnMeilleursScores;
     private Button btnQuitter;
     private Button btnNiveaux;
-
 
     public MenuPrincipal() {
         menuBox = new VBox(40);
@@ -39,14 +40,16 @@ public class MenuPrincipal {
 
         // Ajouter un background à la VBox
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
-        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, 
-        new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
+        // Pas encore réussi à mettre une image en local -> à voir
+        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
+                new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
         Background bgMenu = new Background(bgImage);
         menuBox.setBackground(bgMenu);
 
         // Modifications du label
         titleLabel.setStyle("-fx-font-size: 100;");
         titleLabel.getStyleClass().add("titre-menu");
+        menuBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
 
         // Modifications des boutons
         btnJouer.getStyleClass().add("arcade-button");
@@ -76,7 +79,7 @@ public class MenuPrincipal {
         return btnQuitter;
     }
 
-    public Button getBoutonNiveaux(){
-        return btnNiveaux ; 
+    public Button getBoutonNiveaux() {
+        return btnNiveaux;
     }
 }
