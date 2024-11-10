@@ -258,8 +258,8 @@ public class BreakOut extends Application {
         resetRacketPos();
         l.setTab();     
         l.getScore().resetScore();
-
     }
+    
     public void showMainFromGO(Stage stage){
         if(tl != null){
             tl.stop();
