@@ -89,6 +89,10 @@ public class BreakOut extends Application {
         // ---------- SET LEVEL ----------
         l.setCurrentLevel(level);
 
+        // ---------- PROPRIETES INITIAL DE LA BALLE ----------
+        l.getBall().resetToBallDefault(); 
+        l.getBall().changeColor(l.getColorForLevel(level));
+
         // ---------- FENETRE POUR JOUER ------------
         StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(width, height);
@@ -144,6 +148,7 @@ public class BreakOut extends Application {
             l.dash();
    
             // ---------- AFFICHAGE BALLE ----------
+            gc.setFill(l.getBall().getBallColor());
             gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
 
             // ---------- MOUVEMENT DE LA BALLE ----------
@@ -191,6 +196,7 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             l.getScore().resetScore();
+            l.resetBall(); // Réinitialise les propriétés de la balle
         }
     }
 
@@ -255,6 +261,7 @@ public class BreakOut extends Application {
             resetRacketPos();
             l.setTab();     
             l.getScore().resetScore();
+            l.resetBall();
 
             gameStarted = false;
             tl.play();
