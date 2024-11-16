@@ -40,6 +40,7 @@ public class BreakOut extends Application {
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
+    private gameOver gameOver;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
@@ -59,7 +60,7 @@ public class BreakOut extends Application {
             this::restartLevel,
             () -> showMainMenu(stage)
         );
-
+        
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
         stage.setScene(sceneMainMenu);
@@ -86,6 +87,11 @@ public class BreakOut extends Application {
     private void startGame(Stage stage, int level){
         // ---------- MASQUER LE MENU PAUSE --------
         menuPause.hideMenu();
+
+        //Initialistion de GameOver
+        gameOver = new gameOver();
+        gameOver.setStage(stage);
+
 
         // ---------- SET LEVEL ----------
         l.setCurrentLevel(level);
@@ -151,10 +157,6 @@ public class BreakOut extends Application {
             ballXPos = l.ballMovementX(ballXPos,width) ;
             ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
 
-            // ---------- GAME OVER ----------
-            // TODO : tout ce qui est en rapport avec le gameover
-            isGameOver();
-
             // ---------- AFFICHAGE BRIQUES ----------
             this.afficheBricks(gc);
 
@@ -167,8 +169,16 @@ public class BreakOut extends Application {
             gc.setFont(Font.font(25));
             gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
 
-            // ---------- NEXT LEVEL ----------
+            // ---------- GAME OVER ET UPDATE LE LEVEL ----------
+            if(isGameOver()){
+                System.out.println(l.getCurrentLevel());
+                GameOver();
+                l.setCurrentLevel(l.getCurrentLevel());
+            }
+            else{
+                // ---------- NEXT LEVEL ----------
             l.nextLevel() ;
+            }
 
 		} else {
 			gc.setStroke(Color.YELLOW);
@@ -187,17 +197,27 @@ public class BreakOut extends Application {
 
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
-    public void isGameOver(){
+    public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
+            return true;
+        }
+        return false;   
+    }
+    public void GameOver(){
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
-            GameOver GOScreen = new GameOver(this);
-            GOScreen.callWindow();
+            tl.stop();
+            gameOver.showGameOver(this.getLevelScore(), this::restartLevel2, () -> showMainMenu(gameOver.getStage()));
+            
+            Scene gameOverScene = new Scene(gameOver, width, height);
+            
+            gameOver.getStage().setScene(gameOverScene);
+            
             l.getScore().resetScore();
-        }
+
     }
 
-    // leach : mise en place des brique selon leur couleur;
+    //---------- MISE EN PLACE DES BRIQUE SELON LEUR COULEUR-------------
     public void afficheBricks(GraphicsContext gc){
         for (int i = 0; i < l.getBricksRows(); i++) {
             for (int j = 0; j < l.getBricksCols(); j++) {
@@ -220,6 +240,12 @@ public class BreakOut extends Application {
     // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
     public static void resetRacketPos(){
         racketXPos = width / 2.;
+    }
+
+    //----------- RESET DE SCENE POUR GAME OVER -----------
+    public void setScene(Scene scene){
+        Stage primStage = (Stage) sceneJeu.getWindow();
+        primStage.setScene(scene);
     }
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
@@ -251,8 +277,6 @@ public class BreakOut extends Application {
 
     public void resetAll(){
         gameStarted = false;
-        resetBallPos();
-        resetBallPos();
         l.getRaquette().resetDashAndCD();
         l.getRaquette().resetColorAndSpeed();
         resetRacketPos();
@@ -260,20 +284,21 @@ public class BreakOut extends Application {
         l.getScore().resetScore();
     }
     
-    public void showMainFromGO(Stage stage){
-        if(tl != null){
-            tl.stop();
-        }
-        resetAll();
-        Stage primaryStage = (Stage)sceneJeu.getWindow();
-        primaryStage.setScene(sceneMainMenu);
-    }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             menuPause.hideMenu(); //on ferme le menu pause
             resetAll();
+            gameStarted = false;
             tl.play();
+        }
+
+        public void restartLevel2(){
+            resetAll();
+            tl.play();
+
+            Stage stage = gameOver.getStage();
+            startGame(stage, l.getCurrentLevel());
         }
 
         public void resume(){
