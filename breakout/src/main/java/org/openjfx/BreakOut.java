@@ -124,8 +124,10 @@ public class BreakOut extends Application {
         tl.play();
     }
 
-    private void run(GraphicsContext gc) {  
-        // ---------- AFFICHAGE FENETRE JOUER ----------
+
+
+    private void run(GraphicsContext gc) {
+        // black background: TODO add better graphics using layers.
 		gc.setFill(Color.BLACK); 
 		gc.fillRect(0, 0, width, height);
 		gc.setFill(Color.WHITE);
