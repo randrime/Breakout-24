@@ -1,9 +1,9 @@
 package org.openjfx;
 
 import javafx.animation.KeyFrame;
-import javafx.util.Duration;
 import javafx.animation.Timeline;
 import javafx.scene.paint.Color;
+import javafx.util.Duration;
 
 
 public class Raquette {
@@ -52,7 +52,7 @@ public class Raquette {
     // ---------- MOUVEMENT GAUCHE/DROITE ----------
     public double moveLeft(double racketXPos){
         // Limite à gauche
-        if (racketXPos-this.racketWidth/2 < 0) {
+        if (racketXPos-this.racketWidth/2 < 1) {
             return this.racketWidth/2 ;
         }
         // Déplacement fluide vers la gauche
@@ -60,7 +60,7 @@ public class Raquette {
     }              
     public double moveRight(double racketXPos, int width){
         // Limite à droite
-        if (racketXPos+this.racketWidth/2 > width ) {
+        if (racketXPos+this.racketWidth/2 > width - 1) {
             return width - this.racketWidth/2;
         }
         // Déplacement fluide vers la droite
@@ -108,7 +108,12 @@ public class Raquette {
         this.dashCooldown = false;
         this.dashCooldownaux = false;
         this.racketDash = 3;
+        this.racketColor = Color.BLUE;
     }
 
-
+    // ---------- RESET DE LA COULEUR ET DE LA VITESSE DE LA RAQUETTE ----------
+    public void resetColorAndSpeed(){
+        this.racketColor = Color.BLUE;
+        this.racketSpeed = 3;
+    }
 }
