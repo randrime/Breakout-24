@@ -43,4 +43,9 @@ public class Ball {
         ballYSpeed+=0.2;
     }
     
+    public void resetSpeed(){
+        this.ballXSpeed = 1.0;
+        this.ballYSpeed = 1.0;
+    }   
 }
+
