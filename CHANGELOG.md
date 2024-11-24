@@ -13,4 +13,15 @@
 ### Changed
 - Modification de la fonction afficheBricks pour remplacer les briques basiques par des images de canne à sucre
 
+## [Style Monde 1 #32] 24-11-2024 - Luane
+### Added
+- Classe BackgroundMusic contenant deux méthodes : 
+    - playBackgroundMusic qui charge la musique, la joue en boucle au volume 0.1 et qui affiche un message
+    d'erreur si le média n'a pas pu être lancé.
+    - stopMusic qui arrête la musique
+- Initialisation d'un attribut bgMusic dans BreakOut pour appeler les méthodes de la classe BackgroundMusic, playBackgroundMusic est appelée
+  lorsque le joueur clique sur l'écran "Click to start", et stopMusic() est appelée dans les fonctions restartLevel() et showMainMenu().
+  Ainsi, la musique se lance dès que la partie commence, quand le joueur relance la partie et s'arrête quand il retourne au menu principal
+
 ### Fixed
+- J'ai ajouté le module 'javafx-media' dans le fichier build.gradle car on ne pouvait pas importer les bibliothèques Media et MediaPlayer
