@@ -1,6 +1,6 @@
 plugins {
-  id 'application'
-  id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
 
 repositories {
@@ -9,9 +9,27 @@ repositories {
 
 javafx {
     version = "21"
-    modules = [ 'javafx.controls', 'javafx.fxml' ]
+    modules = [ 'javafx.controls', 'javafx.fxml', 'javafx.media' ]
 }
 
 application {
     mainClass = 'org.openjfx.BreakOut'
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.7.0'
+    testImplementation 'org.junit.jupiter:junit-jupiter-engine:5.7.0'
+    testImplementation 'org.mockito:mockito-core:5.3.1'
+}
+
+sourceSets {
+    test {
+        resources {
+            srcDirs += ['src/test/resources']
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
 }

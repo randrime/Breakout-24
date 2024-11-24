@@ -50,6 +50,7 @@ public class BreakOut extends Application {
     private Image[] brickImages = new Image[3]; //tableau pour précharger les images
     private Image racketImage;
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
+    private BackgroundMusic bgMusic = new BackgroundMusic();
 
     // ---------- ATTRIBUTS STYLE MONDE 1 ----------
     private Image backgroundWorld1;
@@ -122,7 +123,10 @@ public class BreakOut extends Application {
         tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        canvas.setOnMouseClicked(e -> gameStarted = true);
+        canvas.setOnMouseClicked(e -> {
+            gameStarted = true;
+            bgMusic.playBackgroundMusic();
+        });
 
         //on vide gameContent
         gameContent.getChildren().clear();
@@ -352,13 +356,15 @@ public class BreakOut extends Application {
     }
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
-    private void showMainMenu(Stage stage) {        
+    private void showMainMenu(Stage stage) {  
+       bgMusic.stopMusic();      
        stage.setScene(sceneMainMenu);
        gameStarted = false;
     }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
+            bgMusic.stopMusic();
             menuPause.hideMenu(); //on ferme le menu pause
 
             resetBallPos();
