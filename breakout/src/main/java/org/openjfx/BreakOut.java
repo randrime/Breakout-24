@@ -125,7 +125,9 @@ public class BreakOut extends Application {
 
         canvas.setOnMouseClicked(e -> {
             gameStarted = true;
-            bgMusic.playBackgroundMusic();
+            if(!bgMusic.isMusicPlaying()){
+                bgMusic.playBackgroundMusic();
+            }
         });
 
         //on vide gameContent
