@@ -237,6 +237,7 @@ public class BreakOut extends Application {
             resetBallPos();
             l.getScore().resetScore();
             l.resetBall(); // Réinitialise les propriétés de la balle
+            bgMusic.stopMusic();
         }
     }
 
