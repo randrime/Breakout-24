@@ -61,6 +61,7 @@ public class BreakOut extends Application {
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
+        sceneMainMenu.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(sceneMainMenu);
         stage.show();
 
@@ -229,6 +230,7 @@ public class BreakOut extends Application {
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
         levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
+        levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(levelScene);
     
         // Gestionnaire d'événements pour les boutons de niveau
