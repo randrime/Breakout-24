@@ -1,3 +1,40 @@
 .label {
     -fx-text-fill: blue;
 }
+
+/* Essai d'import un font (fonctionne pas)
+@font-face {
+    font-family: 'Press Start 2P';
+    src: url('fonts/PressStart2P-Regular.ttf');
+}
+*/
+
+.titre-menu {
+    /*-fx-font-family: "Press Start 2P";
+    -fx-font-family: "Arcade"; */
+    -fx-padding: 50;
+    -fx-margin: 100 0 0 0;
+    -fx-font-family: "impact";
+    -fx-text-fill: #00ff00; /* Couleur du texte (vert néon) */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.8), 10, 0, 0, 0);
+}
+
+.arcade-button {
+    -fx-background-color: #000000; /* Couleur de fond noire */
+    -fx-text-fill: #00ff00; /* Couleur du texte (vert néon) */
+    -fx-font-family: "Impact"; /* Police d'arcade */
+    -fx-font-size: 30px; /* Taille de la police */
+    -fx-padding: 10px 20px; /* Espacement interne */
+    -fx-border-color: #00ff00; /* Couleur de la bordure */
+    -fx-border-width: 2px; /* Épaisseur de la bordure */
+    -fx-border-radius: 5px; /* Coins arrondis */
+    -fx-background-radius: 5px; /* Coins arrondis pour le fond */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.5), 5, 0, 0, 0); /* Ombre portée */
+}
+
+
+.arcade-button:hover {
+    -fx-background-color: #00ff00; /* Changer la couleur de fond au survol */
+    -fx-text-fill: #000000; /* Changer la couleur du texte au survol */
+}
+

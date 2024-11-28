@@ -189,7 +189,7 @@ public class Level {
                             //Update de la balle
                             b.collisionY();
                             //Update du score
-                            score.incrementScore(10);
+                            score.incrementScore(10, currentLevel);
                             //update de la difficulté
                             updateCurrentLevelDifficulty();
                     }

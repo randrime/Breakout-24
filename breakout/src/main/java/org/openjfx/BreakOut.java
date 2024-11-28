@@ -40,6 +40,7 @@ public class BreakOut extends Application {
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
+    private MenuScore menuScore; 
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
@@ -58,6 +59,8 @@ public class BreakOut extends Application {
             this::restartLevel,
             () -> showMainMenu(stage)
         );
+        //On initialise le menu High score
+        menuScore = new MenuScore(l.getScore());
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
@@ -75,6 +78,12 @@ public class BreakOut extends Application {
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMainMenu);
         });
+
+        //Ajout du gestionnaire d'évènements pour le boutons "Meilleures scores"
+        menu.getBoutonMeilleursScores().setOnAction(event->{
+            //---------Affichage du menu Meilleurs scores-------
+            showMenuScore(stage, sceneMainMenu);
+        }); 
         
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
@@ -170,10 +179,11 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE);
             gc.fillText("Score: " + l.getScore().getCurrentScore(), width/2, height/2);
             gc.setFont(Font.font(25));
-            gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
+            gc.fillText(" High Score: " + l.getScore().getHighScore(l.getCurrentLevel()), 100, 50);
 
             // ---------- NEXT LEVEL ----------
             l.nextLevel() ;
+
 
 		} else {
 			gc.setStroke(Color.YELLOW);
@@ -184,10 +194,6 @@ public class BreakOut extends Application {
 		}
 
 	}
-
-    public static void main(String[] args) {
-        launch(args);
-    }
 
 
     // ---------- FONCTIONS ANNEXE ----------
@@ -252,6 +258,18 @@ public class BreakOut extends Application {
        stage.setScene(sceneMainMenu);
        gameStarted = false;
     }
+
+    // --------- AFFICHAGE MENU MEILLEURS SCORE --------
+    private void showMenuScore(Stage stage, Scene sceneMenu) {
+        Scene sceneScore = new Scene(menuScore.getScoreBox(), width, height);
+        sceneScore.getStylesheets().add("org/openjfx/styles.css");
+        stage.setScene(sceneScore);
+    
+        menuScore.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMainMenu);
+        });
+    }
+
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
