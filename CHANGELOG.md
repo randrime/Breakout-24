@@ -25,3 +25,19 @@
 
 ### Fixed
 - J'ai ajouté le module 'javafx-media' dans le fichier build.gradle car on ne pouvait pas importer les bibliothèques Media et MediaPlayer
+
+## [Style Monde 1 #32] 26-11-2024 - Luane
+### Added
+- Booléen isMusicPlaying dans la classe BackgroundMusic
+
+### Changed
+- playBackgroundMusic : Initialisation du booléen à "true"
+- stopMusic : Initialisation du booléen à "false" 
+
+### Fixed
+- Vérification que la musique n'est pas déjà en train de jouer lorsqu'on clique sur l'écran afin qu'elle ne se lance pas
+  à chaque click
+
+## [Problème avec .gitignore #33] 27/11/2024 Dalenne
+### Added
+- .class dans le .gitignore afin de les ignorer correctement 
