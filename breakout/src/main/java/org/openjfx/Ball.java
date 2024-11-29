@@ -1,4 +1,5 @@
 package org.openjfx;
+import javafx.scene.paint.Color;
 
 public class Ball {
     private double ballYSpeed ;
@@ -49,10 +50,7 @@ public class Ball {
         this.ballYSpeed=-ballYSpeed;
     }
 
-    // ---------- COLLISION BALLE/RAQUETTE ----------
-    public double collisionRacket(double racketYPos, int racketHeight){
-        return racketYPos - racketHeight / 2 - ballSize ;
-    }
+ // ---------- METHODE POUR MODIFIER LES ATTRIBUTS -----------
 
     // VITESSE : 
     public void changeSpeed(double nbr){
@@ -101,15 +99,16 @@ public class Ball {
         changeSpeed(1.0);
     }
 
+    // ---------- COLLISION BALLE/RAQUETTE ----------
+    public double collisionRacket(double racketYPos, int racketHeight){
+        return racketYPos - racketHeight / 2 - ballSize ;
+    }
+
     // ---------- VITESSE NEXT LEVEL ----------
     public void setNLSpeed(){
         ballXSpeed+=0.2;
         ballYSpeed+=0.2;
     }
-    
-    public void resetSpeed(){
-        this.ballXSpeed = 1.0;
-        this.ballYSpeed = 1.0;
-    }   
+       
 }
 
