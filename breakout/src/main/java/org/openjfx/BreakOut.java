@@ -44,6 +44,19 @@ public class BreakOut extends Application {
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
+
+// ---------- ATTRIBUTS STYLE ----------
+    private Image brickImage;
+    private Image[] brickImages = new Image[3]; //tableau pour précharger les images
+    private Image racketImage;
+    private Image[] racketImages = new Image[3]; //tableau pour précharger les images
+    private BackgroundMusic bgMusic = new BackgroundMusic();
+
+    // ---------- ATTRIBUTS STYLE MONDE ----------
+    private Image backgroundWorld;
+    private Image ballWorld;
+
+
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
@@ -96,6 +109,11 @@ public class BreakOut extends Application {
         // ---------- SET LEVEL ----------
         l.setCurrentLevel(level);
 
+        // ---------- PROPRIETES INITIAL DE LA BALLE ----------
+        l.getBall().resetToBallDefault(); 
+        l.getBall().changeColor(l.getColorForLevel(level));
+
+
         // ---------- FENETRE POUR JOUER ------------
         StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(width, height);
@@ -104,6 +122,11 @@ public class BreakOut extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         canvas.setOnMouseClicked(e -> gameStarted = true);
+        if(!bgMusic.isMusicPlaying()){
+                bgMusic.playBackgroundMusic();
+            }
+        });
+
 
         //on vide gameContent
         gameContent.getChildren().clear();
@@ -120,8 +143,25 @@ public class BreakOut extends Application {
         // ---------- DETECTION SAISIE TOUCHE ----------
         l.isPress(sceneJeu);
 
+        l.isPress(sceneJeu);
+
+        Level gameLevel = new Level();
+        gameLevel.initializeLevel(level);
+
         stage.show();
         tl.play();
+        try {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
+        } catch (Exception e) {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
+        }
+        try {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/ball_world_" + String.valueOf(l.getCurrentLevel()) +".png").toExternalForm());
+        } catch (Exception e) {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
+        }
+        loadBricksImages();
+        loadRacketImages();
     }
 
 
