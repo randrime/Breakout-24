@@ -16,6 +16,7 @@ public class Ball {
     private static final int MAX_POWER = 10;
 
     public Ball(){
+        //
         resetToBallDefault();
     }
 
