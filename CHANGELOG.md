@@ -40,4 +40,12 @@
 
 ## [Problème avec .gitignore #33] 27/11/2024 Dalenne
 ### Added
-- .class dans le .gitignore afin de les ignorer correctement 
+- .class dans le .gitignore afin de les ignorer correctement
+
+## [Style Monde 2 #34] 29-11-2024 - Hugo
+### Changed
+- Attributs ballWorld1 et backgroundWorld1 en ballWorld et backgroundWorld et leurs positions dans la fonction start afin qu'ils prennent les images dédiées au bon niveau.
+- loadBricks et loadRackets ont été changés de maniere modulaire -> pas besoin de conditions de niveau, les assets se chargents correctement automatiquement grâce a String.valueOf(l.getCurrentLevel()).
+
+### Fixed
+- Séléction de niveaux depuis le menu.

@@ -260,6 +260,15 @@ public class Level {
         b.resetToBallDefault();
     }
 
+    public void initializeLevel(int level) {
+        this.currentLevel = level;
+        // Initialize other properties based on the level
+        setTab();
+        b.setNextLevelSpeed();
+        b.changeSize(-1);
+        b.changeColor(getColorForLevel(level));
+        BreakOut.resetBallPos();
+    }
 
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;

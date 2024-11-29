@@ -52,9 +52,9 @@ public class BreakOut extends Application {
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
 
-    // ---------- ATTRIBUTS STYLE MONDE 1 ----------
-    private Image backgroundWorld1;
-    private Image ballWorld1;
+    // ---------- ATTRIBUTS STYLE MONDE ----------
+    private Image backgroundWorld;
+    private Image ballWorld;
 
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
@@ -66,14 +66,6 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         //charger l'image de fond
-        backgroundWorld1 = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
-
-        //charger l'image de la balle
-        ballWorld1 = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
-
-        //charger les images de briques et de la raquette
-        loadBricksImages();
-        loadRacketImages();
 
         //On initialise le menu pause
         menuPause = new MenuPause(
@@ -146,8 +138,23 @@ public class BreakOut extends Application {
         // ---------- DETECTION SAISIE TOUCHE ----------
         l.isPress(sceneJeu);
 
+        Level gameLevel = new Level();
+        gameLevel.initializeLevel(level);
+
         stage.show();
         tl.play();
+        try {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
+        } catch (Exception e) {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
+        }
+        try {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/ball_world_" + String.valueOf(l.getCurrentLevel()) +".png").toExternalForm());
+        } catch (Exception e) {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
+        }
+        loadBricksImages();
+        loadRacketImages();
     }
 
     private void run(GraphicsContext gc) {  
@@ -165,8 +172,8 @@ public class BreakOut extends Application {
 		if(gameStarted) {
             // ---------- AFFICHAGE BACKGROUND ----------
             if(l.getCurrentLevel() <= 10){ //background pour le monde 1
-                if(backgroundWorld1 != null){
-                    gc.drawImage(backgroundWorld1, 0, 0, width, height); //adapte l'image à la taille de la fenêtre
+                if(backgroundWorld != null){
+                    gc.drawImage(backgroundWorld, 0, 0, width, height); //adapte l'image à la taille de la fenêtre
                 } else{
                     gc.setFill(Color.BLACK);
                     gc.fillRect(0, 0, width, height);
@@ -184,8 +191,8 @@ public class BreakOut extends Application {
    
             // ---------- AFFICHAGE BALLE ----------
             if(l.getCurrentLevel() <= 10){ //balle pour le monde 1
-                if(ballWorld1 != null){
-                    gc.drawImage(ballWorld1, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
+                if(ballWorld != null){
+                    gc.drawImage(ballWorld, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
                 } else{
                     gc.setFill(l.getBall().getBallColor());
                     gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
@@ -283,10 +290,17 @@ public class BreakOut extends Application {
 
     public void loadBricksImages(){
         if(l.getCurrentLevel() <= 10){
-            //Monde 1
-            brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
-            brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
-            brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
+            try {
+                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_low.png").toExternalForm());
+                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_mid.png").toExternalForm());
+                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_high.png").toExternalForm());
+            }
+            catch(Exception e){
+                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
+                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
+                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
+            }
+            
         }
     }
 
@@ -321,10 +335,16 @@ public class BreakOut extends Application {
 
     public void loadRacketImages(){
         if(l.getCurrentLevel() <= 10){
-            //Monde 1
-            racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_basic.png").toExternalForm());
-            racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_dash.png").toExternalForm());
-            racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_cooldown.png").toExternalForm());
+            try {
+                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_basic.png").toExternalForm());
+                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_dash.png").toExternalForm());
+                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_cooldown.png").toExternalForm());
+            }
+            catch(Exception e){
+                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_basic.png").toExternalForm());
+                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_dash.png").toExternalForm());
+                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_cooldown.png").toExternalForm());
+            }
         }
     }
 
@@ -341,7 +361,7 @@ public class BreakOut extends Application {
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        levelSelection = new MenuLevel();
+        MenuLevel levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(levelScene);
