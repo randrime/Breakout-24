@@ -7,6 +7,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
@@ -76,6 +77,7 @@ public class BreakOut extends Application {
         
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
+        sceneMainMenu.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(sceneMainMenu);
         stage.show();
 
@@ -141,8 +143,6 @@ public class BreakOut extends Application {
         stage.setTitle("Breakout");
 
         // ---------- DETECTION SAISIE TOUCHE ----------
-        l.isPress(sceneJeu);
-
         l.isPress(sceneJeu);
 
         Level gameLevel = new Level();
@@ -450,7 +450,6 @@ public class BreakOut extends Application {
             resetAll();
             gameStarted = false;
             tl.play();
-
             Stage stage = gameOver.getStage();
             startGame(stage, l.getCurrentLevel());
         }
