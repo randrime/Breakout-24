@@ -4,13 +4,12 @@ package org.openjfx;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 
-
 public class Level { 
 
     // ---------- TOUCHE CLAVIER ----------
-    private boolean leftPressed = false ;
-    private boolean rightPressed = false ;
-    private boolean spacePressed = false ;
+    private boolean leftPressed ;
+    private boolean rightPressed ;
+    private boolean spacePressed ;
     // ---------- LEVEL ----------
     // ---------- BRIQUES ----------
     private int brickRows ;
@@ -34,7 +33,6 @@ public class Level {
         this.brickCols = 12 ;
         this.brickRows = 5 ;
         this.bricks = new Bricks[brickRows][brickCols] ;
-        setTab(currentLevel);
         this.score = new Score() ;
         this.currentLevel = 1;
     }
@@ -137,7 +135,7 @@ public class Level {
         return collisionY && collisionX;
     }
 
-       // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
+    // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
     public void setTab(int lvl){ // leach: pour initialiser les bricks une seul fois au debut du jeu
         this.currentLevel = lvl ;
         for (int i = 0; i < brickRows; i++) {

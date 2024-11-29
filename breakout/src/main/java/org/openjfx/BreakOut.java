@@ -88,7 +88,7 @@ public class BreakOut extends Application {
         menuPause.hideMenu();
 
         // ---------- SET LEVEL ----------
-        l.setTab(l.getCurrentLevel());  
+        l.setTab(level);  
 
         // ---------- PROPRIETES INITIAL DE LA BALLE ----------
         l.getBall().resetToBallDefault(); 
