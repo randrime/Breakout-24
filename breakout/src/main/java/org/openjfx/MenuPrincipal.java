@@ -49,7 +49,7 @@ public class MenuPrincipal {
         // Modifications du label
         titleLabel.setStyle("-fx-font-size: 100;");
         titleLabel.getStyleClass().add("titre-menu");
-        menuBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
+        VBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
 
         // Modifications des boutons
         btnJouer.getStyleClass().add("arcade-button");
