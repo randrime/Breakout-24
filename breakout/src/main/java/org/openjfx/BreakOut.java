@@ -7,6 +7,7 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
@@ -44,6 +45,18 @@ public class BreakOut extends Application {
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
+
+    // ---------- ATTRIBUTS STYLE ----------
+    private Image brickImage;
+    private Image[] brickImages = new Image[3]; //tableau pour précharger les images
+    private Image racketImage;
+    private Image[] racketImages = new Image[3]; //tableau pour précharger les images
+    private BackgroundMusic bgMusic = new BackgroundMusic();
+
+    // ---------- ATTRIBUTS STYLE MONDE ----------
+    private Image backgroundWorld;
+    private Image ballWorld;
+
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
@@ -53,6 +66,8 @@ public class BreakOut extends Application {
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
     public void start(Stage stage) throws Exception {
+        //charger l'image de fond
+
         //On initialise le menu pause
         menuPause = new MenuPause(
             this::resume,
@@ -110,7 +125,12 @@ public class BreakOut extends Application {
         tl = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         tl.setCycleCount(Timeline.INDEFINITE);
 
-        canvas.setOnMouseClicked(e -> gameStarted = true);
+        canvas.setOnMouseClicked(e -> {
+            gameStarted = true;
+            if(!bgMusic.isMusicPlaying()){
+                bgMusic.playBackgroundMusic();
+            }
+        });
 
         //on vide gameContent
         gameContent.getChildren().clear();
@@ -127,8 +147,23 @@ public class BreakOut extends Application {
         // ---------- DETECTION SAISIE TOUCHE ----------
         l.isPress(sceneJeu);
 
+        Level gameLevel = new Level();
+        gameLevel.initializeLevel(level);
+
         stage.show();
         tl.play();
+        try {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
+        } catch (Exception e) {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
+        }
+        try {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/ball_world_" + String.valueOf(l.getCurrentLevel()) +".png").toExternalForm());
+        } catch (Exception e) {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
+        }
+        loadBricksImages();
+        loadRacketImages();
     }
 
     private void run(GraphicsContext gc) {  
@@ -144,12 +179,18 @@ public class BreakOut extends Application {
         }
 
 		if(gameStarted) {
-
+            // ---------- AFFICHAGE BACKGROUND ----------
+            if(l.getCurrentLevel() <= 10){ //background pour le monde 1
+                if(backgroundWorld != null){
+                    gc.drawImage(backgroundWorld, 0, 0, width, height); //adapte l'image à la taille de la fenêtre
+                } else{
+                    gc.setFill(Color.BLACK);
+                    gc.fillRect(0, 0, width, height);
+                }
+            }
+            
             // ---------- AFFICHAGE RAQUETTE ----------
-            gc.setFill(l.getRaquette().getRacketColor());
-            gc.fillRect(racketXPos - l.getRaquette().getRacketWidth()/2, racketYPos - l.getRaquette().getRacketHeight()/2, l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
-            gc.setFill(Color.WHITE);
-            gc.fillText("Dash : " + l.getRaquette().getRacketDash(), width/2, height/2+30);
+            afficheRacket(gc);
 
             // ---------- MOUVEMENT DE LA RAQUETTE ----------
             racketXPos = l.racketMovement(racketXPos, width); 
@@ -158,9 +199,15 @@ public class BreakOut extends Application {
             l.dash();
    
             // ---------- AFFICHAGE BALLE ----------
-            gc.setFill(l.getBall().getBallColor());
-            gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
-
+            if(l.getCurrentLevel() <= 10){ //balle pour le monde 1
+                if(ballWorld != null){
+                    gc.drawImage(ballWorld, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
+                } else{
+                    gc.setFill(l.getBall().getBallColor());
+                    gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
+                }
+            }
+            
             // ---------- MOUVEMENT DE LA BALLE ----------
             ballXPos = l.ballMovementX(ballXPos,width) ;
             ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
@@ -204,6 +251,7 @@ public class BreakOut extends Application {
             resetBallPos();
             l.getScore().resetScore();
             l.resetBall(); // Réinitialise les propriétés de la balle
+            bgMusic.stopMusic();
         }
     }
 
@@ -216,7 +264,92 @@ public class BreakOut extends Application {
                     brickY = i * (l.getBricks()[i][j].getBrickHeight() + 5);
                     gc.setFill(l.getBricks()[i][j].getColor()); // prendre la couleur de chaque brick
                     gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
+
+                    
+                Color brickColor = l.getBricks()[i][j].getColor();
+
+                //On détermine en fonction du niveau et de la couleur
+                if (l.getCurrentLevel() <= 10) {
+                    // pour le monde 1
+                    if (brickColor == Color.WHITE) {
+                        brickImage = brickImages[0];
+                    } else if (brickColor == Color.BLUE){
+                        brickImage = brickImages[1];
+                    } else if (brickColor == Color.VIOLET){
+                        brickImage = brickImages[2];
+                    }
                 }
+
+                // Afficher l'image de la brique
+                if (brickImage != null) {
+                    gc.drawImage(brickImage, brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
+                } else {
+                    // Si l'image est null, afficher une brique colorée normalement
+                    gc.setFill(brickColor);
+                    gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
+                }
+
+                }
+            }
+        }
+    }
+
+    public void loadBricksImages(){
+        if(l.getCurrentLevel() <= 10){
+            try {
+                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_low.png").toExternalForm());
+                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_mid.png").toExternalForm());
+                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_high.png").toExternalForm());
+            }
+            catch(Exception e){
+                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
+                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
+                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
+            }
+            
+        }
+    }
+
+    public void afficheRacket(GraphicsContext gc){
+        Color racketColor = l.getRaquette().getRacketColor();
+
+        //on détermine en focntion de la couleur de la raquette
+        if (racketColor == Color.BLUE) { //par défaut
+            racketImage = racketImages[0];
+        } else if (racketColor == Color.GREEN) { //en dash
+            racketImage = racketImages[1];
+        } else if (racketColor == Color.RED) { //en cooldown
+            racketImage = racketImages[2];  
+        }
+
+        if (racketImage != null) {
+            gc.drawImage(racketImage, racketXPos - l.getRaquette().getRacketWidth() / 2, 
+                                    racketYPos - l.getRaquette().getRacketHeight() / 2,
+                                    l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
+        } else {
+            //si l'image n'est pas trouvée on affiche juste la couleur
+            gc.setFill(racketColor);
+            gc.fillRect(racketXPos - l.getRaquette().getRacketWidth() / 2, 
+                        racketYPos - l.getRaquette().getRacketHeight() / 2,
+                        l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
+        }
+
+        //on affiche le texte dash
+        gc.setFill(Color.WHITE);
+        gc.fillText("Dash : " + l.getRaquette().getRacketDash(), width / 2, height / 2 + 30);
+    }
+
+    public void loadRacketImages(){
+        if(l.getCurrentLevel() <= 10){
+            try {
+                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_basic.png").toExternalForm());
+                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_dash.png").toExternalForm());
+                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_cooldown.png").toExternalForm());
+            }
+            catch(Exception e){
+                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_basic.png").toExternalForm());
+                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_dash.png").toExternalForm());
+                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_cooldown.png").toExternalForm());
             }
         }
     }
@@ -234,7 +367,7 @@ public class BreakOut extends Application {
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        levelSelection = new MenuLevel();
+        MenuLevel levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(levelScene);
@@ -254,7 +387,8 @@ public class BreakOut extends Application {
     }
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
-    private void showMainMenu(Stage stage) {        
+    private void showMainMenu(Stage stage) {  
+       bgMusic.stopMusic();      
        stage.setScene(sceneMainMenu);
        gameStarted = false;
     }
@@ -273,6 +407,7 @@ public class BreakOut extends Application {
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
+            bgMusic.stopMusic();
             menuPause.hideMenu(); //on ferme le menu pause
 
             resetBallPos();
