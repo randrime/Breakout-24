@@ -97,7 +97,7 @@ public class BreakOut extends Application {
         //Ajout du gestionnaire d'évènements pour le boutons "Meilleures scores"
         menu.getBoutonMeilleursScores().setOnAction(event->{
             //---------Affichage du menu Meilleurs scores-------
-            showMenuScore(stage, sceneMainMenu);
+            showMenuScore(stage);
         }); 
         
         // Ajout du event handler pour commencer le jeu
@@ -367,10 +367,11 @@ public class BreakOut extends Application {
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        MenuLevel levelSelection = new MenuLevel();
+        levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(levelScene);
+        gameStarted = false;
     
         // Gestionnaire d'événements pour les boutons de niveau
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
@@ -394,11 +395,14 @@ public class BreakOut extends Application {
     }
 
     // --------- AFFICHAGE MENU MEILLEURS SCORE --------
-    private void showMenuScore(Stage stage, Scene sceneMenu) {
+    private void showMenuScore(Stage stage) {
+        menuScore = new MenuScore(l.getScore());
         Scene sceneScore = new Scene(menuScore.getScoreBox(), width, height);
         sceneScore.getStylesheets().add("org/openjfx/styles.css");
         stage.setScene(sceneScore);
+        gameStarted = false;
     
+        // Gestionnaire d'événements pour le bouton de retour
         menuScore.getBtnRetour().setOnAction(e -> {
             stage.setScene(sceneMainMenu);
         });
