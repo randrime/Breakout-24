@@ -16,7 +16,10 @@ public class Ball {
     private static final int MAX_POWER = 10;
 
     public Ball(){
-        //
+        this.ballYSpeed = 1.0;
+        this.ballXSpeed = 1.0;
+        this.ballSize = 10;
+
         resetToBallDefault();
     }
 
