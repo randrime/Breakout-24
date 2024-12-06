@@ -103,7 +103,7 @@ public class BreakOut extends Application {
         menuPause.hideMenu();
 
         // ---------- SET LEVEL ----------
-        l.setCurrentLevel(level);
+        l.setTab(level);
 
         // ---------- PROPRIETES INITIAL DE LA BALLE ----------
         l.getBall().resetToBallDefault(); 
@@ -396,7 +396,7 @@ public class BreakOut extends Application {
             l.getRaquette().resetDashAndCD();
             l.getRaquette().resetColorAndSpeed();
             resetRacketPos();
-            l.setTab();     
+            l.setTab(l.getCurrentLevel());     
             l.getScore().resetScore();
             l.resetBall();
 
