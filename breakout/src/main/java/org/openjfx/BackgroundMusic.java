@@ -6,6 +6,7 @@ import javafx.scene.media.MediaPlayer;
 public class BackgroundMusic {
     public MediaPlayer mediaPlayer;
     public boolean isMusicPlaying;
+    public boolean bgMusicOn;
 
     //getter temporaire pour test unitaire
     public MediaPlayer getMediaPlayer() {return mediaPlayer;}
@@ -14,9 +15,9 @@ public class BackgroundMusic {
     public void setMediaPlayer(MediaPlayer mediaPlayer){this.mediaPlayer = mediaPlayer;}
  
     // TODO : adapter la musique en fonction du monde
-    public void playBackgroundMusic() {
+    public void playBackgroundMusic(int worldLevel) {
         try {
-            Media music = new Media(getClass().getResource("/org/openjfx/music/bg_music_world_1.mp3").toExternalForm());
+            Media music = new Media(getClass().getResource("/org/openjfx/music/bg_music_world_" + worldLevel + ".mp3").toExternalForm());
             mediaPlayer = new MediaPlayer(music);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); //répète en boucle
             mediaPlayer.setVolume(0.1);
@@ -27,10 +28,44 @@ public class BackgroundMusic {
         }
     }
 
+    public void playMenuMusic() {
+        if (!bgMusicOn){
+            try {
+                Media bgMusic = new Media(getClass().getResource("/org/openjfx/music/BG_Menu.mp3").toExternalForm());
+                mediaPlayer = new MediaPlayer(bgMusic);
+                mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+                mediaPlayer.setVolume(0.1);
+                mediaPlayer.play();
+                bgMusicOn = true;
+            } catch (Exception e) {
+                System.out.println("Erreur lors du chargement de la musique : " + e.getMessage());
+            }
+        }
+    }
+
+    /* A tester 
+    public void playSoundEffect(String effect) {
+            try {
+                Media sound = new Media(getClass().getResource("/org/openjfx/music/" + effect + ".mp3").toExternalForm());
+                mediaPlayer = new MediaPlayer(sound);
+                mediaPlayer.setVolume(0.1);
+                mediaPlayer.play();
+            } catch (Exception e) {
+                System.out.println("Erreur lors du chargement du son : " + e.getMessage());
+            }
+    }
+    */
+
     public void stopMusic() {
         if (mediaPlayer != null) {
-            mediaPlayer.stop();
-            isMusicPlaying = false;
+            if (isMusicPlaying) {
+                mediaPlayer.stop();
+                isMusicPlaying = false;
+            } else if (bgMusicOn) {
+                mediaPlayer.stop();
+                bgMusicOn = false;
+            }
+            
         }
     }
 

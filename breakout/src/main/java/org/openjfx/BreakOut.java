@@ -79,6 +79,7 @@ public class BreakOut extends Application {
         sceneMainMenu.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(sceneMainMenu);
         stage.show();
+        bgMusic.playMenuMusic();
 
         // Ajout du event handler pour quitter le jeu
         menu.getBoutonQuitter().setOnAction(e -> {
@@ -118,8 +119,9 @@ public class BreakOut extends Application {
 
         canvas.setOnMouseClicked(e -> {
             gameStarted = true;
+            bgMusic.stopMusic();
             if(!bgMusic.isMusicPlaying()){
-                bgMusic.playBackgroundMusic();
+                bgMusic.playBackgroundMusic(l.getCurrentLevel());
             }
         });
 
@@ -382,7 +384,8 @@ public class BreakOut extends Application {
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
     private void showMainMenu(Stage stage) {  
-       bgMusic.stopMusic();      
+       bgMusic.stopMusic();
+       bgMusic.playMenuMusic();      
        stage.setScene(sceneMainMenu);
        gameStarted = false;
     }
