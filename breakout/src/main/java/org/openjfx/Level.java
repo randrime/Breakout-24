@@ -40,7 +40,7 @@ public class Level {
         this.brickCols = 12 ;
         this.brickRows = 5 ;
         this.bricks = new Bricks[brickRows][brickCols] ;
-        setTab();
+        setTab(currentLevel);
         this.score = new Score() ;
         this.currentLevel = 1;
     //     this.difficulté = difficulté() ;
@@ -151,27 +151,22 @@ public class Level {
         return collisionY && collisionX;
     }
 
-    // ---------- INITIALISATION TAB BRIQUES ----------
-    public void setTab(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                int randomColor = (int)(Math.random()*3);
-                switch (randomColor) {
-                    case 1:
-                        this.bricks[i][j]=new Bricks(Color.BLUE,1);
-                        break;  
-                    case 2:
+        // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
+        public void setTab(int lvl){ // leach: pour initialiser les bricks une seul fois au debut du jeu
+            this.currentLevel = lvl ;
+            for (int i = 0; i < brickRows; i++) {
+                for (int j = 0; j < brickCols; j++) {
+                    int randomColor = (int)(Math.random()*100);
+                    if (randomColor<currentLevel*10) {
                         this.bricks[i][j]=new Bricks(Color.VIOLET,2);
-                        break;  
-
-                    default:
-                        this.bricks[i][j]=new Bricks(Color.WHITE,0);
-                        break;
+                    } else if (randomColor<currentLevel*10+(100-currentLevel*10)/2) {
+                        this.bricks[i][j]=new Bricks(Color.BLUE,1);
+                    } else {
+                        this.bricks[i][j]=new Bricks(Color.WHITE,0); 
+                    }
                 }
-                
             }
-        }
-    }
+        }    
 
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void updateBrick(double ballXPos, double ballYPos){
@@ -214,7 +209,7 @@ public class Level {
         if (stageCleared()) {
             currentLevel++;
             r.resetDashAndCD();
-            setTab();
+            setTab(currentLevel);
             b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
             b.changeSize(-1); // on diminue la taille, minimum 5
             b.changeColor(getColorForLevel(currentLevel));
@@ -263,7 +258,7 @@ public class Level {
     public void initializeLevel(int level) {
         this.currentLevel = level;
         // Initialize other properties based on the level
-        setTab();
+        setTab(level);
         b.setNextLevelSpeed();
         b.changeSize(-1);
         b.changeColor(getColorForLevel(level));
