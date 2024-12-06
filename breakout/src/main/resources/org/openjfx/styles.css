@@ -5,7 +5,7 @@
 /* Essai d'import un font (fonctionne pas)
 @font-face {
     font-family: 'Press Start 2P';
-    src: url('fonts/PressStart2P-Regular.ttf');
+    src: url('/org/openjfx/fonts/PressStart2P-Regular.ttf');
 }
 */
 

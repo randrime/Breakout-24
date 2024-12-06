@@ -16,6 +16,7 @@ public class MenuLevel {
     private VBox levelBox;
     private Button[] levelButtons;
     private Button btnRetour;
+    private Image backgroundImage;
 
     public MenuLevel() {
         this.levelBox = new VBox(20);
@@ -48,7 +49,11 @@ public class MenuLevel {
         this.levelBox.getChildren().addAll(titleLabel, gridPane, btnRetour);
 
         // Ajouter un background à la VBox
-        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
+        try {
+            backgroundImage = new Image(getClass().getResource("/org/openjfx/images/Menu_briques.png").toExternalForm());
+        } catch (Exception e) {
+            backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
+        }
         BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
                 new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
         Background bgMenu = new Background(bgImage);

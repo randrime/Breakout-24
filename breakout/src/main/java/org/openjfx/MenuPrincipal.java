@@ -34,14 +34,18 @@ public class MenuPrincipal {
         btnMeilleursScores = new Button("Meilleurs scores");
         btnQuitter = new Button("Quitter");
         btnNiveaux = new Button("Niveaux");
+        Image image;
 
         // Ajout des boutons dans la box du menu
         menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnQuitter);
 
         // Ajouter un background à la VBox
-        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
-        // Pas encore réussi à mettre une image en local -> à voir
-        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
+        try {
+            image = new Image(getClass().getResource("/org/openjfx/images/Menu_briques.png").toExternalForm());
+        } catch (Exception e) {
+            image = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
+        }
+        BackgroundImage bgImage = new BackgroundImage(image, null, null, null,
                 new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
         Background bgMenu = new Background(bgImage);
         menuBox.setBackground(bgMenu);
