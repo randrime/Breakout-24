@@ -1,6 +1,5 @@
 package org.openjfx;
 
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -9,8 +8,8 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
 import javafx.scene.layout.BackgroundSize;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 
 public class MenuScore {
     // Attributs de la classe
@@ -29,31 +28,90 @@ public class MenuScore {
         
         // Création de la VBox principale
         this.scoreBox = new VBox(20);
-        this.scoreBox.setPadding(new Insets(20));
         this.scoreBox.setAlignment(Pos.CENTER);
 
         // Création du titre
         Label titleLabel = new Label("Meilleurs scores"); // Correction : "Meilleurs scores" au pluriel
-        titleLabel.setFont(Font.font(50));
+        titleLabel.setStyle("-fx-font-size: 50;");
         titleLabel.getStyleClass().add("titre-menu");
 
-        // Création de la VBox pour les scores
-        VBox scoresVBox = new VBox(10);
-        scoresVBox.setAlignment(Pos.CENTER);
+        // -----------------------------TABLEAUX HIGHSCORES PAR NIVEAUX -------------------------------------------
+
+
+        //Création d'un tableau 
+        GridPane scoresGrid = new GridPane();
+        scoresGrid.getStyleClass().add("score-grid");
+        scoresGrid.setAlignment(Pos.CENTER);
+
+         // En-têtes du tableau
+         Label niveauHeader = new Label("Niveaux");
+         Label scoreHeader = new Label("Scores");
+         niveauHeader.getStyleClass().add("score-header");
+         scoreHeader.getStyleClass().add("score-header");
+         scoresGrid.addRow(0, niveauHeader, scoreHeader);
 
         // Récupération et affichage des meilleurs scores
         int[] highScores = score.getAllHighScores();
         for (int i = 0; i < highScores.length; i++) {
-            Label scoreLabel = new Label("Niveau " + (i + 1) + ": " + highScores[i]);
-            scoreLabel.setFont(Font.font(30));
-            scoreLabel.getStyleClass().add("tableaux-scores"); 
-            scoresVBox.getChildren().add(scoreLabel);
+            Label niveauLabel = new Label("Niveau  " + (i + 1));
+            Label scoreLabel = new Label(String.valueOf(highScores[i]));
+            niveauLabel.getStyleClass().add("score-cell-level");
+            scoreLabel.getStyleClass().add("score-cell");
+            
+            // Centrer le texte dans les labels
+            niveauLabel.setAlignment(Pos.CENTER);
+            scoreLabel.setAlignment(Pos.CENTER);
+    
+            // Faire en sorte que les labels prennent toute la largeur de leur cellule
+            niveauLabel.setMaxWidth(Double.MAX_VALUE);
+            scoreLabel.setMaxWidth(Double.MAX_VALUE);
+    
+            // Ajouter les labels au GridPane
+            scoresGrid.addRow(i + 1, niveauLabel, scoreLabel);
+            
+            
         }
+        //------------------------------------------------------------------------------------
+
+
+
+        // ---------------------------------- MAX DES HIGHSCORES -----------------------------
+
+        // Calcul du score maximum
+        int maxScore = MaxHighScore(highScores);
+
+        
+        // Ajouter une ligne pour le score maximum
+        Label maxScoreLabel = new Label("MEILLEUR");
+        Label maxScoreValueLabel = new Label(String.valueOf(maxScore));
+        maxScoreLabel.getStyleClass().add("score-cell-best");
+        maxScoreValueLabel.getStyleClass().add("score-cell-best");
+
+        // Centrer le texte dans les labels
+        maxScoreLabel.setAlignment(Pos.CENTER);
+        maxScoreValueLabel.setAlignment(Pos.CENTER);
+
+        // Faire en sorte que les labels prennent toute la largeur de leur cellule
+        maxScoreLabel.setMaxWidth(Double.MAX_VALUE);
+        maxScoreValueLabel.setMaxWidth(Double.MAX_VALUE);
+
+        // Ajouter une ligne vide pour la séparation
+        scoresGrid.addRow(highScores.length + 1, new Label(""), new Label(""));
+       
+        // Ajouter la ligne du score maximum
+        scoresGrid.addRow(highScores.length + 2, maxScoreLabel, maxScoreValueLabel);
+        
+
+        // ---------------------------------------------------------------------------------------
+
+
+
 
         // Création d'un ScrollPane pour permettre le défilement si nécessaire
-        ScrollPane scrollPane = new ScrollPane(scoresVBox);
+        ScrollPane scrollPane = new ScrollPane(scoresGrid);
         scrollPane.setFitToWidth(true);
         scrollPane.setPrefViewportHeight(400);
+        scrollPane.getStyleClass().add("score-scroll-pane");
 
         // Création du bouton de retour
         this.btnRetour = new Button("Retour au menu");
@@ -69,6 +127,17 @@ public class MenuScore {
         Background bgMenu = new Background(bgImage);
         scoreBox.setBackground(bgMenu);
     } 
+
+    //Calcul du Highscore max 
+    private int MaxHighScore(int[] scores) {
+        int max = 0;
+        for (int score : scores) {
+            if (score > max) {
+                max = score;
+            }
+        }
+        return max;
+    }
 }
 
 
