@@ -4,23 +4,20 @@ import javafx.scene.paint.Color;
 public class Ball {
     private double ballYSpeed ;
 	private double ballXSpeed ;
-    private int ballSize ;  
+    private int ballSize ;
     private Color ballColor ; 
-    private int ballPower ; 
+    private int ballPower ;   
 
- private static final double MIN_SPEED = 0.5;
+    private static final double MIN_SPEED = 0.5;
     private static final double MAX_SPEED = 10.0;
     private static final int MIN_SIZE = 5;
     private static final int MAX_SIZE = 25;
     private static final int MIN_POWER = 1;
-    private static final int MAX_POWER = 10;
-
+    private static final int MAX_POWER = 10; 
+    
     public Ball(){
-        this.ballYSpeed = 1.0;
-        this.ballXSpeed = 1.0;
-        this.ballSize = 10;
+       resetToBallDefault(); 
 
-        resetToBallDefault();
     }
 
     // ---------- GETTER ----------
@@ -35,8 +32,6 @@ public class Ball {
     public void setBallYSpeed(double speed){ this.ballYSpeed = Math.max(MIN_SPEED, Math.min(speed, MAX_SPEED));}
     public void setBallSize(int size){ this.ballSize = Math.max(MIN_SIZE, Math.min(size, MAX_SIZE));}
     public void setBallPower(int power){ this.ballPower = Math.max(MIN_POWER, Math.min(power, MAX_POWER));}
-
-
 
     // ---------- MVT BALLE EN X ----------
     public double ballMovementX(double ballXPos){
@@ -54,7 +49,7 @@ public class Ball {
         this.ballYSpeed=-ballYSpeed;
     }
 
- // ---------- METHODE POUR MODIFIER LES ATTRIBUTS -----------
+    // ---------- METHODE POUR MODIFIER LES ATTRIBUTS -----------
 
     // VITESSE : 
     public void changeSpeed(double nbr){
@@ -107,12 +102,10 @@ public class Ball {
     public double collisionRacket(double racketYPos, int racketHeight){
         return racketYPos - racketHeight / 2 - ballSize ;
     }
-
     // ---------- VITESSE NEXT LEVEL ----------
     public void setNLSpeed(){
         ballXSpeed+=0.2;
         ballYSpeed+=0.2;
     }
-       
 }
 

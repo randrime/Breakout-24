@@ -129,12 +129,8 @@ public class Level {
     }
 
     public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
-        if (ballYPos <= 0) {
-            b.collisionY() ;
-        } 
-        if (isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
+        if (ballYPos <= 0 || isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
             b.collisionY();
-            return b.collisionRacket(racketYPos, r.getRacketHeight()) ;
         }
         return b.ballMovementY(ballYPos) ;
     }
@@ -194,6 +190,8 @@ public class Level {
                             b.collisionY();
                             //Update du score
                             score.incrementScore(10);
+                            //update de la difficulté
+                            updateCurrentLevelDifficulty();
                     }
                 }
             }
@@ -217,9 +215,59 @@ public class Level {
             currentLevel++;
             r.resetDashAndCD();
             setTab();
-            b.setNLSpeed() ;//on augmente la vitesse de la balle à chaque niveau
+            b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
+            b.changeSize(-1); // on diminue la taille, minimum 5
+            b.changeColor(getColorForLevel(currentLevel));
             BreakOut.resetBallPos();
         } 
+    }
+
+    // --------- CURRENT LEVEL ----------
+
+    public void updateCurrentLevelDifficulty(){
+        int currentScore = score.getCurrentScore();
+    
+        if (currentScore % 50 == 0) {
+            b.changeSpeed(0.2); // Augmente légèrement la vitesse tous les 50 points
+        }
+        
+        if (currentScore % 50 == 0) {
+            b.changeSize(-1); // Diminue la taille tous les 50 points
+        }
+        
+        if (currentScore % 20 == 0) {
+            b.changePower(1); // Augmente la puissance tous les 20 points
+        }
+    }
+
+    public Color getColorForLevel(int level) {
+        switch (level) {
+            case 1: return Color.WHITE;
+            case 2: return Color.YELLOW;
+            case 3: return Color.GREEN;
+            case 4: return Color.BLUE;
+            case 5: return Color.RED;
+            case 6: return Color.ORANGE;
+            case 7: return Color.PURPLE;
+            case 8: return Color.PINK;
+            case 9: return Color.CYAN;
+            case 10: return Color.MAGENTA;
+            default: return Color.WHITE;
+        }
+    }
+
+    public void resetBall() {
+        b.resetToBallDefault();
+    }
+
+    public void initializeLevel(int level) {
+        this.currentLevel = level;
+        // Initialize other properties based on the level
+        setTab();
+        b.setNextLevelSpeed();
+        b.changeSize(-1);
+        b.changeColor(getColorForLevel(level));
+        BreakOut.resetBallPos();
     }
 
     // // private int difficulté(){

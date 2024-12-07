@@ -21,3 +21,4 @@ gradle-app.setting
 .classpath
 breakout/bin/main/org/openjfx/BreakOut.class
 breakout/bin/
+.class
