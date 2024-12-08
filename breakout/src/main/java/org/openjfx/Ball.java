@@ -50,7 +50,7 @@ public class Ball {
     }
 
     // ---------- METHODE POUR MODIFIER LES ATTRIBUTS -----------
-    
+
     // VITESSE : 
     public void changeSpeed(double nbr){
         this.ballXSpeed += nbr ; 
@@ -102,5 +102,10 @@ public class Ball {
     public double collisionRacket(double racketYPos, int racketHeight){
         return racketYPos - racketHeight / 2 - ballSize ;
     }
-
+    // ---------- VITESSE NEXT LEVEL ----------
+    public void setNLSpeed(){
+        ballXSpeed+=0.2;
+        ballYSpeed+=0.2;
+    }
 }
+
