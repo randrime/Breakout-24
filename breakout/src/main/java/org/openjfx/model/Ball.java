@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 import javafx.scene.paint.Color;
 
 public class Ball {

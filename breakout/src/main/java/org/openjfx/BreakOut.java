@@ -1,6 +1,14 @@
 // ---------- TOUT CE QUI PERMET D'AFFICHER ET DE METTRE A JOUR L'AFFICHAGE  ----------
 package org.openjfx;
 
+import org.openjfx.model.BackgroundMusic;
+import org.openjfx.model.Level;
+import org.openjfx.model.MenuLevel;
+import org.openjfx.model.MenuPause;
+import org.openjfx.model.MenuPrincipal;
+import org.openjfx.view.BricksView;
+import org.openjfx.view.RacketView;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Application;
@@ -24,12 +32,13 @@ public class BreakOut extends Application {
 	private static final int height = 768;
 
     // ---------- POSITION RAQUETTE ----------
-    private double racketXPos = width / 2.;
+    private static double racketXPos = width / 2.;
 	private double racketYPos = height - 40 ;
 
     // ---------- POSITION BALLE ----------
     private static double ballXPos = width / 2 ; // ball at the center at game start
     private static double ballYPos = height / 2 ;
+
     // ---------- POSITION BRIQUES   ----------
     private double brickX = 0 ;
     private double brickY = 0;
@@ -37,36 +46,29 @@ public class BreakOut extends Application {
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
     private Level l = new Level();
-    //private MenuLevel levelSelection = new MenuLevel() ;
+    private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
-    private gameOver gameOver;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
 
     // ---------- ATTRIBUTS STYLE ----------
-    private Image brickImage;
-    private Image[] brickImages = new Image[3]; //tableau pour précharger les images
-    private Image racketImage;
-    private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
 
     // ---------- ATTRIBUTS STYLE MONDE ----------
     private Image backgroundWorld;
     private Image ballWorld;
-// ---------- GETTER ----------
+
+    // ---------- GETTER ----------
     public int getWidth(){ return width ; }
     public int getHeight(){ return height ; }
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
-    public int getLevelScore(){ return l.getScore().getCurrentScore();}
 
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
     public void start(Stage stage) throws Exception {
-        //charger l'image de fond
-
         //On initialise le menu pause
         menuPause = new MenuPause(
             this::resume,
@@ -101,15 +103,11 @@ public class BreakOut extends Application {
     private void startGame(Stage stage, int level){
         // ---------- MASQUER LE MENU PAUSE --------
         menuPause.hideMenu();
-        //Initialistion de GameOver
-        gameOver = new gameOver();
-        gameOver.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
-        gameOver.setStage(stage);
 
         // ---------- SET LEVEL ----------
         l.setTab(level);
 
-        // ---------- PROPRIETES INITIAL DE LA BALLE ----------
+        // ---------- PROPRIETES INITIALES DE LA BALLE ----------
         l.getBall().resetToBallDefault(); 
         l.getBall().changeColor(l.getColorForLevel(level));
 
@@ -147,6 +145,7 @@ public class BreakOut extends Application {
 
         stage.show();
         tl.play();
+        
         try {
             backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
         } catch (Exception e) {
@@ -157,8 +156,8 @@ public class BreakOut extends Application {
         } catch (Exception e) {
             ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
         }
-        loadBricksImages();
-        loadRacketImages();
+        BricksView.loadBricksImages(l.getCurrentLevel());
+        RacketView.loadRacketImages(l.getCurrentLevel());
     }
 
     private void run(GraphicsContext gc) {  
@@ -185,7 +184,7 @@ public class BreakOut extends Application {
             }
             
             // ---------- AFFICHAGE RAQUETTE ----------
-            afficheRacket(gc);
+            RacketView.drawRacket(gc, l.getRaquette(), width, height);
 
             // ---------- MOUVEMENT DE LA RAQUETTE ----------
             racketXPos = l.racketMovement(racketXPos, width); 
@@ -212,7 +211,7 @@ public class BreakOut extends Application {
             isGameOver();
 
             // ---------- AFFICHAGE BRIQUES ----------
-            this.afficheBricks(gc);
+            BricksView.drawBricks(gc, l.getBricks(), l.getBricksRows(), l.getBricksCols(), l.getCurrentLevel());
 
             // ---------- COLLISION BALLE/BRIQUES ----------
             l.updateBrick(ballXPos, ballYPos);
@@ -223,16 +222,8 @@ public class BreakOut extends Application {
             gc.setFont(Font.font(25));
             gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
 
-            // ---------- GAME OVER ET UPDATE LE LEVEL ----------
-            if(isGameOver()){
-                System.out.println(l.getCurrentLevel());
-                GameOver();
-                l.setCurrentLevel(l.getCurrentLevel());
-            }
-            else{
             // ---------- NEXT LEVEL ----------
             l.nextLevel() ;
-            }
 
 		} else {
 			gc.setStroke(Color.YELLOW);
@@ -251,136 +242,13 @@ public class BreakOut extends Application {
 
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
-
-    //voir si jeu gameOver
-    public boolean isGameOver(){
+    public void isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
-            return true;
-        }
-        return false;   
-    }
-    
-    public void GameOver(){
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
-            tl.stop();
-            gameOver.showGameOver(this.getLevelScore(), this::restartLevel2, () -> showMainMenu(gameOver.getStage()));
-            
-            Scene gameOverScene = new Scene(gameOver, width, height);
-            
-            gameOver.getStage().setScene(gameOverScene);
             l.getScore().resetScore();
             l.resetBall(); // Réinitialise les propriétés de la balle
             bgMusic.stopMusic();
-        }
-
-    //---------- MISE EN PLACE DES BRIQUE SELON LEUR COULEUR-------------
-    public void afficheBricks(GraphicsContext gc){
-        for (int i = 0; i < l.getBricksRows(); i++) {
-            for (int j = 0; j < l.getBricksCols(); j++) {
-                if (l.getBricks()[i][j].getExist()) {
-                    brickX = j * (l.getBricks()[i][j].getBrickWidth()+ 5);
-                    brickY = i * (l.getBricks()[i][j].getBrickHeight() + 5);
-                    gc.setFill(l.getBricks()[i][j].getColor()); // prendre la couleur de chaque brick
-                    gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
-
-                    
-                Color brickColor = l.getBricks()[i][j].getColor();
-
-                //On détermine en fonction du niveau et de la couleur
-                if (l.getCurrentLevel() <= 10) {
-                    // pour le monde 1
-                    if (brickColor == Color.WHITE) {
-                        brickImage = brickImages[0];
-                    } else if (brickColor == Color.BLUE){
-                        brickImage = brickImages[1];
-                    } else if (brickColor == Color.VIOLET){
-                        brickImage = brickImages[2];
-                    }
-                }
-                
-                // Afficher l'image de la brique
-                if (brickImage != null) {
-                    gc.drawImage(brickImage, brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
-                } else {
-                    // Si l'image est null, afficher une brique colorée normalement
-                    gc.setFill(brickColor);
-                    gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
-                }
-
-                }
-
-                // Afficher l'image de la brique
-                if (brickImage != null){
-                    gc.drawImage(brickImage, brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
-                } else {
-                    Color brickColor = l.getBricks()[i][j].getColor();
-                    // Si l'image est null, afficher une brique colorée normalement
-                    gc.setFill(brickColor);
-                    gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
-                }
-
-                }
-            }
-        }
-
-    public void loadBricksImages(){
-        if(l.getCurrentLevel() <= 10){
-            try {
-                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_low.png").toExternalForm());
-                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_mid.png").toExternalForm());
-                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_high.png").toExternalForm());
-            }
-            catch(Exception e){
-                brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
-                brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
-                brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
-            }
-            
-        }
-    }
-
-    public void afficheRacket(GraphicsContext gc){
-        Color racketColor = l.getRaquette().getRacketColor();
-
-        //on détermine en focntion de la couleur de la raquette
-        if (racketColor == Color.BLUE) { //par défaut
-            racketImage = racketImages[0];
-        } else if (racketColor == Color.GREEN) { //en dash
-            racketImage = racketImages[1];
-        } else if (racketColor == Color.RED) { //en cooldown
-            racketImage = racketImages[2];  
-        }
-
-        if (racketImage != null) {
-            gc.drawImage(racketImage, racketXPos - l.getRaquette().getRacketWidth() / 2, 
-                                    racketYPos - l.getRaquette().getRacketHeight() / 2,
-                                    l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
-        } else {
-            //si l'image n'est pas trouvée on affiche juste la couleur
-            gc.setFill(racketColor);
-            gc.fillRect(racketXPos - l.getRaquette().getRacketWidth() / 2, 
-                        racketYPos - l.getRaquette().getRacketHeight() / 2,
-                        l.getRaquette().getRacketWidth(), l.getRaquette().getRacketHeight());
-        }
-
-        //on affiche le texte dash
-        gc.setFill(Color.WHITE);
-        gc.fillText("Dash : " + l.getRaquette().getRacketDash(), width / 2, height / 2 + 30);
-    }
-
-    public void loadRacketImages(){
-        if(l.getCurrentLevel() <= 10){
-            try {
-                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_basic.png").toExternalForm());
-                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_dash.png").toExternalForm());
-                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/racket_cooldown.png").toExternalForm());
-            }
-            catch(Exception e){
-                racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_basic.png").toExternalForm());
-                racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_dash.png").toExternalForm());
-                racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_cooldown.png").toExternalForm());
-            }
         }
     }
 
@@ -391,13 +259,8 @@ public class BreakOut extends Application {
     }
 
     // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
-    public void resetRacketPos(){
+    public static void resetRacketPos(){
         racketXPos = width / 2.;
-    }
-    //----------- RESET DE SCENE POUR GAME OVER -----------
-    public void setScene(Scene scene){
-        Stage primStage = (Stage) sceneJeu.getWindow();
-        primStage.setScene(scene);
     }
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
@@ -423,14 +286,11 @@ public class BreakOut extends Application {
 
     // --------- AFFICHAGE MENU PRINCIPAL ---------
     private void showMainMenu(Stage stage) {  
-        bgMusic.stopMusic();      
-        stage.setScene(sceneMainMenu);
-        gameStarted = false;
+       bgMusic.stopMusic();      
+       stage.setScene(sceneMainMenu);
+       gameStarted = false;
     }
 
-    public void resetAll(){
-        resetBallPos();
-    }    
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             bgMusic.stopMusic();
@@ -443,18 +303,11 @@ public class BreakOut extends Application {
             l.setTab(l.getCurrentLevel());     
             l.getScore().resetScore();
             l.resetBall();
+
             gameStarted = false;
             tl.play();
         }
 
-        public void restartLevel2(){
-            bgMusic.stopMusic();
-            resetAll();
-            gameStarted = false;
-            tl.play();
-            Stage stage = gameOver.getStage();
-            startGame(stage, l.getCurrentLevel());
-        }
         public void resume(){
             menuPause.hideMenu();
             tl.play();

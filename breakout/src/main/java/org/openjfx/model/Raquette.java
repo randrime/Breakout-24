@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;

@@ -1,7 +1,8 @@
 // ---------- TOUT SUR LA MANIERE DONT LES OBJETS DOIVENT SE COMPORTER  ----------
-package org.openjfx;
+package org.openjfx.model;
 
-//import javafx.stage.Stage;
+import org.openjfx.BreakOut;
+
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 
