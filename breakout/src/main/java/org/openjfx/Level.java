@@ -24,6 +24,7 @@ public class Level {
     // ---------- OBJETS ----------
     private Raquette r ;
     private Ball b ;
+    private Ball b2; // moi
     private Score score ;
     // ---------- PROPRE A LEVEL ----------
     private int currentLevel ;
@@ -36,6 +37,7 @@ public class Level {
         this.rightPressed = false ;
         this.spacePressed = false ;
         this.b = new Ball() ;
+        this.b2 = new Ball();
         this.r = new Raquette() ;
         this.brickCols = 12 ;
         this.brickRows = 5 ;
@@ -52,6 +54,7 @@ public class Level {
     public boolean getSpacePressed(){return spacePressed ;}
     public Raquette getRaquette(){return this.r ;}
     public Ball getBall(){return this.b ;}
+    public Ball getBall2(){return this.b2 ;}
     public Bricks[][] getBricks(){return this.bricks;}
     public int getBricksCols(){return this.brickCols;}
     public int getBricksRows(){return this.brickRows;}

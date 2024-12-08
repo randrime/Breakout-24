@@ -24,7 +24,7 @@ public class BreakOut extends Application {
 	private static final int height = 768;
 
     // ---------- POSITION RAQUETTE ----------
-    private static double racketXPos = width / 2.;
+    private double racketXPos = width / 2.;
 	private double racketYPos = height - 40 ;
 
     // ---------- POSITION BALLE ----------
@@ -37,7 +37,7 @@ public class BreakOut extends Application {
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
     private Level l = new Level();
-    private MenuLevel levelSelection = new MenuLevel() ;
+    //private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
     private gameOver gameOver;
@@ -103,6 +103,7 @@ public class BreakOut extends Application {
         menuPause.hideMenu();
         //Initialistion de GameOver
         gameOver = new gameOver();
+        gameOver.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         gameOver.setStage(stage);
 
         // ---------- SET LEVEL ----------
@@ -272,7 +273,6 @@ public class BreakOut extends Application {
             l.resetBall(); // Réinitialise les propriétés de la balle
             bgMusic.stopMusic();
         }
-    }
 
     //---------- MISE EN PLACE DES BRIQUE SELON LEUR COULEUR-------------
     public void afficheBricks(GraphicsContext gc){
@@ -311,9 +311,10 @@ public class BreakOut extends Application {
                 }
 
                 // Afficher l'image de la brique
-                if (brickImage != null) {
+                if (brickImage != null){
                     gc.drawImage(brickImage, brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
                 } else {
+                    Color brickColor = l.getBricks()[i][j].getColor();
                     // Si l'image est null, afficher une brique colorée normalement
                     gc.setFill(brickColor);
                     gc.fillRect(brickX, brickY, l.getBricks()[i][j].getBrickWidth(), l.getBricks()[i][j].getBrickHeight());
@@ -390,7 +391,7 @@ public class BreakOut extends Application {
     }
 
     // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
-    public static void resetRacketPos(){
+    public void resetRacketPos(){
         racketXPos = width / 2.;
     }
     //----------- RESET DE SCENE POUR GAME OVER -----------
@@ -429,6 +430,7 @@ public class BreakOut extends Application {
 
     public void resetAll(){
         resetBallPos();
+    }    
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             bgMusic.stopMusic();
