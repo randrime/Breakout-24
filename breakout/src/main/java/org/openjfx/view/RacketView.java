@@ -7,7 +7,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 /**
- * Classe qui gèrel'affichage de la raquette dans le jeu.
+ * Classe qui gère l'affichage de la raquette dans le jeu.
  * Elle étend la classe LoadImages pour charger les images de la raquette.
  */
 public class RacketView extends LoadImages{
@@ -45,44 +45,43 @@ public class RacketView extends LoadImages{
     /**
      * Dessine la raquette sur le contexte graphique donné
      * @param gc Le contexte graphique sur lequel dessiner
-     * @param raquette L'objet raquette à dessiner
-     * @param width La largeur de la raquette
-     * @param height La hauteur de la raquette
+     * @param racket L'objet raquette à dessiner
+     * @param racketXPos La position X de la raquette
+     * @param width La largeur de l'écran
      */
-    public static void drawRacket(GraphicsContext gc, Raquette raquette, double width, double height) {
-        Color racketColor = raquette.getRacketColor();
+    public static void drawRacket(GraphicsContext gc, Raquette racket, double racketXPos, int width) {
+        Color racketColor = racket.getRacketColor();
         Image racketImage = null;
-        
+    
         // Déterminer l'image de la raquette en fonction de son état
-        if (raquette.getDashInUse()) {
+        if (racket.getDashInUse()) {
             racketImage = racketImages[1]; // Image pour le dash
-        } else if (raquette.getDashCooldown()) {
+        } else if (racket.getDashCooldown()) {
             racketImage = racketImages[2]; // Image pour le cooldown
         } else {
             racketImage = racketImages[0]; // Image de base
         }
-
-        double racketXPos = width / 2; // Vous devrez ajuster ceci selon votre logique de positionnement
-        double racketYPos = height - raquette.getRacketHeight() - 10; // 10 pixels du bas de l'écran
-
+    
+        double racketYPos = gc.getCanvas().getHeight() - racket.getRacketHeight() - 30; // 30 pixels du bas de l'écran
+    
         if (racketImage != null) {
             gc.drawImage(racketImage, 
-                         racketXPos - raquette.getRacketWidth() / 2, 
+                         racketXPos - racket.getRacketWidth() / 2,
                          racketYPos,
-                         raquette.getRacketWidth(), 
-                         raquette.getRacketHeight());
+                         racket.getRacketWidth(), 
+                         racket.getRacketHeight());
         } else {
             // Si l'image n'est pas trouvée, on affiche juste la couleur
             gc.setFill(racketColor);
-            gc.fillRect(racketXPos - raquette.getRacketWidth() / 2, 
+            gc.fillRect(racketXPos - racket.getRacketWidth() / 2, 
                         racketYPos,
-                        raquette.getRacketWidth(), 
-                        raquette.getRacketHeight());
+                        racket.getRacketWidth(), 
+                        racket.getRacketHeight());
         }
-
+    
         // Afficher le texte dash
         gc.setFill(Color.WHITE);
-        gc.fillText("Dash : " + raquette.getRacketDash(), width / 2, height - 30);
+        gc.fillText("Dash : " + racket.getRacketDash(), width / 2, gc.getCanvas().getHeight() - 360);
     }
 
     /**

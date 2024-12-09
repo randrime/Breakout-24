@@ -1,11 +1,15 @@
 // ---------- TOUT CE QUI PERMET D'AFFICHER ET DE METTRE A JOUR L'AFFICHAGE  ----------
 package org.openjfx;
 
+import org.openjfx.controller.BallController;
+import org.openjfx.controller.RacketController;
 import org.openjfx.model.BackgroundMusic;
 import org.openjfx.model.Level;
 import org.openjfx.model.MenuLevel;
 import org.openjfx.model.MenuPause;
 import org.openjfx.model.MenuPrincipal;
+import org.openjfx.view.BackgroundView;
+import org.openjfx.view.BallView;
 import org.openjfx.view.BricksView;
 import org.openjfx.view.RacketView;
 
@@ -15,7 +19,6 @@ import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.StackPane;
@@ -52,13 +55,13 @@ public class BreakOut extends Application {
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
+    private BallView ballView;
+    private BackgroundView bgView;
+    private RacketController racketController;
+    private BallController ballController;
 
     // ---------- ATTRIBUTS STYLE ----------
     private BackgroundMusic bgMusic = new BackgroundMusic();
-
-    // ---------- ATTRIBUTS STYLE MONDE ----------
-    private Image backgroundWorld;
-    private Image ballWorld;
 
     // ---------- GETTER ----------
     public int getWidth(){ return width ; }
@@ -137,27 +140,22 @@ public class BreakOut extends Application {
       
         stage.setTitle("Breakout");
 
+        racketController = new RacketController(l.getRaquette());
+        ballController = new BallController(l.getBall(), l.getRaquette());
+
         // ---------- DETECTION SAISIE TOUCHE ----------
-        l.isPress(sceneJeu);
+        racketController.isPress(sceneJeu);
 
         Level gameLevel = new Level();
         gameLevel.initializeLevel(level);
 
         stage.show();
         tl.play();
-        
-        try {
-            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
-        } catch (Exception e) {
-            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
-        }
-        try {
-            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/ball_world_" + String.valueOf(l.getCurrentLevel()) +".png").toExternalForm());
-        } catch (Exception e) {
-            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
-        }
+    
         BricksView.loadBricksImages(l.getCurrentLevel());
         RacketView.loadRacketImages(l.getCurrentLevel());
+        bgView = new BackgroundView(String.valueOf(l.getCurrentLevel()), l.getCurrentLevel(), width, height);
+        ballView = new BallView(String.valueOf(l.getCurrentLevel()), l.getCurrentLevel());
     }
 
     private void run(GraphicsContext gc) {  
@@ -174,38 +172,24 @@ public class BreakOut extends Application {
 
 		if(gameStarted) {
             // ---------- AFFICHAGE BACKGROUND ----------
-            if(l.getCurrentLevel() <= 10){ //background pour le monde 1
-                if(backgroundWorld != null){
-                    gc.drawImage(backgroundWorld, 0, 0, width, height); //adapte l'image à la taille de la fenêtre
-                } else{
-                    gc.setFill(Color.BLACK);
-                    gc.fillRect(0, 0, width, height);
-                }
-            }
+            bgView.drawBackground(gc);
             
             // ---------- AFFICHAGE RAQUETTE ----------
-            RacketView.drawRacket(gc, l.getRaquette(), width, height);
-
-            // ---------- MOUVEMENT DE LA RAQUETTE ----------
-            racketXPos = l.racketMovement(racketXPos, width); 
+            RacketView.drawRacket(gc, l.getRaquette(), racketXPos, width);
 
             // ---------- DASH ET COOLDOWN DE LA RAQUETE ----------
-            l.dash();
+            racketController.dash();
    
             // ---------- AFFICHAGE BALLE ----------
-            if(l.getCurrentLevel() <= 10){ //balle pour le monde 1
-                if(ballWorld != null){
-                    gc.drawImage(ballWorld, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
-                } else{
-                    gc.setFill(l.getBall().getBallColor());
-                    gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
-                }
-            }
-            
-            // ---------- MOUVEMENT DE LA BALLE ----------
-            ballXPos = l.ballMovementX(ballXPos,width) ;
-            ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
+            ballView.drawBall(gc, ballXPos, ballYPos, l);
 
+            // ---------- MOUVEMENT DE LA RAQUETTE ----------
+            racketXPos = racketController.racketMovement(racketXPos, width); 
+
+            // ---------- MOUVEMENT DE LA BALLE ----------
+            ballXPos = ballController.ballMovementX(ballXPos,width) ;
+            ballYPos = ballController.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
+             
             // ---------- GAME OVER ----------
             // TODO : tout ce qui est en rapport avec le gameover
             isGameOver();
@@ -247,7 +231,7 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             l.getScore().resetScore();
-            l.resetBall(); // Réinitialise les propriétés de la balle
+            ballController.resetBall(); // Réinitialise les propriétés de la balle
             bgMusic.stopMusic();
         }
     }
@@ -302,7 +286,7 @@ public class BreakOut extends Application {
             resetRacketPos();
             l.setTab(l.getCurrentLevel());     
             l.getScore().resetScore();
-            l.resetBall();
+            ballController.resetBall();
 
             gameStarted = false;
             tl.play();

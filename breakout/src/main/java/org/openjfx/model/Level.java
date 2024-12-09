@@ -3,7 +3,6 @@ package org.openjfx.model;
 
 import org.openjfx.BreakOut;
 
-import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 
 // import org.openjfx.Bricks;
@@ -67,93 +66,6 @@ public class Level {
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
     public void setCurrentLevel(int i){this.currentLevel=i;}
-
-
-    // Détecter les touches pressées
-    public void isPress(Scene scene){
-        scene.setOnKeyPressed(e -> {
-            switch (e.getCode()) {
-                case LEFT:
-                    leftPressed = true;  // La touche gauche est maintenue
-                    break;
-                case RIGHT:
-                    rightPressed = true; // La touche droite est maintenue
-                    break;
-                case SPACE:
-                    spacePressed = true; // La touche espace est maintenue
-                    break;
-                default:
-                    break;
-            }
-        });
-        scene.setOnKeyReleased(e -> {
-            switch (e.getCode()) {
-                case LEFT:
-                    leftPressed = false; // La touche gauche est relâchée
-                    break;
-                case RIGHT:
-                    rightPressed = false; // La touche droite est relâchée
-                    break;
-                case SPACE:
-                    spacePressed = false; // La touche espace est relâchée
-                default:
-                    break;
-            }
-        });    
-    }
-
-    // ---------- MOUVEMENT RAQUETTE ----------
-    public double racketMovement(double racketXPos, int width){
-        if(leftPressed){
-            return r.moveLeft(racketXPos) ;
-        }
-        if(rightPressed){
-            return r.moveRight(racketXPos, width) ;
-        }
-        else{
-            return racketXPos;
-        }
-    }
-
-    // ---------- DASH ----------
-    public void dash(){
-        if (spacePressed) {
-            spacePressed = false ;
-            r.dash() ;
-        }
-        r.cooldown();
-    }
-
-    // ---------- MOUVEMENT BALL ----------
-    public double ballMovementX(double ballXPos, int width){
-        if (ballXPos <= 0 || ballXPos >= width - b.getBallSize()) {
-            b.collisionX();
-        } 
-        return b.ballMovementX(ballXPos) ;
-    }
-
-    public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
-        if (ballYPos <= 0 || isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
-            b.collisionY();
-        }
-        return b.ballMovementY(ballYPos) ;
-    }
-
-    // private boolean isBallTouchingRacket(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
-    //     return ballYPos + b.getBallSize() >= racketYPos - r.getRacketHeight() / 2 &&
-    //            ballXPos + b.getBallSize() >= racketXPos - r.getracketWidth() / 2 &&                
-    //            ballXPos <= racketXPos + r.getRacketWidth() / 2 ;
-    // }
-
-    // TODO : Amélioration des collisions, c'est juste temporaire
-    private boolean isBallTouchingRacket(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
-        boolean collisionY = ballYPos + b.getBallSize() >= racketYPos - r.getRacketHeight() / 2 &&
-                             ballYPos <= racketYPos + r.getRacketHeight() / 2;
-        boolean collisionX = ballXPos + b.getBallSize() >= racketXPos - r.getRacketWidth() / 2 &&
-                             ballXPos <= racketXPos + r.getRacketWidth() / 2;
-    
-        return collisionY && collisionX;
-    }
 
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
         public void setTab(int lvl){ // leach: pour initialiser les bricks une seul fois au debut du jeu
@@ -253,10 +165,6 @@ public class Level {
             case 10: return Color.MAGENTA;
             default: return Color.WHITE;
         }
-    }
-
-    public void resetBall() {
-        b.resetToBallDefault();
     }
 
     public void initializeLevel(int level) {

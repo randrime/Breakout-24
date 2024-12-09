@@ -61,8 +61,6 @@ public class BricksView extends LoadImages{
                     Image brickImage = null;
 
                     // Déterminer l'image de la brique en fonction du niveau et de la couleur
-                    if (currentLevel <= 10) {
-                        // pour le monde 1
                         if (brickColor == Color.WHITE) {
                             brickImage = brickImages[0];
                         } else if (brickColor == Color.BLUE) {
@@ -70,7 +68,6 @@ public class BricksView extends LoadImages{
                         } else if (brickColor == Color.VIOLET) {
                             brickImage = brickImages[2];
                         }
-                    }
 
                     // Afficher l'image de la brique ou la couleur
                     if (brickImage != null) {
