@@ -60,3 +60,14 @@
 ### Changed
 - Retrait de afficheBricks et afficheRacket dans BreakOut
 - Retrait du chargement des images des briques et de la raquette dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 09-12-2024 - Luane
+### Added
+- Classe RacketController qui gère les contrôles et les mouvements de la raquette. La fonction isPress() détecte quelle touche est pressée et met à jour les booléens correspondants. Ensuite, la fonction racketMovement() détecte les booléens et déplace la raquette soir à droite soit à gauche. Enfin la méthode dash() active le dash si la barre d'espace est pressée.
+- Classe BallController qui gère les mouvements et les collisions de la balle avec les bords de l'écran et la raquette. 
+- Classe BallView héritant de LoadImages qui gère l'affichage de la balle dans le jeu. Le constructeur charge l'image en fonction du monde dans lequel on se trouve puis la méthode drawBall() la dessine si elle est trouvée. Elle dessine un cercle coloré sinon
+- Classe BackgroundView héritant de LoadImages qui gère l'affichage de l'image de fond. Le constructeur charge l'image et la méthode drawBackground() la dessine en respectant la taille de l'écran de jeu. Elle dessine un fond noir si l'image n'a pas pu être chargée.
+
+### Changed
+- Retrait du chargement des images de la balle et du fond dans BreakOut
+- Retrait des fonctions liées à la raquette et à la balle qui se trouvaient dans Level
