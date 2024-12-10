@@ -37,7 +37,7 @@ public class gameOver extends VBox{
         scoreText.setFont(Font.font("Arial", 20));
 
         restartButton = new Button("Restart");
-        /*restartButton.setOnAction(event -> restart.run());*/
+        restartButton.setOnAction(event -> {restart.run();});
 
         menuButton = new Button("Main Page");
         menuButton.setOnAction(event -> Menu.run());

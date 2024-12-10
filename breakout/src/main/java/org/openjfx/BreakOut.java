@@ -47,7 +47,7 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS STYLE ----------
     private Image brickImage;
-    private Image[] brickImages = new Image[3]; //tableau pour précharger les images
+    private Image[] brickImages = new Image[4]; //tableau pour précharger les images
     private Image racketImage;
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
@@ -207,10 +207,6 @@ public class BreakOut extends Application {
             ballXPos = l.ballMovementX(ballXPos,width) ;
             ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
 
-            // ---------- GAME OVER ----------
-            // TODO : tout ce qui est en rapport avec le gameover
-            isGameOver();
-
             // ---------- AFFICHAGE BRIQUES ----------
             this.afficheBricks(gc);
 
@@ -252,6 +248,7 @@ public class BreakOut extends Application {
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
 
+    //---------- FONCTION POUR GAMEOVER ----------
     //voir si jeu gameOver
     public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
@@ -264,8 +261,8 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             tl.stop();
-            gameOver.showGameOver(this.getLevelScore(), this::restartLevel2, () -> showMainMenu(gameOver.getStage()));
-            
+            gameOver.showGameOver(this.getLevelScore(), () -> restartLevel(), () -> showMainMenu(gameOver.getStage()));
+            //pour le moment le bouton restart augmenta la vitesse aucune idee pourquoi donc attention ne cliquez pas sur restart
             Scene gameOverScene = new Scene(gameOver, width, height);
             
             gameOver.getStage().setScene(gameOverScene);
@@ -296,7 +293,10 @@ public class BreakOut extends Application {
                         brickImage = brickImages[1];
                     } else if (brickColor == Color.VIOLET){
                         brickImage = brickImages[2];
+                    } else if (brickColor == Color.RED){
+                        brickImage = brickImages[3];
                     }
+                    
                 }
                 
                 // Afficher l'image de la brique
@@ -330,11 +330,13 @@ public class BreakOut extends Application {
                 brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_low.png").toExternalForm());
                 brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_mid.png").toExternalForm());
                 brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_high.png").toExternalForm());
+                brickImages[3] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_bonus.png").toExternalForm());
             }
             catch(Exception e){
                 brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
                 brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
                 brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
+                brickImages[3] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_bonus.png").toExternalForm());
             }
             
         }
@@ -447,14 +449,6 @@ public class BreakOut extends Application {
             tl.play();
         }
 
-        public void restartLevel2(){
-            bgMusic.stopMusic();
-            resetAll();
-            gameStarted = false;
-            tl.play();
-            Stage stage = gameOver.getStage();
-            startGame(stage, l.getCurrentLevel());
-        }
         public void resume(){
             menuPause.hideMenu();
             tl.play();

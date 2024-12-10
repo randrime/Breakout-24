@@ -54,7 +54,6 @@ public class Level {
     public boolean getSpacePressed(){return spacePressed ;}
     public Raquette getRaquette(){return this.r ;}
     public Ball getBall(){return this.b ;}
-    public Ball getBall2(){return this.b2 ;}
     public Bricks[][] getBricks(){return this.bricks;}
     public int getBricksCols(){return this.brickCols;}
     public int getBricksRows(){return this.brickRows;}
@@ -154,22 +153,28 @@ public class Level {
         return collisionY && collisionX;
     }
 
-        // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
-        public void setTab(int lvl){ // leach: pour initialiser les bricks une seul fois au debut du jeu
-            this.currentLevel = lvl ;
+        // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
+        public void setTab(int lvl) {
+            this.currentLevel = lvl;
+            int bonus = (int)(Math.random()*3)+1; //pour avoir au maximum 3 brique bonus dans un niveau
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    int randomColor = (int)(Math.random()*100);
-                    if (randomColor<currentLevel*10) {
-                        this.bricks[i][j]=new Bricks(Color.VIOLET,2);
-                    } else if (randomColor<currentLevel*10+(100-currentLevel*10)/2) {
-                        this.bricks[i][j]=new Bricks(Color.BLUE,1);
+                    int randomColor = (int)(Math.random() * 100);
+                    if (randomColor < currentLevel * 5 && bonus>0 && i!= brickRows-1 && i!= brickRows-2) {  // 5% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
+                        bonus--;
+                        this.bricks[i][j].setBonus();
+                    } else if (randomColor < currentLevel * 15) {  // 10% de chance par niveau pour une brique de résistance 2
+                        this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
+                    } else if (randomColor < currentLevel * 15 + (100 - currentLevel * 15) / 2) {
+                        this.bricks[i][j] = new Bricks(Color.BLUE, 1);
                     } else {
-                        this.bricks[i][j]=new Bricks(Color.WHITE,0); 
+                        this.bricks[i][j] = new Bricks(Color.WHITE, 0);
                     }
                 }
             }
-        }    
+        }
+        
 
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void updateBrick(double ballXPos, double ballYPos){
