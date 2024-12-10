@@ -21,10 +21,12 @@ public class Level {
     private int brickRows ;
     private final int brickCols ;
     private Bricks[][] bricks ;
+    private Ball[] stockBall; //le stock de balle actuelle
+    private int ballEnStock; // combien de ball on a en stock
+    private int brick_bonus; // combien de balle on pourra en avoir en stock dans la partie
     // ---------- OBJETS ----------
     private Raquette r ;
     private Ball b ;
-    private Ball b2; // moi
     private Score score ;
     // ---------- PROPRE A LEVEL ----------
     private int currentLevel ;
@@ -37,7 +39,6 @@ public class Level {
         this.rightPressed = false ;
         this.spacePressed = false ;
         this.b = new Ball() ;
-        this.b2 = new Ball();
         this.r = new Raquette() ;
         this.brickCols = 12 ;
         this.brickRows = 5 ;
@@ -45,6 +46,7 @@ public class Level {
         setTab(currentLevel);
         this.score = new Score() ;
         this.currentLevel = 1;
+        this.ballEnStock = 0;
     //     this.difficulté = difficulté() ;
     }
 
@@ -59,13 +61,13 @@ public class Level {
     public int getBricksRows(){return this.brickRows;}
     public Score getScore(){return this.score;}
     public int getCurrentLevel(){return this.currentLevel;}
+    public int getStockBall(){return this.ballEnStock;}
 
     // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
     public void setCurrentLevel(int i){this.currentLevel=i;}
-
 
     // Détecter les touches pressées
     public void isPress(Scene scene){
@@ -156,24 +158,63 @@ public class Level {
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
         public void setTab(int lvl) {
             this.currentLevel = lvl;
-            int bonus = (int)(Math.random()*3)+1; //pour avoir au maximum 3 brique bonus dans un niveau
+            int bonus_Count = (int)(Math.random()*10)+1; //pour avoir au maximum 3 brique bonus dans un niveau
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     int randomColor = (int)(Math.random() * 100);
-                    if (randomColor < currentLevel * 5 && bonus>0 && i!= brickRows-1 && i!= brickRows-2) {  // 5% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
-                        this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
-                        bonus--;
-                        this.bricks[i][j].setBonus();
+                    if (bonus_Count>0 && randomColor < currentLevel /*5 && /*i!== brickRows-1 && i!= brickRows-2*/) {  // 5% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        this.bricks[i][j] = new Bricks(Color.RED,0); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
+                        bonus_Count-=1;
+                        this.bricks[i][j].setBonus(true);
                     } else if (randomColor < currentLevel * 15) {  // 10% de chance par niveau pour une brique de résistance 2
                         this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
+                        this.bricks[i][j].setBonus(false);
                     } else if (randomColor < currentLevel * 15 + (100 - currentLevel * 15) / 2) {
                         this.bricks[i][j] = new Bricks(Color.BLUE, 1);
+                        this.bricks[i][j].setBonus(false);
                     } else {
                         this.bricks[i][j] = new Bricks(Color.WHITE, 0);
+                        this.bricks[i][j].setBonus(false);
                     }
                 }
             }
+            this.brick_bonus = countBonus();
+            this.stockBall = new Ball[this.brick_bonus]; //creation du tableau des balles de stock
+            System.out.println("Taille du stock de balles : " + this.stockBall.length);
         }
+
+        public int countBonus(){ // pour conter d'une maniere plus claire le nombre de balle  des brique bonus
+            int count = 0;
+            for (int i = 0; i < brickRows; i++) {
+                for (int j = 0; j < brickCols; j++) {
+                    if (bricks[i][j].getBonus() == true){
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        public void addBallToStock(Level lvl){
+            for (int i=0; i<lvl.stockBall.length; i++){
+                if(lvl.stockBall[i]== null){
+                    lvl.stockBall[i] = new Ball(); //ajouter une balle dans le stock
+                    lvl.ballEnStock +=1;
+                }
+            }
+        }
+
+        public void removeBallFromStock(){
+            for (int i=0; i<this.stockBall.length; i++){
+                if(this.stockBall[i]!= null){
+                    this.stockBall[i] = null; //ajouter une balle dans le stock
+                    this.ballEnStock -=1;
+                    System.out.println("removed");
+                }
+            }
+        }
+        
+
         
 
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
@@ -187,8 +228,8 @@ public class Level {
                         ballXPos <= brickX + bricks[i][j].getBrickWidth() &&
                         ballYPos + b.getBallSize() >= brickY &&
                         ballYPos <= brickY + bricks[i][j].getBrickHeight()) {
-                            //Update de la brique
-                            bricks[i][j].updateBrick();
+                            //Update de la brique bonus
+                            bricks[i][j].updateBrick(this);
                             //Update de la balle
                             b.collisionY();
                             //Update du score

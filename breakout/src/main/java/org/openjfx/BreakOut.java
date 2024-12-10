@@ -36,10 +36,11 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
-    private Level l = new Level();
+    private static Level l = new Level();
     //private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
+    private MenuPause menuPauseAfterNewLife;
     private gameOver gameOver;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
@@ -61,6 +62,7 @@ public class BreakOut extends Application {
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
     public int getLevelScore(){ return l.getScore().getCurrentScore();}
+    public static Level getLevel(){return l;} 
 
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
@@ -73,6 +75,7 @@ public class BreakOut extends Application {
             this::restartLevel,
             () -> showMainMenu(stage)
         );
+        menuPauseAfterNewLife = new MenuPause(this::resume);
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
@@ -101,6 +104,7 @@ public class BreakOut extends Application {
     private void startGame(Stage stage, int level){
         // ---------- MASQUER LE MENU PAUSE --------
         menuPause.hideMenu();
+        menuPauseAfterNewLife.hideMenu();
         //Initialistion de GameOver
         gameOver = new gameOver();
         gameOver.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
@@ -110,7 +114,7 @@ public class BreakOut extends Application {
         l.setTab(level);
 
         // ---------- PROPRIETES INITIAL DE LA BALLE ----------
-        l.getBall().resetToBallDefault(); 
+        l.getBall().resetToBallDefault();
         l.getBall().changeColor(l.getColorForLevel(level));
 
         // ---------- FENETRE POUR JOUER ------------
@@ -219,6 +223,13 @@ public class BreakOut extends Application {
             gc.setFont(Font.font(25));
             gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
 
+            // ---------- AFFICHAGE BALL EN STOCK -----------
+            gc.setFill(Color.WHITE);
+            gc.fillText("Stock Ball: " + l.getStockBall(), width/2, height/2+60);
+
+            //-----------RETENTER DE JOUER-------------
+
+
             // ---------- GAME OVER ET UPDATE LE LEVEL ----------
             if(isGameOver()){
                 System.out.println(l.getCurrentLevel());
@@ -252,6 +263,13 @@ public class BreakOut extends Application {
     //voir si jeu gameOver
     public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
+            if(l.getStockBall()>0){
+                resetBallPos();
+                l.removeBallFromStock();
+                tl.pause(); 
+                menuPauseAfterNewLife.showPauseMenu();
+                return false;
+            }
             return true;
         }
         return false;   

@@ -15,7 +15,6 @@ public class Bricks {
         this.brickWidth = 80 ;
         this.brickHeight = 20 ;
         this.resistance = resistance;
-        this.isBonus = false;
     }
 
     // ---------- GETTER ----------
@@ -28,26 +27,27 @@ public class Bricks {
 
     // ---------- SETTER ----------
     public void setExist(boolean b){ this.exist=b;}
-    public void setBonus(){this.isBonus = true;}
+    public void setBonus(boolean b){ this.isBonus=b;}
 
     // ---------- COLLISION BALLE/BRIQUE ----------
-    public void updateBrick(){
-        // resistance de la brique
-        if(this.isBonus && this.resistance == 0){
-            //en attente de faire les briques qui donne des balles
-        }
-        /*else*/ if(this.color == Color.WHITE || this.resistance==0 ){ //si blanche elle va ce casser ou resistance 0 pour la brick bonus
-            this.exist = false; 
-        }else{  
-            // diminuer la resistance de la bricks
-            this.resistance-=1; 
-            if(this.color == Color.VIOLET){
+    public void updateBrick(Level lvl){
+        this.resistance -= 1;  // Diminuer la résistance à chaque coup
+    
+        if (this.resistance <= 0) {
+            if (this.isBonus) {
+                lvl.addBallToStock(lvl);
+            }
+            this.exist = false;
+        } else {
+            // Changer la couleur en fonction de la résistance restante
+            if (this.color == Color.VIOLET) {
                 this.color = Color.BLUE;
-            }else if(this.color == Color.BLUE){
+            } else if (this.color == Color.BLUE) {
                 this.color = Color.WHITE;
             }
         }
     }
+    
 
     
 }
