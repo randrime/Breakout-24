@@ -25,6 +25,7 @@ public class BallController {
     }
 
     // ---------- MOUVEMENT BALL ----------
+
     /**
      * Gère le mouvement horizontal de la balle en détectant les collisions
      * avec les bords de l'écran

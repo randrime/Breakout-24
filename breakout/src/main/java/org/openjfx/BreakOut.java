@@ -4,6 +4,7 @@ package org.openjfx;
 import org.openjfx.controller.BallController;
 import org.openjfx.controller.RacketController;
 import org.openjfx.model.BackgroundMusic;
+import org.openjfx.model.Ball;
 import org.openjfx.model.Level;
 import org.openjfx.model.MenuLevel;
 import org.openjfx.model.MenuPause;
@@ -12,6 +13,7 @@ import org.openjfx.view.BackgroundView;
 import org.openjfx.view.BallView;
 import org.openjfx.view.BricksView;
 import org.openjfx.view.RacketView;
+import org.openjfx.view.ScoreView;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -55,9 +57,11 @@ public class BreakOut extends Application {
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
-    private BallView ballView;
     private BackgroundView bgView;
     private RacketController racketController;
+    // ---------- ATTRIBUTS BALLE ----------
+    private Ball ball;
+    private BallView ballView;
     private BallController ballController;
 
     // ---------- ATTRIBUTS STYLE ----------
@@ -201,10 +205,11 @@ public class BreakOut extends Application {
             l.updateBrick(ballXPos, ballYPos);
 
             // ---------- AFFICHAGE SCORE ----------
-            gc.setFill(Color.WHITE);
+            /**gc.setFill(Color.WHITE);
             gc.fillText("Score: " + l.getScore().getCurrentScore(), width/2, height/2);
             gc.setFont(Font.font(25));
-            gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
+            gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);*/
+            ScoreView.drawScore(gc, l.getScore(), width, height);
 
             // ---------- NEXT LEVEL ----------
             l.nextLevel() ;

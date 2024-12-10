@@ -11,11 +11,6 @@ import javafx.scene.paint.Color;
 
 
 public class Level { 
-
-    // ---------- TOUCHE CLAVIER ----------
-    private boolean leftPressed = false ;
-    private boolean rightPressed = false ;
-    private boolean spacePressed = false ;
     // ---------- LEVEL ----------
     // ---------- BRIQUES ----------
     private int brickRows ;
@@ -33,9 +28,6 @@ public class Level {
     
    
     public Level(){
-        this.leftPressed = false ;
-        this.rightPressed = false ;
-        this.spacePressed = false ;
         this.b = new Ball() ;
         this.b2 = new Ball();
         this.r = new Raquette() ;
@@ -49,9 +41,6 @@ public class Level {
     }
 
     // ---------- GETTER ----------
-    public boolean getLeftPressed(){return leftPressed ;}
-    public boolean getRightPressed(){return rightPressed ;}
-    public boolean getSpacePressed(){return spacePressed ;}
     public Raquette getRaquette(){return this.r ;}
     public Ball getBall(){return this.b ;}
     public Ball getBall2(){return this.b2 ;}
@@ -62,11 +51,8 @@ public class Level {
     public int getCurrentLevel(){return this.currentLevel;}
 
     // ---------- SETTER ----------
-    public void setSpacePressed(boolean b){ this.spacePressed=b;}
-    public void setLeftPressed(boolean b){ this.leftPressed=b;}
-    public void setRightPressed(boolean b){ this.rightPressed=b;}
     public void setCurrentLevel(int i){this.currentLevel=i;}
-
+                                                                                                                                                                                                                                                             
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------
         public void setTab(int lvl){ // leach: pour initialiser les bricks une seul fois au debut du jeu
             this.currentLevel = lvl ;
