@@ -121,15 +121,17 @@ public class Level {
     }
 
     // ---------- MOUVEMENT BALL ----------
-    public double ballMovementX(double ballXPos, int width){
+    public double ballMovementX(double ballXPos, int width, BackgroundMusic soundEffect){
         if (ballXPos <= 0 || ballXPos >= width - b.getBallSize()) {
+            soundEffect.playSoundEffect("ball"); // Son collision balle/mur ou balle/raquette
             b.collisionX();
         } 
         return b.ballMovementX(ballXPos) ;
     }
 
-    public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+    public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos, BackgroundMusic soundEffect){
         if (ballYPos <= 0 || isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
+            soundEffect.playSoundEffect("ball"); // Son collision balle/mur ou balle/raquette
             b.collisionY();
         }
         return b.ballMovementY(ballYPos) ;
@@ -147,7 +149,6 @@ public class Level {
                              ballYPos <= racketYPos + r.getRacketHeight() / 2;
         boolean collisionX = ballXPos + b.getBallSize() >= racketXPos - r.getRacketWidth() / 2 &&
                              ballXPos <= racketXPos + r.getRacketWidth() / 2;
-    
         return collisionY && collisionX;
     }
 
@@ -174,7 +175,7 @@ public class Level {
     }
 
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
-    public void updateBrick(double ballXPos, double ballYPos){
+    public void updateBrick(double ballXPos, double ballYPos, BackgroundMusic soundEffect){
         for (int i = 0; i < brickRows; i++) {
             for (int j = 0; j < brickCols; j++) {
                 if (bricks[i][j].getExist()) {
@@ -188,6 +189,8 @@ public class Level {
                             bricks[i][j].updateBrick();
                             //Update de la balle
                             b.collisionY();
+                            // Son joué
+                            soundEffect.playSoundEffect("ball");
                             //Update du score
                             score.incrementScore(10);
                             //update de la difficulté

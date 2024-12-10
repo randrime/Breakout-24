@@ -1,10 +1,12 @@
 package org.openjfx;
 
+import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public class BackgroundMusic {
     public MediaPlayer mediaPlayer;
+    public AudioClip soundEffect;
     public boolean isMusicPlaying;
     public boolean bgMusicOn;
 
@@ -24,7 +26,12 @@ public class BackgroundMusic {
             mediaPlayer.play(); //lance la musique
             isMusicPlaying = true;
         } catch (Exception e) {
-            System.out.println("Erreur lors du chargement de la musique : " + e.getMessage());
+            Media music = new Media(getClass().getResource("/org/openjfx/music/Kirby_dream_land_theme_song.mp3").toExternalForm()); // On met une musique de base
+            mediaPlayer = new MediaPlayer(music);
+            mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); //répète en boucle
+            mediaPlayer.setVolume(0.1);
+            mediaPlayer.play(); //lance la musique
+            isMusicPlaying = true;
         }
     }
 
@@ -43,18 +50,16 @@ public class BackgroundMusic {
         }
     }
 
-    /* A tester 
+
     public void playSoundEffect(String effect) {
             try {
-                Media sound = new Media(getClass().getResource("/org/openjfx/music/" + effect + ".mp3").toExternalForm());
-                mediaPlayer = new MediaPlayer(sound);
-                mediaPlayer.setVolume(0.1);
-                mediaPlayer.play();
+                AudioClip sound = new AudioClip(getClass().getResource("/org/openjfx/music/sound_effects/" + effect + ".mp3").toExternalForm());
+                sound.play();
             } catch (Exception e) {
                 System.out.println("Erreur lors du chargement du son : " + e.getMessage());
             }
     }
-    */
+
 
     public void stopMusic() {
         if (mediaPlayer != null) {

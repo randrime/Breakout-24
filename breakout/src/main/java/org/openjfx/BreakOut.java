@@ -83,11 +83,13 @@ public class BreakOut extends Application {
 
         // Ajout du event handler pour quitter le jeu
         menu.getBoutonQuitter().setOnAction(e -> {
+            bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
             System.exit(0); // Exit the JVM
         });
 
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
+            bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMainMenu);
         });
@@ -95,6 +97,7 @@ public class BreakOut extends Application {
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
         menu.getBoutonJouer().setOnAction(event -> { 
+            bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
             startGame(stage, 1); // Commence le jeu au niveau 1 par défaut
         });
     }
@@ -118,6 +121,7 @@ public class BreakOut extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         canvas.setOnMouseClicked(e -> {
+            bgMusic.playSoundEffect("start"); // Rajout du son lorsqu'on clique sur le bouton
             gameStarted = true;
             bgMusic.stopMusic();
             if(!bgMusic.isMusicPlaying()){
@@ -202,8 +206,8 @@ public class BreakOut extends Application {
             }
             
             // ---------- MOUVEMENT DE LA BALLE ----------
-            ballXPos = l.ballMovementX(ballXPos,width) ;
-            ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
+            ballXPos = l.ballMovementX(ballXPos,width, bgMusic) ;
+            ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos, bgMusic) ;
 
             // ---------- GAME OVER ----------
             // TODO : tout ce qui est en rapport avec le gameover
@@ -213,7 +217,7 @@ public class BreakOut extends Application {
             this.afficheBricks(gc);
 
             // ---------- COLLISION BALLE/BRIQUES ----------
-            l.updateBrick(ballXPos, ballYPos);
+            l.updateBrick(ballXPos, ballYPos, bgMusic);
 
             // ---------- AFFICHAGE SCORE ----------
             gc.setFill(Color.WHITE);
@@ -372,12 +376,14 @@ public class BreakOut extends Application {
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
             final int level = i + 1;
             levelSelection.getLevelButtons()[i].setOnAction(e -> {
+                bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
                 startGame(stage, level);
             });
         }
     
         // Gestionnaire d'événements pour le bouton de retour
         levelSelection.getBtnRetour().setOnAction(e -> {
+            bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
             stage.setScene(sceneMenu);
         });
     }
@@ -392,6 +398,7 @@ public class BreakOut extends Application {
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
+            bgMusic.playSoundEffect("button");
             bgMusic.stopMusic();
             menuPause.hideMenu(); //on ferme le menu pause
 
@@ -408,6 +415,7 @@ public class BreakOut extends Application {
         }
 
         public void resume(){
+            bgMusic.playSoundEffect("button");
             menuPause.hideMenu();
             tl.play();
         }
@@ -418,6 +426,7 @@ public class BreakOut extends Application {
                 if (event.getCode() == KeyCode.ESCAPE) {
                     if(gameStarted){
                         if (!menuPause.pausedProperty().get()) { //si le jeu n'est pas en pause
+                        bgMusic.playSoundEffect("pause"); // On joue le son de mise en pause
                         //on stop la timeline et on affiche le menu
                             tl.pause(); 
                             menuPause.showPauseMenu();
