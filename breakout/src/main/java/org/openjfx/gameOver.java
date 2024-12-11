@@ -17,7 +17,7 @@ import javafx.scene.image.Image;
 public class gameOver extends VBox{
     private Stage stage;
     private VBox GOBox;
-    private Button restartButton;
+    //private Button restartButton;
     private Button menuButton;
 
     public gameOver(){
@@ -25,7 +25,7 @@ public class gameOver extends VBox{
         setSpacing(20);
     }
 
-    public void showGameOver(int score, Runnable restart, Runnable Menu){
+    public void showGameOver(int score, /*Runnable restart,*/ Runnable Menu){
         GOBox = new VBox(20);
         GOBox.setAlignment(Pos.CENTER);
         GOBox.getChildren().clear();
@@ -36,13 +36,13 @@ public class gameOver extends VBox{
         Text scoreText = new Text("Score: " + score);
         scoreText.setFont(Font.font("Arial", 20));
 
-        restartButton = new Button("Restart");
-        /*restartButton.setOnAction(event -> restart.run());*/
+        //restartButton = new Button("Restart");
+        //restartButton.setOnAction(event -> restart.run());
 
         menuButton = new Button("Main Page");
         menuButton.setOnAction(event -> Menu.run());
         
-        getChildren().addAll(titleLabel,scoreText,restartButton,menuButton);
+        getChildren().addAll(titleLabel,scoreText,/*restartButton,*/menuButton);
 
          // Ajouter un background à la VBox
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
@@ -58,7 +58,7 @@ public class gameOver extends VBox{
         GOBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
 
         // Modifications des boutons
-        restartButton.getStyleClass().add("arcade-button");
+        //restartButton.getStyleClass().add("arcade-button");
         menuButton.getStyleClass().add("arcade-button");
 
         // Modification du scores:

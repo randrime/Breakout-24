@@ -270,7 +270,7 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             tl.stop();
-            gameOver.showGameOver(this.getLevelScore(), this::restartLevel2, () -> showMainMenu(gameOver.getStage()));
+            gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> showMainMenu(gameOver.getStage()));
             
             Scene gameOverScene = new Scene(gameOver, width, height);
             
