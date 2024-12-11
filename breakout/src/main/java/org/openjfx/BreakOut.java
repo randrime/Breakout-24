@@ -36,11 +36,13 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
+
     private static Level l = new Level();
-    //private MenuLevel levelSelection = new MenuLevel() ;
+    private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
     private MenuPause menuPauseAfterNewLife;
+    private MenuScore menuScore; 
     private gameOver gameOver;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
@@ -76,6 +78,9 @@ public class BreakOut extends Application {
             () -> showMainMenu(stage)
         );
         menuPauseAfterNewLife = new MenuPause(this::resume);
+        
+        //On initialise le menu High score
+        menuScore = new MenuScore(l.getScore());
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
@@ -93,6 +98,12 @@ public class BreakOut extends Application {
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMainMenu);
         });
+
+        //Ajout du gestionnaire d'évènements pour le boutons "Meilleures scores"
+        menu.getBoutonMeilleursScores().setOnAction(event->{
+            //---------Affichage du menu Meilleurs scores-------
+            showMenuScore(stage);
+        }); 
         
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
@@ -221,7 +232,7 @@ public class BreakOut extends Application {
             gc.setFill(Color.WHITE);
             gc.fillText("Score: " + l.getScore().getCurrentScore(), width/2, height/2);
             gc.setFont(Font.font(25));
-            gc.fillText(" High Score: " + l.getScore().getHighScore(),100 , 50);
+            gc.fillText(" High Score: " + l.getScore().getHighScore(l.getCurrentLevel()), 100, 50);
 
             // ---------- AFFICHAGE BALL EN STOCK -----------
             gc.setFill(Color.WHITE);
@@ -241,6 +252,7 @@ public class BreakOut extends Application {
             l.nextLevel() ;
             }
 
+
 		} else {
 			gc.setStroke(Color.YELLOW);
 			gc.setTextAlign(TextAlignment.CENTER);
@@ -250,10 +262,6 @@ public class BreakOut extends Application {
 		}
 
 	}
-
-    public static void main(String[] args) {
-        launch(args);
-    }
 
 
     // ---------- FONCTIONS ANNEXE ----------
@@ -422,10 +430,11 @@ public class BreakOut extends Application {
 
     // ---------- AFFICHAGE MENU LEVEL ---------- 
     private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        MenuLevel levelSelection = new MenuLevel();
+        levelSelection = new MenuLevel();
         Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
         levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
         stage.setScene(levelScene);
+        gameStarted = false;
     
         // Gestionnaire d'événements pour les boutons de niveau
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
@@ -448,9 +457,27 @@ public class BreakOut extends Application {
         gameStarted = false;
     }
 
+
+    // --------- AFFICHAGE MENU MEILLEURS SCORE --------
+    private void showMenuScore(Stage stage) {
+        menuScore = new MenuScore(l.getScore());
+        Scene sceneScore = new Scene(menuScore.getScoreBox(), width, height);
+        sceneScore.getStylesheets().add("org/openjfx/styles.css");
+        stage.setScene(sceneScore);
+        gameStarted = false;
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        menuScore.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMainMenu);
+        });
+    }
+
+
+
     public void resetAll(){
         resetBallPos();
     }    
+
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
             bgMusic.stopMusic();

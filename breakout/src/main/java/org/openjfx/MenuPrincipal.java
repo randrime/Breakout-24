@@ -71,7 +71,7 @@ public class MenuPrincipal {
         return btnOption;
     }
 
-    public Button getMeilleursScores() {
+    public Button getBoutonMeilleursScores() {
         return btnMeilleursScores;
     }
 

@@ -158,22 +158,22 @@ public class Level {
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
         public void setTab(int lvl) {
             this.currentLevel = lvl;
-            int bonus_Count_Ball = 0;//(int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
-            int bonus_Count_Vistessetaille = 5;//(int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
+            int bonus_Count_Ball = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
+            int bonus_Count_Vitessetaille = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     int randomColor = (int)(Math.random() * 100);
-                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
-                        this.bricks[i][j] = new Bricks(Color.RED,0); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
+                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
                         bonus_Count_Ball-=1;
                         this.bricks[i][j].setBonusBall(true);
 
-                    } else if (bonus_Count_Vistessetaille>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
-                    this.bricks[i][j] = new Bricks(Color.RED,0); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
-                    bonus_Count_Vistessetaille-=1;
+                    } else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                    this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
+                    bonus_Count_Vitessetaille-=1;
                     this.bricks[i][j].setBonusVitesseTaille(true);
 
-                    } else if (randomColor < currentLevel * 13) {  // 13% de chance par niveau pour une brique de résistance 2
+                    } else if (randomColor < currentLevel * 12) {  // 13% de chance par niveau pour une brique de résistance 2
                         this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
                         this.bricks[i][j].setBonusBall(false);
 
@@ -230,7 +230,7 @@ public class Level {
         
 
         
-
+        
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void updateBrick(double ballXPos, double ballYPos){
         for (int i = 0; i < brickRows; i++) {
@@ -247,7 +247,7 @@ public class Level {
                             //Update de la balle
                             b.collisionY();
                             //Update du score
-                            score.incrementScore(10);
+                            score.incrementScore(10, currentLevel);
                             //update de la difficulté
                             updateCurrentLevelDifficulty();
                     }

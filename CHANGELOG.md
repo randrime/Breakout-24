@@ -49,3 +49,25 @@
 
 ### Fixed
 - Séléction de niveaux depuis le menu.
+
+## [Fractionnement du code partie 2 #38] 08-12-2024 - Luane
+### Added
+- Packages model, view, controller pour améliorer la structure du code
+- Classe abstraite LoadImages servant de base pour charger les images du jeu à partir d'un chemin spécifié
+- Classe BricksView héritant de LoadImages qui gère l'affichage des briques. La méthode loadBricksImages() charge les images en fonction de la résistance de la brique(low, mid, high). Les résistances sont stockées dans un tableau de taille 3 : la plus faible est à la position 0 et la plus forte à la position 2. La méthode drawBricks parcourt un tableau de String et détermine si la brique existe. Si elle existe, elle affiche l'image corresponde ou colorie la brique si l'image n'est pas trouvée.
+- Classe RacketView héritant de LoadImages qui gère l'affichage de la raquette. La méthode loadRacketImages charge les images en fonction de l'état de la raquette(basique, dash, cooldown). Les états sont stockés dans un tableau de String de taille 3 : la raquette par défaut est à la position 0 et celle en cooldown à la position 2. La méthode drawRacket détermine quelle image utiliser en fonction de l'état de la raquette.
+
+### Changed
+- Retrait de afficheBricks et afficheRacket dans BreakOut
+- Retrait du chargement des images des briques et de la raquette dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 09-12-2024 - Luane
+### Added
+- Classe RacketController qui gère les contrôles et les mouvements de la raquette. La fonction isPress() détecte quelle touche est pressée et met à jour les booléens correspondants. Ensuite, la fonction racketMovement() détecte les booléens et déplace la raquette soir à droite soit à gauche. Enfin la méthode dash() active le dash si la barre d'espace est pressée.
+- Classe BallController qui gère les mouvements et les collisions de la balle avec les bords de l'écran et la raquette. 
+- Classe BallView héritant de LoadImages qui gère l'affichage de la balle dans le jeu. Le constructeur charge l'image en fonction du monde dans lequel on se trouve puis la méthode drawBall() la dessine si elle est trouvée. Elle dessine un cercle coloré sinon
+- Classe BackgroundView héritant de LoadImages qui gère l'affichage de l'image de fond. Le constructeur charge l'image et la méthode drawBackground() la dessine en respectant la taille de l'écran de jeu. Elle dessine un fond noir si l'image n'a pas pu être chargée.
+
+### Changed
+- Retrait du chargement des images de la balle et du fond dans BreakOut
+- Retrait des fonctions liées à la raquette et à la balle qui se trouvaient dans Level
