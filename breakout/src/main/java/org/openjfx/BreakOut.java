@@ -254,6 +254,11 @@ public class BreakOut extends Application {
 
 	}
 
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+
 
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
