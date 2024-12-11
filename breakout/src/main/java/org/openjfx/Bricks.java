@@ -7,7 +7,9 @@ public class Bricks {
     private final double brickWidth ;
     private final double brickHeight ;
     private int resistance;
-    private boolean isBonus;
+    //private boolean isBonus;
+    private boolean isBonusBall;
+    private boolean isBonusVitesseTaille;
 
     public Bricks(Color color, int resistance){
         this.exist = true;
@@ -23,19 +25,24 @@ public class Bricks {
     public double getBrickWidth(){return this.brickWidth;}
     public double getBrickHeight(){return this.brickHeight;}
     public int getResistance(){return this.resistance;}
-    public boolean getBonus(){return this.isBonus;}
+    public boolean getBonusBall(){return this.isBonusBall;}
+    public boolean getBonusVitesseTaille(){return this.isBonusVitesseTaille;}
 
     // ---------- SETTER ----------
     public void setExist(boolean b){ this.exist=b;}
-    public void setBonus(boolean b){ this.isBonus=b;}
+    public void setBonusBall(boolean b){ this.isBonusBall=b;}
+    public void setBonusVitesseTaille(boolean b){ this.isBonusVitesseTaille=b;}
 
     // ---------- COLLISION BALLE/BRIQUE ----------
     public void updateBrick(Level lvl){
         this.resistance -= 1;  // Diminuer la résistance à chaque coup
     
         if (this.resistance <= 0) {
-            if (this.isBonus) {
-                lvl.addBallToStock(lvl);
+            if (this.isBonusBall) {
+                lvl.addBallToStock();
+            }
+            if (this.isBonusVitesseTaille){
+                lvl.addVitesseTaille();
             }
             this.exist = false;
         } else {
