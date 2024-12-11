@@ -291,7 +291,8 @@ public class BreakOut extends Application {
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             tl.stop();
-            gameOver.showGameOver(this.getLevelScore(), () -> restartLevel(), () -> showMainMenu(gameOver.getStage()));
+
+            gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> showMainMenu(gameOver.getStage()));
             //pour le moment le bouton restart augmenta la vitesse aucune idee pourquoi donc attention ne cliquez pas sur restart
             Scene gameOverScene = new Scene(gameOver, width, height);
             
