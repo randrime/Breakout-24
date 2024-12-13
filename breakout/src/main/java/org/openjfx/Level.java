@@ -158,17 +158,17 @@ public class Level {
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
         public void setTab(int lvl) {
             this.currentLevel = lvl;
-            int bonus_Count_Ball = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
-            int bonus_Count_Vitessetaille = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
+            int bonus_Count_Ball = 5/*(int)(Math.random()*2)+1*/; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
+            int bonus_Count_Vitessetaille =0/*(int)(Math.random()*2)+1*/; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     int randomColor = (int)(Math.random() * 100);
-                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
                         this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
                         bonus_Count_Ball-=1;
                         this.bricks[i][j].setBonusBall(true);
 
-                    } else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                    } else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
                     this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
                     bonus_Count_Vitessetaille-=1;
                     this.bricks[i][j].setBonusVitesseTaille(true);
@@ -188,7 +188,7 @@ public class Level {
                 }
             }
             this.brick_bonusBall = countBonusBall();
-            this.stockBall = new Ball[this.brick_bonusBall]; //creation du tableau des balles de stock
+            this.stockBall = new Ball[this.brick_bonusBall]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
             System.out.println("Taille du stock de balles : " + this.stockBall.length);
         }
 
@@ -274,7 +274,7 @@ public class Level {
             r.resetDashAndCD();
             setTab(currentLevel);
             b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
-            b.changeSize(-1); // on diminue la taille, minimum 5
+            b.changeSize(-0.2); // on diminue la taille a chaque niveau 
             b.changeColor(getColorForLevel(currentLevel));
             BreakOut.resetBallPos();
         } 
@@ -285,16 +285,18 @@ public class Level {
     public void updateCurrentLevelDifficulty(){
         int currentScore = score.getCurrentScore();
     
-        if (currentScore % 50 == 0) {
-            b.changeSpeed(0.2); // Augmente légèrement la vitesse tous les 50 points
+        if (currentScore % 350  == 0) {
+            b.changeSpeed(-0.1); // Diminue légèrement la vitesse de la balle tous les 350 points
+            r.changeSpeedRaq(-0.15); // Diminue légèrement la vitesse de la raquette en fonction de la balle tous les 350 points
         }
         
-        if (currentScore % 50 == 0) {
-            b.changeSize(-1); // Diminue la taille tous les 50 points
+        if (currentScore % 250 == 0) {
+            b.changeSize(-0.5); // Diminue la taille tous les 250 points car la taille diminue tres rapidement et elle diminue jusqu'a 10 max
+            
         }
         
-        if (currentScore % 20 == 0) {
-            b.changePower(1); // Augmente la puissance tous les 20 points
+        if (currentScore % 150 == 0) {
+            b.changePower(1); // Augmente la puissance tous les 150 points
         }
     }
 
@@ -323,7 +325,7 @@ public class Level {
         // Initialize other properties based on the level
         setTab(level);
         b.setNextLevelSpeed();
-        b.changeSize(-1);
+        b.changeSize(-0.25);
         b.changeColor(getColorForLevel(level));
         BreakOut.resetBallPos();
     }
