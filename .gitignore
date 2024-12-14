@@ -20,5 +20,11 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/
-.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BreakOut.class
