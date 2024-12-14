@@ -7,7 +7,6 @@ public class Bricks {
     private final double brickWidth ;
     private final double brickHeight ;
     private int resistance;
-    //private boolean isBonus;
     private boolean isBonusBall;
     private boolean isBonusVitesseTaille;
 
@@ -39,23 +38,19 @@ public class Bricks {
     
         if (this.resistance <= 0) {
             if (this.isBonusBall) {
-                lvl.addBallToStock();
+                lvl.addBallToStock(); // si une brick a une resistance 0 et est une brick bonus ball on ajoute une balle dans le stock
             }
             if (this.isBonusVitesseTaille){
-                lvl.addVitesseTaille();
+                lvl.addVitesseTaille(); //si une brick a une resistance 0 et est une brick bonus vitesse taille on augmente la vitesse et la taille de la balle
             }
-            this.exist = false;
+            this.exist = false; // la brick n'existe plus
         } else {
             // Changer la couleur en fonction de la résistance restante
             if (this.color == Color.VIOLET) {
-                this.color = Color.BLUE;
+                this.color = Color.BLUE; // devient de resistance 2
             } else if (this.color == Color.BLUE) {
-                this.color = Color.WHITE;
+                this.color = Color.WHITE; // devient de resistance 1
             }
         }
-    }
-    
-
-    
+    }  
 }
-
