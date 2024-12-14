@@ -20,11 +20,14 @@ gradle-app.setting
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
 breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
-breakout/bin/main/org/openjfx/BreakOut.class
+breakout/bin/main/org/openjfx/BackgroundMusic.class
+breakout/bin/main/org/openjfx/Ball.class
+breakout/bin/main/org/openjfx/Bricks.class
+breakout/bin/main/org/openjfx/gameOver.class
+breakout/bin/main/org/openjfx/Level.class
+breakout/bin/main/org/openjfx/MenuPrincipal.class
+breakout/bin/main/org/openjfx/MenuLevel.class
+breakout/bin/main/org/openjfx/MenuPause.class
+breakout/bin/main/org/openjfx/MenuScore.class
+breakout/bin/main/org/openjfx/Raquette.class
+breakout/bin/main/org/openjfx/Score.class
