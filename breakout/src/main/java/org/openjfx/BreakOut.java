@@ -125,7 +125,7 @@ public class BreakOut extends Application {
             gameStarted = true;
             bgMusic.stopMusic();
             if(!bgMusic.isMusicPlaying()){
-                bgMusic.playBackgroundMusic(l.getCurrentLevel());
+                bgMusic.playBackgroundMusic(l);
             }
         });
 

@@ -16,10 +16,11 @@ public class BackgroundMusic {
     //setter temporaire pour test unitaire
     public void setMediaPlayer(MediaPlayer mediaPlayer){this.mediaPlayer = mediaPlayer;}
  
-    // TODO : adapter la musique en fonction du monde
-    public void playBackgroundMusic(int worldLevel) {
+    // Jouer la musique de fond en fonction du niveau
+    public void playBackgroundMusic(Level level) {
+        int world = level.worldLevel();
         try {
-            Media music = new Media(getClass().getResource("/org/openjfx/music/bg_music_world_" + worldLevel + ".mp3").toExternalForm());
+            Media music = new Media(getClass().getResource("/org/openjfx/music/bg_music_world_" + world + ".mp3").toExternalForm());
             mediaPlayer = new MediaPlayer(music);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); //répète en boucle
             mediaPlayer.setVolume(0.1);
