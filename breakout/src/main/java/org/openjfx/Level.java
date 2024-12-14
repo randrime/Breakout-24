@@ -23,7 +23,6 @@ public class Level {
     private Bricks[][] bricks ;
     private Ball[] stockBall; //le stock de balle actuelle
     private int ballEnStock; // combien de ball on a en stock
-    private int brick_bonusBall; // combien de balle on pourra en avoir en stock dans la partie
     // ---------- OBJETS ----------
     private Raquette r ;
     private Ball b ;
@@ -158,41 +157,56 @@ public class Level {
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
         public void setTab(int lvl) {
             this.currentLevel = lvl;
-            int bonus_Count_Ball = 5/*(int)(Math.random()*2)+1*/; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
-            int bonus_Count_Vitessetaille =0/*(int)(Math.random()*2)+1*/; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
+            int bonus_Count_Ball = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
+            int bonus_Count_Vitessetaille = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
+            
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
                     int randomColor = (int)(Math.random() * 100);
-                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
-                        this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
+
+                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) { // 4% de chance par niveau pour une brique de résistance 2 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        
+                        this.bricks[i][j] = new Bricks(Color.RED,2);
                         bonus_Count_Ball-=1;
                         this.bricks[i][j].setBonusBall(true);
+                    } 
+                    
+                    else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) { // 4% de chance par niveau pour une brique de résistance 2 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        
+                        this.bricks[i][j] = new Bricks(Color.RED,2); 
+                        bonus_Count_Vitessetaille-=1;
+                        this.bricks[i][j].setBonusVitesseTaille(true);
+                    } 
 
-                    } else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 /*&& i!= brickRows-1 && i!= brickRows-2*/) {  // 8% de chance par niveau pour une brique de résistance 4 et pour i c'est pour ne pas avoir des bonus accessible facilement
-                    this.bricks[i][j] = new Bricks(Color.RED,2); // je la laisse rouge pour le moment pour les localiser et apres si on decide de faire surpise on changera
-                    bonus_Count_Vitessetaille-=1;
-                    this.bricks[i][j].setBonusVitesseTaille(true);
-
-                    } else if (randomColor < currentLevel * 12) {  // 13% de chance par niveau pour une brique de résistance 2
+                    else if (randomColor < currentLevel * 12) {  // 12% de chance par niveau pour une brique de résistance 2
+            
                         this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
                         this.bricks[i][j].setBonusBall(false);
+                        this.bricks[i][j].setBonusVitesseTaille(false);
+                    } 
 
-                    } else if (randomColor < currentLevel * 13 + (100 - currentLevel * 13) / 2) {
+                    else if (randomColor < currentLevel * 13 + (100 - currentLevel * 13) / 2) {
+                        
                         this.bricks[i][j] = new Bricks(Color.BLUE, 1);
                         this.bricks[i][j].setBonusBall(false);
-
-                    } else {
+                        this.bricks[i][j].setBonusVitesseTaille(false);
+                    } 
+                    
+                    else {
+                        
                         this.bricks[i][j] = new Bricks(Color.WHITE, 0);
                         this.bricks[i][j].setBonusBall(false);
+                        this.bricks[i][j].setBonusVitesseTaille(false);
                     }
                 }
             }
-            this.brick_bonusBall = countBonusBall();
-            this.stockBall = new Ball[this.brick_bonusBall]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
-            System.out.println("Taille du stock de balles : " + this.stockBall.length);
+            this.stockBall = new Ball[this.countBonusBall()]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
         }
 
-        public int countBonusBall(){ // pour conter d'une maniere plus claire le nombre de balle  des brique bonus
+        //---------------- FONCTION POUR BRICK BONUS -------------------
+
+        //Pour compter le nombre de balle possible dans la partie
+        public int countBonusBall(){ 
             int count = 0;
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
@@ -204,32 +218,33 @@ public class Level {
             return count;
         }
 
+        // Pour ajouter une balle dans le stock
         public void addBallToStock(){
             for (int i=0; i<this.stockBall.length; i++){
                 if(this.stockBall[i]== null){
-                    this.stockBall[i] = new Ball(); //ajouter une balle dans le stock
+                    this.stockBall[i] = new Ball(); 
                     this.ballEnStock +=1;
+                    break;
                 }
             }
         }
 
+        // Pour enlever une balle du stock
         public void removeBallFromStock(){
             for (int i=0; i<this.stockBall.length; i++){
                 if(this.stockBall[i]!= null){
-                    this.stockBall[i] = null; //ajouter une balle dans le stock
+                    this.stockBall[i] = null; 
                     this.ballEnStock -=1;
-                    System.out.println("removed");
+                    break;
                 }
             }
         }
 
+        // Pour augmenter la vitesse et la taille quand une brick bonus pour vitesse et taill est casse
         public void addVitesseTaille(){
-            this.b.changeSpeed(1);
-            this.b.changeSize(1);
-        }
-        
-
-        
+            this.b.changeSpeed(0.5); //augmenter de 0.5
+            this.b.changeSize(1); // augmenter de 1
+        }  
         
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void updateBrick(double ballXPos, double ballYPos){

@@ -243,7 +243,6 @@ public class BreakOut extends Application {
 
             // ---------- GAME OVER ET UPDATE LE LEVEL ----------
             if(isGameOver()){
-                System.out.println(l.getCurrentLevel());
                 GameOver();
                 l.setCurrentLevel(l.getCurrentLevel());
             }
@@ -275,12 +274,12 @@ public class BreakOut extends Application {
     //voir si jeu gameOver
     public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
-            if(l.getStockBall()>0){
-                resetBallPos();
-                l.removeBallFromStock();
-                tl.pause(); 
-                menuPauseAfterNewLife.showPauseMenu();
-                return false;
+            if(l.getStockBall()>0){ // si une balle est presente dans le stock
+                resetBallPos(); // on repositione la balle
+                l.removeBallFromStock(); // on enleve une balle du stock actuelle de balle
+                tl.pause(); // on arrete le timeline
+                menuPauseAfterNewLife.showPauseMenu(); // Pour le moment le menu pausse ne s'affiche pas donc pour continuer apres avec une nouvelle balle presser sur Esc et faire resume
+                return false; // ce n'est pas gameOver c'est une nouvelle vie
             }
             return true;
         }
