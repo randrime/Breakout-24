@@ -149,18 +149,27 @@ public class BreakOut extends Application {
 
         stage.show();
         tl.play();
+
+        /* ----- Remplacement par des fonctions dans Level -----
         try {
             backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/background_world_" + String.valueOf(l.getCurrentLevel()) + ".png").toExternalForm());
         } catch (Exception e) {
             backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
         }
+             
         try {
             ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/ball_world_" + String.valueOf(l.getCurrentLevel()) +".png").toExternalForm());
         } catch (Exception e) {
             ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
         }
-        loadBricksImages();
-        loadRacketImages();
+        */
+
+        ballWorld = l.loadBall();
+        backgroundWorld = l.loadBackground();
+        l.loadBricksImages(brickImages);
+        l.loadRacketImages(racketImages);
+        // loadBricksImages(); Remplacement de la fonction par une fonction dans Level
+        // loadRacketImages(); Remplacement de la fonciton par une fonciton dans Level
     }
 
     private void run(GraphicsContext gc) {  

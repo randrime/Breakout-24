@@ -3,6 +3,7 @@ package org.openjfx;
 
 //import javafx.stage.Stage;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 // import org.openjfx.Bricks;
@@ -272,6 +273,65 @@ public class Level {
         b.changeColor(getColorForLevel(level));
         BreakOut.resetBallPos();
     }
+
+    // Déterminer le monde par rapport au niveau
+    public int worldLevel() {
+        if (currentLevel <= 3) {return 1;}
+        else if (currentLevel <= 6) {return 2;}
+        else if (currentLevel <= 9) {return 3;}
+        else {return -1;}
+    }
+
+    // ---------- AFFICHAGE DES BRIQUES PAR RAPPORT AU MONDE ----------
+    public void loadBricksImages(Image[] brickImages){
+        try {
+            brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/brick_low.png").toExternalForm()); 
+            brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/brick_mid.png").toExternalForm());
+            brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/brick_high.png").toExternalForm());
+        } catch(Exception e) {
+            brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_2/brick_low.png").toExternalForm()); 
+            brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
+            brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_2/brick_high.png").toExternalForm());
+        }
+    }
+
+    // ---------- AFFICHAGE DE LA RAQUETTE PAR RAPPORT AU MONDE ----------
+    public void loadRacketImages(Image[] racketImages){
+        try {
+            racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/racket_basic.png").toExternalForm());
+            racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/racket_dash.png").toExternalForm());
+            racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/racket_cooldown.png").toExternalForm());
+        } catch (Exception e) {
+            racketImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_basic.png").toExternalForm());
+            racketImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_dash.png").toExternalForm());
+            racketImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/racket_cooldown.png").toExternalForm());
+        }
+        
+    }
+
+    // ---------- AFFICHAGE DU BACKGROUND PAR RAPPORT AU MONDE ----------
+    public Image loadBackground() {
+        Image backgroundWorld;
+        try {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/background_world_" + worldLevel() + ".png").toExternalForm());
+        } catch (Exception e) {
+            backgroundWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/background_world_1.png").toExternalForm());
+        }
+        return backgroundWorld;
+    }
+
+    // ---------- AFFICHAGE DE LA BALLE PAR RAPPORT AU MONDE ----------
+    public Image loadBall() {
+        Image ballWorld;
+        try {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_" + worldLevel() + "/ball_world_" + worldLevel() +".png").toExternalForm());
+        } catch (Exception e) {
+            ballWorld = new Image(getClass().getResource("/org/openjfx/images/world_1/ball_world_1.png").toExternalForm());
+        }
+        return ballWorld;
+    }
+
+
 
     // // private int difficulté(){
     // //     return (int)((Math.random()*5)+1) ;
