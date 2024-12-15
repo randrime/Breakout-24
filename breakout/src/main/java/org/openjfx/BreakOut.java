@@ -254,10 +254,10 @@ public class BreakOut extends Application {
 
 		} else {
 			gc.setStroke(Color.YELLOW);
-			gc.setTextAlign(TextAlignment.CENTER);
-			gc.strokeText("Click to Start", width / 2, height / 2);
-			ballXPos = width / 2;
-			ballYPos = height / 2;
+		    gc.setTextAlign(TextAlignment.CENTER);
+		    gc.strokeText("Click to Start", width / 2, height / 2);
+		    ballXPos = width / 2;
+		    ballYPos = height / 2;
 		}
 
 	}
@@ -276,6 +276,7 @@ public class BreakOut extends Application {
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
             if(l.getStockBall()>0){ // si une balle est presente dans le stock
                 resetBallPos(); // on repositione la balle
+                resetRacketPos(); // on repositione la raquette
                 l.removeBallFromStock(); // on enleve une balle du stock actuelle de balle
                 tl.pause(); // on arrete le timeline
                 menuPauseAfterNewLife.showPauseMenu(); // Pour le moment le menu pausse ne s'affiche pas donc pour continuer apres avec une nouvelle balle presser sur Esc et faire resume
@@ -285,7 +286,7 @@ public class BreakOut extends Application {
         }
         return false;   
     }
-    
+
     public void GameOver(){
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
