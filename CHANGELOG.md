@@ -71,3 +71,11 @@
 ### Changed
 - Retrait du chargement des images de la balle et du fond dans BreakOut
 - Retrait des fonctions liées à la raquette et à la balle qui se trouvaient dans Level
+
+## [Fractionnement du code partie 2 #38] 15-12-2024 - Luane
+### Added
+- Classe MenuPauseController qui contient la fonction configurePauseControl() qui permet de mettre le jeu en pause lorsqu'on appuie sur ECHAP
+- Classe MainMenuView qui contient la fonction showMainMenu() qui permet de retourner au menu principal
+
+### Changed
+- Retrait des fonctions liées au menu pause qui se trouvaient dans BreakOut
