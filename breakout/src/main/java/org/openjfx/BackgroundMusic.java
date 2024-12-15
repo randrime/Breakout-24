@@ -10,12 +10,43 @@ public class BackgroundMusic {
     public boolean isMusicPlaying;
     public boolean bgMusicOn;
 
+    // Variables pour le volume
+    private double backgroundMusicVolume = 0.1;
+    private double soundEffectVolume = 0.5;
+
+
+    public double getBackgroundMusicVolume() {
+        return backgroundMusicVolume;
+    }
+
+    public double getSoundEffectVolume() {
+        return soundEffectVolume;
+    }
+
     //getter temporaire pour test unitaire
     public MediaPlayer getMediaPlayer() {return mediaPlayer;}
 
     //setter temporaire pour test unitaire
     public void setMediaPlayer(MediaPlayer mediaPlayer){this.mediaPlayer = mediaPlayer;}
  
+
+    // Setters pour les volumes
+    public void setBackgroundMusicVolume(double volume) {
+        // Met le son à son volume initial si volume n'est pas dans l'interval [0, 1]
+        if (!(volume > 1) && !(volume < 0)) {
+            this.backgroundMusicVolume = volume;
+        } if (mediaPlayer != null) {
+            mediaPlayer.setVolume(volume);
+        }
+    }
+
+    public void setSoundEffectVolume(double volume) {
+        if (!(volume > 1) && !(volume < 0)) {
+            this.soundEffectVolume = volume;
+        }
+    }
+
+
     // Jouer la musique de fond en fonction du niveau
     public void playBackgroundMusic(Level level) {
         int world = level.worldLevel();
@@ -23,14 +54,14 @@ public class BackgroundMusic {
             Media music = new Media(getClass().getResource("/org/openjfx/music/bg_music_world_" + world + ".mp3").toExternalForm());
             mediaPlayer = new MediaPlayer(music);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); //répète en boucle
-            mediaPlayer.setVolume(0.1);
+            mediaPlayer.setVolume(backgroundMusicVolume);
             mediaPlayer.play(); //lance la musique
             isMusicPlaying = true;
         } catch (Exception e) {
             Media music = new Media(getClass().getResource("/org/openjfx/music/Kirby_dream_land_theme_song.mp3").toExternalForm()); // On met une musique de base
             mediaPlayer = new MediaPlayer(music);
             mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE); //répète en boucle
-            mediaPlayer.setVolume(0.1);
+            mediaPlayer.setVolume(backgroundMusicVolume);
             mediaPlayer.play(); //lance la musique
             isMusicPlaying = true;
         }
@@ -42,7 +73,7 @@ public class BackgroundMusic {
                 Media bgMusic = new Media(getClass().getResource("/org/openjfx/music/BG_Menu.mp3").toExternalForm());
                 mediaPlayer = new MediaPlayer(bgMusic);
                 mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-                mediaPlayer.setVolume(0.1);
+                mediaPlayer.setVolume(backgroundMusicVolume);
                 mediaPlayer.play();
                 bgMusicOn = true;
             } catch (Exception e) {
@@ -55,7 +86,7 @@ public class BackgroundMusic {
     public void playSoundEffect(String effect) {
             try {
                 AudioClip sound = new AudioClip(getClass().getResource("/org/openjfx/music/sound_effects/" + effect + ".mp3").toExternalForm());
-                sound.play();
+                sound.play(soundEffectVolume);
             } catch (Exception e) {
                 System.out.println("Erreur lors du chargement du son : " + e.getMessage());
             }

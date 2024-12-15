@@ -42,6 +42,7 @@ public class BreakOut extends Application {
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
     private Scene sceneMainMenu;
+    private Scene sceneOptions;
     private Scene sceneJeu;
     private Timeline tl;
 
@@ -51,6 +52,7 @@ public class BreakOut extends Application {
     private Image racketImage;
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
+    private MenuOptions options = new MenuOptions(bgMusic);
 
     // ---------- ATTRIBUTS STYLE MONDE ----------
     private Image backgroundWorld;
@@ -71,8 +73,10 @@ public class BreakOut extends Application {
         menuPause = new MenuPause(
             this::resume,
             this::restartLevel,
-            () -> showMainMenu(stage)
+            () -> showMainMenu(stage),
+            () -> showOptions(stage, sceneJeu)
         );
+        
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
@@ -81,6 +85,11 @@ public class BreakOut extends Application {
         stage.show();
         bgMusic.playMenuMusic();
 
+        // Création d'une scène pour le menu des options
+        menu.getBoutonOptions().setOnAction(event -> {
+            showOptions(stage, sceneMainMenu);
+        });
+        
         // Ajout du event handler pour quitter le jeu
         menu.getBoutonQuitter().setOnAction(e -> {
             bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
@@ -93,6 +102,8 @@ public class BreakOut extends Application {
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMainMenu);
         });
+
+        
         
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
@@ -121,7 +132,7 @@ public class BreakOut extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         canvas.setOnMouseClicked(e -> {
-            bgMusic.playSoundEffect("start"); // Rajout du son lorsqu'on clique sur le bouton
+            bgMusic.playSoundEffect("start"); // Rajout du son lorsqu'on clique
             gameStarted = true;
             bgMusic.stopMusic();
             if(!bgMusic.isMusicPlaying()){
@@ -397,12 +408,29 @@ public class BreakOut extends Application {
         });
     }
 
+
+    // --------- AFFICHAGE MENU OPTIONS ----------
+    private void showOptions(Stage stage, Scene sceneMenu) {
+        bgMusic.playSoundEffect("button");
+        MenuOptions options = new MenuOptions(bgMusic);
+        Scene optionsScene = new Scene(options.getMenuBox(), width, height);
+        optionsScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
+        stage.setScene(optionsScene);
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        options.getBtnRetour().setOnAction(e -> {
+            bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
+            stage.setScene(sceneMenu);
+        });
+    }
+
     // --------- AFFICHAGE MENU PRINCIPAL ---------
-    private void showMainMenu(Stage stage) {  
-       bgMusic.stopMusic();
-       bgMusic.playMenuMusic();      
-       stage.setScene(sceneMainMenu);
-       gameStarted = false;
+    private void showMainMenu(Stage stage) {
+        bgMusic.playSoundEffect("button"); // Jouer le son des boutons
+        bgMusic.stopMusic();
+        bgMusic.playMenuMusic();      
+        stage.setScene(sceneMainMenu);
+        gameStarted = false;
     }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
@@ -431,6 +459,7 @@ public class BreakOut extends Application {
 
         //fonction pour afficher le menu PAUSE quand on appuie sur ECHAP
         private void configurePauseControl(Scene scene) {
+            scene.getStylesheets().add("org/openjfx/styles.css"); // Connecter la scène au css
             scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> { //ajout d'un filtre d'event
                 if (event.getCode() == KeyCode.ESCAPE) {
                     if(gameStarted){

@@ -51,9 +51,10 @@ public class MenuPrincipal {
         menuBox.setBackground(bgMenu);
 
         // Modifications du label
-        titleLabel.setStyle("-fx-font-size: 100;");
+        titleLabel.setStyle("-fx-font-size: 100;" + "-fx-padding: 50;");
+        // titleLabel.setStyle("-fx-padding: 50;");
         titleLabel.getStyleClass().add("titre-menu");
-        menuBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
+        menuBox.setMargin(titleLabel, new Insets(-100, 0, 0, 0)); // Réhausse le titre
 
         // Modifications des boutons
         btnJouer.getStyleClass().add("arcade-button");

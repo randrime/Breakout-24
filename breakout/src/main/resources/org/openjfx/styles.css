@@ -12,7 +12,6 @@
 .titre-menu {
     /*-fx-font-family: "Press Start 2P";
     -fx-font-family: "Arcade"; */
-    -fx-padding: 50;
     -fx-margin: 100 0 0 0;
     -fx-font-family: "impact";
     -fx-text-fill: #00ff00; /* Couleur du texte (vert néon) */
@@ -38,3 +37,22 @@
     -fx-text-fill: #000000; /* Changer la couleur du texte au survol */
 }
 
+/* -------- SLIDERS ---------- */
+
+.slider .thumb {
+    -fx-background-color: rgb(19, 136, 34);;
+    -fx-background-radius: 15px;
+}
+
+.slider .track {
+    -fx-background-color: gray; /* Couleur de la piste */
+    -fx-background-height: 5px; /* Hauteur de la piste */
+}
+
+.slider .thumb:hover {
+    -fx-background-color: rgb(8, 61, 15);
+}
+
+.slider .thumb:focused {
+    -fx-background-color: navy;
+}

@@ -9,7 +9,7 @@ import javafx.scene.layout.VBox;
 public class MenuPause extends VBox{
     private BooleanProperty isPaused = new SimpleBooleanProperty(false);
 
-    public MenuPause(Runnable resumeAction, Runnable restartAction, Runnable mainMenuAction){
+    public MenuPause(Runnable resumeAction, Runnable restartAction, Runnable mainMenuAction, Runnable optionsAction){
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7); -fx-padding: 20;");
         
         VBox pauseBox = new VBox();
@@ -36,10 +36,24 @@ public class MenuPause extends VBox{
         mainMenuAction.run();
        });
 
+       // Bouton pour aller dans les options
+       Button optionsBtn = new Button("Options");
+       optionsBtn.setOnAction(event->{
+        isPaused.set(false);
+        optionsAction.run();
+       });
+
        //ajouter les boutons au menu
-       pauseBox.getChildren().addAll(resumeBtn, restartBtn, mainMenuBtn);
+       pauseBox.getChildren().addAll(resumeBtn, restartBtn, optionsBtn, mainMenuBtn);
        this.getChildren().add(pauseBox);
        this.setVisible(false); //menu caché par défaut
+
+
+       resumeBtn.getStyleClass().add("arcade-button");
+       restartBtn.getStyleClass().add("arcade-button");
+       mainMenuBtn.getStyleClass().add("arcade-button");
+       optionsBtn.getStyleClass().add("arcade-button");
+
     }
 
     public BooleanProperty pausedProperty(){
