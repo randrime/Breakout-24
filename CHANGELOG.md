@@ -84,3 +84,17 @@
 ### Added
 - Classe LevelMenuView permettant d'afficher le menu de sélection de niveaux et de gérer l'interaction avec les boutons
 - Commentaires javadocs dans les classes Score et Raquette
+
+## [BrickBonus] 16-12-2024 - Lea
+### Added
+- Ajout d'une fonctionnalité brique bonus dans la méthode setTab(int lvl) :
+
+    Au maximum, deux briques sont choisies aléatoirement pour offrir une nouvelle balle au joueur.
+    Au maximum, deux autres briques augmentent la vitesse et la taille de la balle.
+    Les briques bonus ne peuvent pas être situées sur les deux premières rangées de briques.
+
+- Fonctionnement des briques bonus :
+
+    Pour les briques qui offrent une balle : un stock de balles a été créé. Lorsqu'une brique contenant une balle est détruite, une balle est ajoutée au stock.
+    Lorsqu'une balle en jeu ne touche pas la raquette, une balle du stock remplace la balle et ce positionne a a la position de la balle par défaut.
+    Le même principe s'applique à la gestion de la raquette pour refléter les changements.
