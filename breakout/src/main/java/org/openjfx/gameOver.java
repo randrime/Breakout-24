@@ -39,6 +39,7 @@ public class gameOver extends VBox{
         //restartButton = new Button("Restart");
         //restartButton.setOnAction(event -> restart.run());
 
+
         menuButton = new Button("Main Page");
         menuButton.setOnAction(event -> Menu.run());
         

@@ -36,10 +36,12 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS BREAKOUT ----------
     private boolean gameStarted = false;
-    private Level l = new Level();
+
+    private static Level l = new Level();
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
+    private MenuPause menuPauseAfterNewLife;
     private MenuScore menuScore; 
     private gameOver gameOver;
     private Scene sceneMainMenu;
@@ -48,7 +50,7 @@ public class BreakOut extends Application {
 
     // ---------- ATTRIBUTS STYLE ----------
     private Image brickImage;
-    private Image[] brickImages = new Image[3]; //tableau pour précharger les images
+    private Image[] brickImages = new Image[4]; //tableau pour précharger les images
     private Image racketImage;
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
@@ -62,6 +64,7 @@ public class BreakOut extends Application {
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
     public int getLevelScore(){ return l.getScore().getCurrentScore();}
+    public static Level getLevel(){return l;} 
 
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
@@ -74,6 +77,8 @@ public class BreakOut extends Application {
             this::restartLevel,
             () -> showMainMenu(stage)
         );
+        menuPauseAfterNewLife = new MenuPause(this::resume);
+        
         //On initialise le menu High score
         menuScore = new MenuScore(l.getScore());
 
@@ -110,6 +115,7 @@ public class BreakOut extends Application {
     private void startGame(Stage stage, int level){
         // ---------- MASQUER LE MENU PAUSE --------
         menuPause.hideMenu();
+        menuPauseAfterNewLife.hideMenu();
         //Initialistion de GameOver
         gameOver = new gameOver();
         gameOver.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
@@ -119,7 +125,7 @@ public class BreakOut extends Application {
         l.setTab(level);
 
         // ---------- PROPRIETES INITIAL DE LA BALLE ----------
-        l.getBall().resetToBallDefault(); 
+        l.getBall().resetToBallDefault();
         l.getBall().changeColor(l.getColorForLevel(level));
 
         // ---------- FENETRE POUR JOUER ------------
@@ -216,10 +222,6 @@ public class BreakOut extends Application {
             ballXPos = l.ballMovementX(ballXPos,width) ;
             ballYPos = l.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
 
-            // ---------- GAME OVER ----------
-            // TODO : tout ce qui est en rapport avec le gameover
-            isGameOver();
-
             // ---------- AFFICHAGE BRIQUES ----------
             this.afficheBricks(gc);
 
@@ -232,9 +234,15 @@ public class BreakOut extends Application {
             gc.setFont(Font.font(25));
             gc.fillText(" High Score: " + l.getScore().getHighScore(l.getCurrentLevel()), 100, 50);
 
+            // ---------- AFFICHAGE BALL EN STOCK -----------
+            gc.setFill(Color.WHITE);
+            gc.fillText("Stock Ball: " + l.getStockBall(), width/2, height/2+60);
+
+            //-----------RETENTER DE JOUER-------------
+
+
             // ---------- GAME OVER ET UPDATE LE LEVEL ----------
             if(isGameOver()){
-                System.out.println(l.getCurrentLevel());
                 GameOver();
                 l.setCurrentLevel(l.getCurrentLevel());
             }
@@ -246,10 +254,10 @@ public class BreakOut extends Application {
 
 		} else {
 			gc.setStroke(Color.YELLOW);
-			gc.setTextAlign(TextAlignment.CENTER);
-			gc.strokeText("Click to Start", width / 2, height / 2);
-			ballXPos = width / 2;
-			ballYPos = height / 2;
+		    gc.setTextAlign(TextAlignment.CENTER);
+		    gc.strokeText("Click to Start", width / 2, height / 2);
+		    ballXPos = width / 2;
+		    ballYPos = height / 2;
 		}
 
 	}
@@ -259,24 +267,33 @@ public class BreakOut extends Application {
     }
 
 
-
     // ---------- FONCTIONS ANNEXE ----------
     // TODO : Reset du nombre de dash, de la position de la raquette et des briques
 
+    //---------- FONCTION POUR GAMEOVER ----------
     //voir si jeu gameOver
     public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
+            if(l.getStockBall()>0){ // si une balle est presente dans le stock
+                resetBallPos(); // on repositione la balle
+                resetRacketPos(); // on repositione la raquette
+                l.removeBallFromStock(); // on enleve une balle du stock actuelle de balle
+                tl.pause(); // on arrete le timeline
+                menuPauseAfterNewLife.showPauseMenu(); // Pour le moment le menu pausse ne s'affiche pas donc pour continuer apres avec une nouvelle balle presser sur Esc et faire resume
+                return false; // ce n'est pas gameOver c'est une nouvelle vie
+            }
             return true;
         }
         return false;   
     }
-    
+
     public void GameOver(){
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
             tl.stop();
+
             gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> showMainMenu(gameOver.getStage()));
-            
+            //pour le moment le bouton restart augmenta la vitesse aucune idee pourquoi donc attention ne cliquez pas sur restart
             Scene gameOverScene = new Scene(gameOver, width, height);
             
             gameOver.getStage().setScene(gameOverScene);
@@ -307,7 +324,10 @@ public class BreakOut extends Application {
                         brickImage = brickImages[1];
                     } else if (brickColor == Color.VIOLET){
                         brickImage = brickImages[2];
+                    } else if (brickColor == Color.RED){
+                        brickImage = brickImages[3];
                     }
+                    
                 }
                 
                 // Afficher l'image de la brique
@@ -341,11 +361,13 @@ public class BreakOut extends Application {
                 brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_low.png").toExternalForm());
                 brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_" + String.valueOf(l.getCurrentLevel()) + "/brick_mid.png").toExternalForm());
                 brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_high.png").toExternalForm());
+                brickImages[3] = new Image(getClass().getResource("/org/openjfx/images/world_"+ String.valueOf(l.getCurrentLevel()) + "/brick_bonus.png").toExternalForm());
             }
             catch(Exception e){
                 brickImages[0] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_low.png").toExternalForm()); 
                 brickImages[1] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_mid.png").toExternalForm());
                 brickImages[2] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_high.png").toExternalForm());
+                brickImages[3] = new Image(getClass().getResource("/org/openjfx/images/world_1/brick_bonus.png").toExternalForm());
             }
             
         }
@@ -477,14 +499,6 @@ public class BreakOut extends Application {
             tl.play();
         }
 
-        public void restartLevel2(){
-            bgMusic.stopMusic();
-            resetAll();
-            gameStarted = false;
-            tl.play();
-            Stage stage = gameOver.getStage();
-            startGame(stage, l.getCurrentLevel());
-        }
         public void resume(){
             menuPause.hideMenu();
             tl.play();
