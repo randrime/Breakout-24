@@ -42,7 +42,6 @@ public class BreakOut extends Application {
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
     private Scene sceneMainMenu;
-    private Scene sceneOptions;
     private Scene sceneJeu;
     private Timeline tl;
 
@@ -52,7 +51,6 @@ public class BreakOut extends Application {
     private Image racketImage;
     private Image[] racketImages = new Image[3]; //tableau pour précharger les images
     private BackgroundMusic bgMusic = new BackgroundMusic();
-    private MenuOptions options = new MenuOptions(bgMusic);
 
     // ---------- ATTRIBUTS STYLE MONDE ----------
     private Image backgroundWorld;
