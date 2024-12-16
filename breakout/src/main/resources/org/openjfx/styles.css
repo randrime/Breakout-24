@@ -67,12 +67,12 @@
 
 .score-scroll-pane {
     -fx-background-color: transparent;
-    -fx-border-color: #00ff00; /* Couleur contour du Grid */
+    -fx-border-color: #00ff00; /* couleur contour du Grid */
     -fx-border-width: 2px;
 }
 
 .score-scroll-pane > .viewport {
-    -fx-background-color: transparent; /* fond transparent pour le scrollpane avec le grid */
+    -fx-background-color: transparent;   /* fond transparent pour le scrollpane avec le grid */
 }
 
 .score-grid {
@@ -111,3 +111,4 @@
     -fx-padding: 5 10;
    
 }
+

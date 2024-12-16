@@ -56,6 +56,23 @@ public class MenuPause extends VBox{
 
     }
 
+    public MenuPause(Runnable resumeAction){
+        this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7); -fx-padding: 20;");
+        VBox pauseBox = new VBox();
+        pauseBox.setAlignment(Pos.CENTER);
+        pauseBox.setSpacing(10);
+    
+        //bouton pour reprendre le jeu
+       Button resumeBtn = new Button("Resume");
+       resumeBtn.setOnAction(event->{
+        isPaused.set(false);
+        resumeAction.run();
+       });
+       pauseBox.getChildren().addAll(resumeBtn);
+       this.getChildren().add(pauseBox);
+       this.setVisible(false); //menu caché par défaut
+    }
+
     public BooleanProperty pausedProperty(){
         return isPaused;
     }

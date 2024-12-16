@@ -22,6 +22,8 @@ public class Level {
     private int brickRows ;
     private final int brickCols ;
     private Bricks[][] bricks ;
+    private Ball[] stockBall; //le stock de balle actuelle
+    private int ballEnStock; // combien de ball on a en stock
     // ---------- OBJETS ----------
     private Raquette r ;
     private Ball b ;
@@ -41,9 +43,10 @@ public class Level {
         this.brickCols = 12 ;
         this.brickRows = 5 ;
         this.bricks = new Bricks[brickRows][brickCols] ;
-        setTab();
+        setTab(currentLevel);
         this.score = new Score() ;
         this.currentLevel = 1;
+        this.ballEnStock = 0;
     //     this.difficulté = difficulté() ;
     }
 
@@ -58,13 +61,13 @@ public class Level {
     public int getBricksRows(){return this.brickRows;}
     public Score getScore(){return this.score;}
     public int getCurrentLevel(){return this.currentLevel;}
+    public int getStockBall(){return this.ballEnStock;}
 
     // ---------- SETTER ----------
     public void setSpacePressed(boolean b){ this.spacePressed=b;}
     public void setLeftPressed(boolean b){ this.leftPressed=b;}
     public void setRightPressed(boolean b){ this.rightPressed=b;}
     public void setCurrentLevel(int i){this.currentLevel=i;}
-
 
     // Détecter les touches pressées
     public void isPress(Scene scene){
@@ -153,28 +156,100 @@ public class Level {
         return collisionY && collisionX;
     }
 
-    // ---------- INITIALISATION TAB BRIQUES ----------
-    public void setTab(){ // leach: pour initialiser les bricks une seul fois au debut du jeu
-        for (int i = 0; i < brickRows; i++) {
-            for (int j = 0; j < brickCols; j++) {
-                int randomColor = (int)(Math.random()*3);
-                switch (randomColor) {
-                    case 1:
-                        this.bricks[i][j]=new Bricks(Color.BLUE,1);
-                        break;  
-                    case 2:
-                        this.bricks[i][j]=new Bricks(Color.VIOLET,2);
-                        break;  
+        // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
+        public void setTab(int lvl) {
+            this.currentLevel = lvl;
 
-                    default:
-                        this.bricks[i][j]=new Bricks(Color.WHITE,0);
-                        break;
+            int bonus_Count_Ball = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
+            int bonus_Count_Vitessetaille = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
+            
+            for (int i = 0; i < brickRows; i++) {
+                for (int j = 0; j < brickCols; j++) {
+                    int randomColor = (int)(Math.random() * 100);
+
+                    if (bonus_Count_Ball>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) { // 4% de chance par niveau pour une brique de résistance 2 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        
+                        this.bricks[i][j] = new Bricks(Color.RED,2);
+                        bonus_Count_Ball-=1;
+                        this.bricks[i][j].setBonusBall(true);
+                    } 
+                    
+                    else if (bonus_Count_Vitessetaille>0 && randomColor < currentLevel *4 && i!= brickRows-1 && i!= brickRows-2) { // 4% de chance par niveau pour une brique de résistance 2 et pour i c'est pour ne pas avoir des bonus accessible facilement
+                        
+                        this.bricks[i][j] = new Bricks(Color.RED,2); 
+                        bonus_Count_Vitessetaille-=1;
+                        this.bricks[i][j].setBonusVitesseTaille(true);
+                    } 
+
+                    else if (randomColor < currentLevel * 12) {  // 12% de chance par niveau pour une brique de résistance 2
+                        
+                        this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
+                        this.bricks[i][j].setBonusBall(false);
+                        this.bricks[i][j].setBonusVitesseTaille(false);
+                    } 
+
+                    else if (randomColor < currentLevel * 13 + (100 - currentLevel * 13) / 2) {
+                        
+                        this.bricks[i][j] = new Bricks(Color.BLUE, 1);
+                        this.bricks[i][j].setBonusBall(false);
+                        this.bricks[i][j].setBonusVitesseTaille(false);
+                    } 
+                    
+                    else {
+                        
+                        this.bricks[i][j] = new Bricks(Color.WHITE, 0);
+                        this.bricks[i][j].setBonusBall(false);
+                        this.bricks[i][j].setBonusVitesseTaille(false);
+                    }
                 }
-                
+            }
+
+            this.stockBall = new Ball[this.countBonusBall()]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
+        }
+
+        //---------------- FONCTION POUR BRICK BONUS -------------------
+
+        //Pour compter le nombre de balle possible dans la partie
+        public int countBonusBall(){ 
+            int count = 0;
+            for (int i = 0; i < brickRows; i++) {
+                for (int j = 0; j < brickCols; j++) {
+                    if (bricks[i][j].getBonusBall() == true){
+                        count++;
+                    }
+                }
+            }
+            return count;
+        }
+
+        // Pour ajouter une balle dans le stock
+        public void addBallToStock(){
+            for (int i=0; i<this.stockBall.length; i++){
+                if(this.stockBall[i]== null){
+                    this.stockBall[i] = new Ball(); 
+                    this.ballEnStock +=1;
+                    break;
+                }
             }
         }
-    }
 
+        // Pour enlever une balle du stock
+        public void removeBallFromStock(){
+            for (int i=0; i<this.stockBall.length; i++){
+                if(this.stockBall[i]!= null){
+                    this.stockBall[i] = null; 
+                    this.ballEnStock -=1;
+                    break;
+                }
+            }
+        }
+
+        // Pour augmenter la vitesse et la taille quand une brick bonus pour vitesse et taill est casse
+        public void addVitesseTaille(){
+            this.b.changeSpeed(0.5); //augmenter de 0.5
+            this.b.changeSize(1); // augmenter de 1
+        }  
+        
     // ---------- UPDATE ATTRIBUTS QUAND COLLISION BALLE/BRIQUE ----------
     public void updateBrick(double ballXPos, double ballYPos, BackgroundMusic soundEffect){
         for (int i = 0; i < brickRows; i++) {
@@ -186,14 +261,14 @@ public class Level {
                         ballXPos <= brickX + bricks[i][j].getBrickWidth() &&
                         ballYPos + b.getBallSize() >= brickY &&
                         ballYPos <= brickY + bricks[i][j].getBrickHeight()) {
-                            //Update de la brique
-                            bricks[i][j].updateBrick();
+                            //Update de la brique bonus
+                            bricks[i][j].updateBrick(this);
                             //Update de la balle
                             b.collisionY();
                             // Son joué
                             soundEffect.playSoundEffect("ball");
                             //Update du score
-                            score.incrementScore(10);
+                            score.incrementScore(10, currentLevel);
                             //update de la difficulté
                             updateCurrentLevelDifficulty();
                     }
@@ -218,7 +293,7 @@ public class Level {
         if (stageCleared()) {
             currentLevel++;
             r.resetDashAndCD();
-            setTab();
+            setTab(currentLevel);
             b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
             b.changeSize(-1); // on diminue la taille, minimum 5
             b.changeColor(getColorForLevel(currentLevel));
@@ -267,7 +342,7 @@ public class Level {
     public void initializeLevel(int level) {
         this.currentLevel = level;
         // Initialize other properties based on the level
-        setTab();
+        setTab(level);
         b.setNextLevelSpeed();
         b.changeSize(-1);
         b.changeColor(getColorForLevel(level));
