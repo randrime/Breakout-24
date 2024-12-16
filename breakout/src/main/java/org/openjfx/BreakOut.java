@@ -13,6 +13,7 @@ import org.openjfx.model.MenuPrincipal;
 import org.openjfx.view.BackgroundView;
 import org.openjfx.view.BallView;
 import org.openjfx.view.BricksView;
+import org.openjfx.view.LevelMenuView;
 import org.openjfx.view.MainMenuView;
 import org.openjfx.view.RacketView;
 import org.openjfx.view.ScoreView;
@@ -61,6 +62,7 @@ public class BreakOut extends Application {
     private MainMenuView mainMenuView;
     private RacketController racketController;
     private MenuPauseController pauseController;
+    private LevelMenuView levelMenuView = new LevelMenuView(width, height);
     // ---------- ATTRIBUTS BALLE ----------
     private Ball ball;
     private BallView ballView;
@@ -101,7 +103,7 @@ public class BreakOut extends Application {
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
             // ---------- AFFICHAGE MENU LEVEL ---------- 
-            showLevelSelection(stage, sceneMainMenu);
+            levelMenuView.showLevelSelection(stage, sceneMainMenu, this::startGame);
         });
         
         // Ajout du event handler pour commencer le jeu
@@ -253,27 +255,6 @@ public class BreakOut extends Application {
     // ---------- RESET DE LA POSITION DE LA RAQUETTE --------
     public static void resetRacketPos(){
         racketXPos = width / 2.;
-    }
-
-    // ---------- AFFICHAGE MENU LEVEL ---------- 
-    private void showLevelSelection(Stage stage, Scene sceneMenu) {
-        MenuLevel levelSelection = new MenuLevel();
-        Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
-        levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
-        stage.setScene(levelScene);
-    
-        // Gestionnaire d'événements pour les boutons de niveau
-        for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
-            final int level = i + 1;
-            levelSelection.getLevelButtons()[i].setOnAction(e -> {
-                startGame(stage, level);
-            });
-        }
-    
-        // Gestionnaire d'événements pour le bouton de retour
-        levelSelection.getBtnRetour().setOnAction(e -> {
-            stage.setScene(sceneMenu);
-        });
     }
 
     //---------FONCTIONS POUR LE MENU PAUSE---------

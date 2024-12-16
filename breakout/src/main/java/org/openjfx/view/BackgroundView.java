@@ -9,9 +9,9 @@ import javafx.scene.paint.Color;
  */
 public class BackgroundView extends LoadImages{
     /** La largeur de l'écran de jeu. */
-    private int width;
+    private final int width;
     /** La hauteur de l'écran de jeu. */
-    private int height;
+    private final int height;
 
     /**
      * Constructeur de BackgroundView.

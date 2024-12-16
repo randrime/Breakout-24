@@ -36,7 +36,6 @@ public class BricksView extends LoadImages{
                 brickImages[i] = new BricksView(brickTypes[i], world).getImage();
             } catch (Exception e) {
                 System.out.println("Erreur lors du chargement de l'image " + brickTypes[i] + " : " + e.getMessage());
-                e.printStackTrace();
                 // Utiliser une image par défaut si le chargement échoue
                 brickImages[i] = new BricksView(brickTypes[i], 1).getImage();
             }
