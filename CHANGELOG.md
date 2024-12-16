@@ -79,3 +79,8 @@
 
 ### Changed
 - Retrait des fonctions liées au menu pause qui se trouvaient dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 16-12-2024 - Luane
+### Added
+- Classe LevelMenuView permettant d'afficher le menu de sélection de niveaux et de gérer l'interaction avec les boutons
+- Commentaires javadocs dans les classes Score et Raquette
