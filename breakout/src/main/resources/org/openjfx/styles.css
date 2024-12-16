@@ -56,3 +56,58 @@
 .slider .thumb:focused {
     -fx-background-color: navy;
 }
+
+.score { /* !!!! affichage du score dans game over*/
+    -fx-font-size: 20px;
+    -fx-fill: #00ff00;
+}
+
+
+/* Nouveaux styles pour l'écran des scores */
+
+.score-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: #00ff00; /* Couleur contour du Grid */
+    -fx-border-width: 2px;
+}
+
+.score-scroll-pane > .viewport {
+    -fx-background-color: transparent; /* fond transparent pour le scrollpane avec le grid */
+}
+
+.score-grid {
+    -fx-padding: 10;
+}
+
+.score-header {
+    -fx-font-size: 35px;
+    -fx-font-family: 'Impact';
+    -fx-text-fill: #00ff00;
+    -fx-padding: 5 10;
+    -fx-border-color: #00ff00;
+    -fx-border-width: 0 0 2 0;
+}
+
+.score-cell{  /* pour la colonne "Scores" du tableau */
+    -fx-font-size: 30px;
+    -fx-font-family: 'Calibri';
+    -fx-text-fill: #f9f9f9;
+    -fx-padding: 5 10;
+    
+}
+
+.score-cell-level { /* pour la colonne "Niveaux" du tableau */
+    -fx-font-size: 30px;
+    -fx-font-family: 'Calibri';
+    -fx-text-fill: #00ff00;
+    -fx-padding: 5 10;
+
+}
+
+.score-cell-best {  /* pour la ligne "Meilleur" du tableau */
+    -fx-font-size: 30px;
+    -fx-font-family: 'Calibri';
+    -fx-text-fill: #ff9d00;
+    -fx-padding: 5 10;
+   
+}
