@@ -1,6 +1,9 @@
 // ---------- TOUT SUR LA MANIERE DONT LES OBJETS DOIVENT SE COMPORTER  ----------
 package org.openjfx;
 
+import java.io.IOException;
+import java.util.List;
+
 //import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
@@ -156,7 +159,24 @@ public class Level {
 
         // ---------- INITIALISATION TAB BRIQUES/GENERATION LVL ALEATOIRES ----------   
         public void setTab(int lvl) {
-            this.currentLevel = lvl;
+            if(lvl<=10){
+                this.currentLevel = lvl;
+                setTabLevelAleatoire(lvl);
+            }
+            else{
+                if(lvl==20){
+                    setTabLevelFichier(lvl);
+                }
+                else{
+                    int levelActuelle = lvl-10;
+                    this.currentLevel = levelActuelle;
+                    setTabLevelFichier(levelActuelle);
+                }
+            }
+        }
+
+        //Pour set le tab avec le niveaux aleatoire 
+        public void setTabLevelAleatoire(int lvl){
 
             int bonus_Count_Ball = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui donne une balle dans un niveau
             int bonus_Count_Vitessetaille = (int)(Math.random()*2)+1; //pour avoir au maximum 2 brique bonus qui augmente la taille et la vitesse de la balle dans un niveau
@@ -205,6 +225,45 @@ public class Level {
             this.stockBall = new Ball[this.countBonusBall()]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
         }
 
+        //Pour set le tab en lisant les donnees d'un fichier preremplie
+        public void setTabLevelFichier(int lvl){
+            String fichier = "src/main/resources/org/openjfx/fichierNiveaux/niveaux"+lvl+".txt";
+            try {
+                List<List<Integer>> niveau = LectureNiveaux.lireFichier(fichier);
+                for (int i = 0; i < brickRows; i++) {
+                    for (int j = 0; j < brickCols; j++) {
+                        if(niveau.get(i).get(j) == 0){
+                            this.bricks[i][j] = new Bricks(Color.WHITE,0);
+                            this.bricks[i][j].setBonusBall(false);
+                            this.bricks[i][j].setBonusVitesseTaille(false);
+                        }
+                        else if(niveau.get(i).get(j) == 1){
+                            this.bricks[i][j] = new Bricks(Color.BLUE,1);
+                            this.bricks[i][j].setBonusBall(false);
+                            this.bricks[i][j].setBonusVitesseTaille(false);
+                        }
+                        else if(niveau.get(i).get(j) == 2){
+                            this.bricks[i][j] = new Bricks(Color.VIOLET,2);
+                            this.bricks[i][j].setBonusBall(false);
+                            this.bricks[i][j].setBonusVitesseTaille(false);
+                        }
+                        else if(niveau.get(i).get(j) == 3){
+                            this.bricks[i][j] = new Bricks(Color.RED,2);
+                            this.bricks[i][j].setBonusBall(true);
+                            this.bricks[i][j].setBonusVitesseTaille(false);
+                        }
+                        else if(niveau.get(i).get(j) == 4){
+                            this.bricks[i][j] = new Bricks(Color.RED,2);
+                            this.bricks[i][j].setBonusBall(false);
+                            this.bricks[i][j].setBonusVitesseTaille(true);
+                        }
+                    }
+                }
+            } catch (IOException e) {
+                System.out.println("Erreur dans la lecture du fichier");
+                e.printStackTrace();
+            }
+        }
         //---------------- FONCTION POUR BRICK BONUS -------------------
 
         //Pour compter le nombre de balle possible dans la partie
