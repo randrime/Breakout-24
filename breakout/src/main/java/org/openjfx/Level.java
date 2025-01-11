@@ -200,7 +200,7 @@ public class Level {
                     } 
 
                     else if (randomColor < currentLevel * 12) {  // 12% de chance par niveau pour une brique de résistance 2
-                        
+            
                         this.bricks[i][j] = new Bricks(Color.VIOLET, 2);
                         this.bricks[i][j].setBonusBall(false);
                         this.bricks[i][j].setBonusVitesseTaille(false);
@@ -221,7 +221,6 @@ public class Level {
                     }
                 }
             }
-
             this.stockBall = new Ball[this.countBonusBall()]; //creation du tableau des balles de stock en fonction du nombre de balle possible pendant la partie
         }
 
@@ -350,7 +349,7 @@ public class Level {
             r.resetDashAndCD();
             setTab(currentLevel);
             b.setNextLevelSpeed() ;//on augmente la vitesse de la balle à chaque niveau
-            b.changeSize(-1); // on diminue la taille, minimum 5
+            b.changeSize(-0.2); // on diminue la taille a chaque niveau 
             b.changeColor(getColorForLevel(currentLevel));
             BreakOut.resetBallPos();
         } 
@@ -361,16 +360,18 @@ public class Level {
     public void updateCurrentLevelDifficulty(){
         int currentScore = score.getCurrentScore();
     
-        if (currentScore % 50 == 0) {
-            b.changeSpeed(0.2); // Augmente légèrement la vitesse tous les 50 points
+        if (currentScore % 350  == 0) {
+            b.changeSpeed(-0.1); // Diminue légèrement la vitesse de la balle tous les 350 points
+            r.changeSpeedRaq(-0.15); // Diminue légèrement la vitesse de la raquette en fonction de la balle tous les 350 points
         }
         
-        if (currentScore % 50 == 0) {
-            b.changeSize(-1); // Diminue la taille tous les 50 points
+        if (currentScore % 250 == 0) {
+            b.changeSize(-0.5); // Diminue la taille tous les 250 points car la taille diminue tres rapidement et elle diminue jusqu'a 10 max
+            
         }
         
-        if (currentScore % 20 == 0) {
-            b.changePower(1); // Augmente la puissance tous les 20 points
+        if (currentScore % 150 == 0) {
+            b.changePower(1); // Augmente la puissance tous les 150 points
         }
     }
 
@@ -399,7 +400,7 @@ public class Level {
         // Initialize other properties based on the level
         setTab(level);
         b.setNextLevelSpeed();
-        b.changeSize(-1);
+        b.changeSize(-0.25);
         b.changeColor(getColorForLevel(level));
         BreakOut.resetBallPos();
     }

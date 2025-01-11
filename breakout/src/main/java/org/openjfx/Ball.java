@@ -4,14 +4,14 @@ import javafx.scene.paint.Color;
 public class Ball {
     private double ballYSpeed ;
 	private double ballXSpeed ;
-    private int ballSize ;
+    private double ballSize ;
     private Color ballColor ; 
     private int ballPower ;   
 
-    private static final double MIN_SPEED = 0.5;
-    private static final double MAX_SPEED = 10.0;
-    private static final int MIN_SIZE = 5;
-    private static final int MAX_SIZE = 25;
+    private static final double MIN_SPEED = 0.9;
+    private static final double MAX_SPEED = 2.5;
+    private static final int MIN_SIZE = 20;
+    private static final int MAX_SIZE = 30;
     private static final int MIN_POWER = 1;
     private static final int MAX_POWER = 10; 
     
@@ -22,7 +22,7 @@ public class Ball {
     // ---------- GETTER ----------
     public double getBallXSpeed(){ return this.ballXSpeed ;}
     public double getBallYSpeed(){ return this.ballYSpeed ;}
-    public int getBallSize(){ return this.ballSize ;}
+    public double getBallSize(){ return this.ballSize ;}
     public Color getBallColor(){ return this.ballColor;}
     public int getBallPower(){ return this.ballPower;}
 
@@ -60,7 +60,7 @@ public class Ball {
     }
 
     // TAILLE :
-    public void changeSize(int nbr){
+    public void changeSize(double nbr){
         this.ballSize += nbr; 
          //vérifier que la vitesse soit dans l'intervalle limite
         this.ballSize = Math.max(MIN_SIZE, Math.min(ballSize, MAX_SIZE));
@@ -88,13 +88,9 @@ public class Ball {
     public void resetToBallDefault(){
         setBallXSpeed(1.5);
         setBallYSpeed(1.5);
-        setBallSize(MAX_SIZE);
+        setBallSize(25); //l'ancienne taille max etait de 25 mais puisq'on a une brick bonus qui augmente la taille dans le jeux j'ai changer la taille max pour 30.
         setBallPower(1);
         this.ballColor = Color.WHITE; 
-    }
-
-    public void setNextLevelSpeed(){ 
-        changeSpeed(1.0);
     }
 
     // ---------- COLLISION BALLE/RAQUETTE ----------
@@ -102,9 +98,9 @@ public class Ball {
         return racketYPos - racketHeight / 2 - ballSize ;
     }
     // ---------- VITESSE NEXT LEVEL ----------
-    public void setNLSpeed(){
-        ballXSpeed+=0.2;
-        ballYSpeed+=0.2;
+    public void setNextLevelSpeed(){ 
+        changeSpeed(0.2);
     }
+
 }
 
