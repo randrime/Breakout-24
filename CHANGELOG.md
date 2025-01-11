@@ -71,3 +71,39 @@
 ### Changed
 - Retrait du chargement des images de la balle et du fond dans BreakOut
 - Retrait des fonctions liées à la raquette et à la balle qui se trouvaient dans Level
+
+## [Fractionnement du code partie 2 #38] 15-12-2024 - Luane
+### Added
+- Classe MenuPauseController qui contient la fonction configurePauseControl() qui permet de mettre le jeu en pause lorsqu'on appuie sur ECHAP
+- Classe MainMenuView qui contient la fonction showMainMenu() qui permet de retourner au menu principal
+
+### Changed
+- Retrait des fonctions liées au menu pause qui se trouvaient dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 16-12-2024 - Luane
+### Added
+- Classe LevelMenuView permettant d'afficher le menu de sélection de niveaux et de gérer l'interaction avec les boutons
+- Commentaires javadocs dans les classes Score et Raquette
+
+## [BrickBonus] 16-12-2024 - Lea Charafeddine
+### Added
+- Ajout d'une fonctionnalité brique bonus dans la méthode setTab(int lvl) :
+
+    Au maximum, deux briques sont choisies aléatoirement pour offrir une nouvelle balle au joueur.
+    Au maximum, deux autres briques augmentent la vitesse et la taille de la balle.
+    Les briques bonus ne peuvent pas être situées sur les deux premières rangées de briques.
+
+- Fonctionnement des briques bonus :
+
+    Pour les briques qui offrent une balle : un stock de balles a été créé. Lorsqu'une brique contenant une balle est détruite, une balle est ajoutée au stock.
+    Lorsqu'une balle en jeu ne touche pas la raquette, une balle du stock remplace la balle et ce positionne a a la position de la balle par défaut.
+    Le même principe s'applique à la gestion de la raquette pour refléter les changements.
+
+## [Éditeur De Niveaux] 10-01-2025 - Lea Charafeddine
+### Ajouté
+
+  - Création de la classe LectureDeNiveaux qui contient une unique méthode pour lire le contenu d'un fichier décrivant un niveau donné en paramètre.
+  - Les fichiers des niveaux contiennent uniquement une matrice 12*5 qui représente le jeu de briques : 0 → une résistance, 1 → deux résistances, 2 → trois résistances, 3 → brique bonus nouvelle balle, 4 → brique bonus vitesse ou taille.
+  -Nouvelle méthode dans la classe Level pour setTab des niveaux lus par des fichiers.
+  - Création d'une classe ÉditeurNiveaux qui contient une méthode pour l'écran d'éditeur où une grille 12*5 de boutons est présente. En dessous, une ligne de boutons représente le type de brique que le joueur peut sélectionner pour remplir la grille, et enfin un bouton "sauvegarder et jouer" où tous les changements que le joueur a apportés à la grille seront sauvegardés avec la méthode saveLevelFile dans la même classe dans un fichier unique pour les niveaux édités.
+  - Une méthode est présente pour changer le type des briques selon la sélection du joueur.    
