@@ -1,13 +1,11 @@
-package org.openjfx;
+package org.openjfx; 
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.concurrent.CountDownLatch;
 
@@ -15,33 +13,26 @@ public class TestMenuScore {
     private MenuScore menuScore;
     private Score mockScore;
 
-    @BeforeAll
-    static void initJavaFX() throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.startup(() -> latch.countDown());
-        latch.await();
-    }
-
     @BeforeEach
     public void setUp() {
+        // Initialize mock score (mocking the getAllHighScores method)
         mockScore = new Score() {
             @Override
             public int[] getAllHighScores() {
                 return new int[]{10, 20, 30, 40, 50};
             }
         };
-        // Initialise MenuScore dans le thread JavaFX
-        Platform.runLater(() -> menuScore = new MenuScore(mockScore));
-        waitForRunLater();
-    }
 
-    private void waitForRunLater() {
+        // Use Platform.runLater to make sure JavaFX UI initialization happens in the application thread
         CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(latch::countDown);
+        Platform.runLater(() -> {
+            menuScore = new MenuScore(mockScore);  // Initialize the MenuScore in the JavaFX application thread
+            latch.countDown();  // Signal that initialization is complete
+        });
         try {
-            latch.await();
+            latch.await();  // Wait until initialization is completed
         } catch (InterruptedException e) {
-            throw new IllegalStateException("Erreur lors de l'attente de JavaFX : " + e.getMessage());
+            throw new RuntimeException("Failed to initialize JavaFX components", e);
         }
     }
 
@@ -94,5 +85,16 @@ public class TestMenuScore {
                 "Le ScrollPane des scores doit exister.");
         });
         waitForRunLater();
+    }
+
+    private void waitForRunLater() {
+        // This function ensures that JavaFX runLater tasks are completed before proceeding.
+        CountDownLatch latch = new CountDownLatch(1);
+        Platform.runLater(latch::countDown);
+        try {
+            latch.await();  // Wait until runLater task is complete
+        } catch (InterruptedException e) {
+            throw new IllegalStateException("Error while waiting for runLater: " + e.getMessage());
+        }
     }
 }
