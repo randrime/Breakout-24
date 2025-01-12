@@ -120,24 +120,29 @@ public class MenuScore {
         // Ajout de tous les éléments à la VBox principale
         this.scoreBox.getChildren().addAll(titleLabel, scrollPane, btnRetour);
 
-        // Ajouter un background à la VBox
-        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
-        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
-        new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
-        Background bgMenu = new Background(bgImage);
-        scoreBox.setBackground(bgMenu);
+        // Ajouter un background à la VBox       
+        Image backgroundImage;
+        try {
+           backgroundImage = new Image("\"https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg", true); // Le second paramètre tente de charger en arrière-plan.
+           BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
+           new BackgroundSize(100, 100, true, true, false, true));
+           scoreBox.setBackground(new Background(bgImage));
+        } catch (Exception e) {
+           System.out.println("Image d'arrière-plan introuvable : " + e.getMessage());
+        }
+
     } 
 
     //Calcul du Highscore max 
-    private int MaxHighScore(int[] scores) {
-        int max = 0;
+    public int MaxHighScore(int[] scores) {
+        if (scores == null || scores.length == 0) return 0;
+        int max = scores[0];
         for (int score : scores) {
-            if (score > max) {
-                max = score;
-            }
+            if (score > max) max = score;
         }
         return max;
     }
+    
 }
 
 
