@@ -43,44 +43,63 @@ public class Score {
     // Incrémente le score actuel et met à jour le high score si nécessaire
     public void incrementScore(int points, int level) {
         if (level < 1 || level > max_levels) {
-            throw new IllegalArgumentException("Niveau invalide"); // Ajouter un contrôle sur le niveau
+            throw new IllegalArgumentException("Niveau invalide");
         }
         this.currentScore += points;
-        // Si le score actuel est supérieur au high score pour ce niveau, le mettre à jour
-        if (this.currentScore > getHighScore(level)) {
-            this.highScore[level - 1] = this.currentScore;
-            saveHighScore(); // Sauvegarde les high scores après mise à jour
+        if (this.currentScore > highScore[level - 1]) {
+            highScore[level - 1] = this.currentScore;
+            saveHighScore(); // Sauvegardez immédiatement après la mise à jour
         }
     }
+    
 
     // Sauvegarde les high scores dans un fichier
     public void saveHighScore() {
-        try (PrintWriter writer = new PrintWriter(new FileWriter(highScoreFilePath))) {
-            for (int score : highScore) {
-                writer.println(score);
+        try {
+            File file = new File(highScoreFilePath);
+            file.getParentFile().mkdirs(); // Assurez-vous que le répertoire parent existe
+            try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
+                for (int score : highScore) {
+                    writer.println(score);
+                }
             }
         } catch (IOException e) {
-            System.out.println("Erreur lors de la sauvegarde du high score: " + e.getMessage());
+            throw new RuntimeException("Erreur lors de la sauvegarde des high scores: " + e.getMessage(), e);
         }
     }
+    
+    
 
-    // Charge les high scores depuis un fichier
     private void loadHighScore() {
-        try (BufferedReader reader = new BufferedReader(new FileReader(highScoreFilePath))) {
+        File file = new File(highScoreFilePath);
+        if (!file.exists()) {
+            Arrays.fill(highScore, 0);
+            return;
+        }
+    
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             int i = 0;
             while ((line = reader.readLine()) != null && i < max_levels) {
-                highScore[i] = Integer.parseInt(line.trim());
+                try {
+                    highScore[i] = Integer.parseInt(line.trim());
+                } catch (NumberFormatException e) {
+                    highScore[i] = 0;
+                }
                 i++;
             }
-        } catch (IOException | NumberFormatException e) {
-            System.out.println("Erreur lors du chargement des high scores depuis le fichier, initialisation à zéro. " + e.getMessage());
-            Arrays.fill(highScore, 0);
+        } catch (IOException e) {
+            throw new RuntimeException("Erreur lors du chargement des high scores: " + e.getMessage(), e);
         }
     }
+    
+    
+    
+    
 
     // Retourne une copie du tableau des high scores
     public int[] getAllHighScores() {
-        return highScore.clone(); // Renvoie une copie du tableau pour éviter des modifications extérieures
+        return Arrays.copyOf(highScore, highScore.length); // Renvoie une copie du tableau pour éviter des modifications extérieures
     }
+    
 }
