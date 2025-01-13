@@ -104,6 +104,10 @@ public class BreakOut extends Application {
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
             bgMusic.playSoundEffect("button"); // Rajout du son lorsqu'on clique sur le bouton
+
+            // à chaque fois que le bouton niveaux est cliqué on vérifie si on peut afficher le bouton du niveaux editer
+            MenuLevel.showLevelEditorBtn = fileCheck();
+
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             showLevelSelection(stage, sceneMainMenu);
         });

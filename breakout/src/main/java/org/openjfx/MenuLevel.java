@@ -16,6 +16,7 @@ public class MenuLevel {
     private VBox levelBox;
     private Button[] levelButtons;
     private Button btnRetour;
+    private Button btnEditorLevel;
     private Image backgroundImage;
 
     public MenuLevel() {

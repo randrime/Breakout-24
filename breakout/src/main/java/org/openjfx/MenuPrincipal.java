@@ -34,6 +34,7 @@ public class MenuPrincipal {
         btnMeilleursScores = new Button("Meilleurs scores");
         btnQuitter = new Button("Quitter");
         btnNiveaux = new Button("Niveaux");
+        btnEditeur = new Button("Editeur");
         Image image;
 
         // Ajout des boutons dans la box du menu
