@@ -85,7 +85,7 @@
 - Classe LevelMenuView permettant d'afficher le menu de sélection de niveaux et de gérer l'interaction avec les boutons
 - Commentaires javadocs dans les classes Score et Raquette
 
-## [BrickBonus] 16-12-2024 - Lea
+## [BrickBonus] 16-12-2024 - Lea Charafeddine
 ### Added
 - Ajout d'une fonctionnalité brique bonus dans la méthode setTab(int lvl) :
 
@@ -98,3 +98,12 @@
     Pour les briques qui offrent une balle : un stock de balles a été créé. Lorsqu'une brique contenant une balle est détruite, une balle est ajoutée au stock.
     Lorsqu'une balle en jeu ne touche pas la raquette, une balle du stock remplace la balle et ce positionne a a la position de la balle par défaut.
     Le même principe s'applique à la gestion de la raquette pour refléter les changements.
+
+## [Éditeur De Niveaux] 10-01-2025 - Lea Charafeddine
+### Ajouté
+
+  - Création de la classe LectureDeNiveaux qui contient une unique méthode pour lire le contenu d'un fichier décrivant un niveau donné en paramètre.
+  - Les fichiers des niveaux contiennent uniquement une matrice 12*5 qui représente le jeu de briques : 0 → une résistance, 1 → deux résistances, 2 → trois résistances, 3 → brique bonus nouvelle balle, 4 → brique bonus vitesse ou taille.
+  -Nouvelle méthode dans la classe Level pour setTab des niveaux lus par des fichiers.
+  - Création d'une classe ÉditeurNiveaux qui contient une méthode pour l'écran d'éditeur où une grille 12*5 de boutons est présente. En dessous, une ligne de boutons représente le type de brique que le joueur peut sélectionner pour remplir la grille, et enfin un bouton "sauvegarder et jouer" où tous les changements que le joueur a apportés à la grille seront sauvegardés avec la méthode saveLevelFile dans la même classe dans un fichier unique pour les niveaux édités.
+  - Une méthode est présente pour changer le type des briques selon la sélection du joueur.    

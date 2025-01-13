@@ -18,6 +18,7 @@ public class MenuPrincipal {
     private Button btnMeilleursScores;
     private Button btnQuitter;
     private Button btnNiveaux;
+    private Button btnEditeur; // pour pouvoir editer un niveau
 
     public MenuPrincipal() {
         menuBox = new VBox(40);
@@ -38,7 +39,7 @@ public class MenuPrincipal {
         Image image;
 
         // Ajout des boutons dans la box du menu
-        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnQuitter);
+        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnEditeur, btnQuitter);
 
         // Ajouter un background à la VBox
         try {
@@ -63,6 +64,7 @@ public class MenuPrincipal {
         btnMeilleursScores.getStyleClass().add("arcade-button");
         btnQuitter.getStyleClass().add("arcade-button");
         btnNiveaux.getStyleClass().add("arcade-button");
+        btnEditeur.getStyleClass().add("arcade-button");
     }
 
     public VBox getMenuBox() {
@@ -87,5 +89,9 @@ public class MenuPrincipal {
 
     public Button getBoutonNiveaux() {
         return btnNiveaux;
+    }
+
+    public Button getBoutonEditeur() {
+        return btnEditeur;
     }
 }

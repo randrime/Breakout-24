@@ -1,0 +1,13 @@
+0: brick 1 resistance
+1: brick 2 resistance
+2: brick 3 resistance
+3: brick bonus ball supplementaire
+4: brick bonus vitesse et taille balle
+on ne peut pas avoir des bricks bonus sur les 2 premiers lignes
+
+
+000201120210  
+012300120102  
+111202030310  
+021210420022  
+001120021002

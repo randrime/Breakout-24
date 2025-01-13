@@ -31,6 +31,19 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.5), 5, 0, 0, 0); /* Ombre portée */
 }
 
+.arcade-button2 {
+    -fx-background-color: #000000; /* Couleur de fond noire */
+    -fx-text-fill: #00ff00; /* Couleur du texte (vert néon) */
+    -fx-font-family: "Impact"; /* Police d'arcade */
+    -fx-font-size: 15px; /* Taille de la police */
+    -fx-padding: 10px 20px; /* Espacement interne */
+    -fx-border-color: #00ff00; /* Couleur de la bordure */
+    -fx-border-width: 2px; /* Épaisseur de la bordure */
+    -fx-border-radius: 5px; /* Coins arrondis */
+    -fx-background-radius: 5px; /* Coins arrondis pour le fond */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.5), 5, 0, 0, 0); /* Ombre portée */
+}
+
 
 .arcade-button:hover {
     -fx-background-color: #00ff00; /* Changer la couleur de fond au survol */
