@@ -17,6 +17,7 @@ public class MenuLevel {
     private Button[] levelButtons;
     private Button btnRetour;
     private Button btnEditorLevel;
+    static boolean showLevelEditorBtn=false;
     private Image backgroundImage;
 
     public MenuLevel() {
