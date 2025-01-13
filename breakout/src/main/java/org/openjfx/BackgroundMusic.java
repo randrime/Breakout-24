@@ -106,6 +106,24 @@ public class BackgroundMusic {
         }
     }
 
+    public void stopBGMusic() {
+        if (mediaPlayer != null) {
+            if (isMusicPlaying) {
+                mediaPlayer.stop();
+                isMusicPlaying = false;
+            }
+        }
+    }
+
+    public void stopMenuMusic() {
+        if (mediaPlayer != null) {
+            if (bgMusicOn) {
+                mediaPlayer.stop();
+                bgMusicOn = false;
+            }
+        }
+    }
+
     public boolean isMusicPlaying(){
         return isMusicPlaying;
     }
