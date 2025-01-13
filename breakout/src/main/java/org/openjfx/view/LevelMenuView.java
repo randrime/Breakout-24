@@ -2,11 +2,7 @@ package org.openjfx.view;
 
 import org.openjfx.model.MenuLevel;
 
-import javafx.geometry.Pos;
-import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 /**
@@ -18,7 +14,8 @@ public class LevelMenuView {
     /** Hauteur de la fenêtre */
     private final int height;
     /** Instance de MenuLevel */
-    private final MenuLevel menuLevel;
+    private final MenuLevel levelSelection;
+    private boolean gameStarted;
 
     /**
      * Constructeur de LevelMenuView
@@ -29,7 +26,7 @@ public class LevelMenuView {
     public LevelMenuView(int width, int height) {
         this.width = width;
         this.height = height;
-        this.menuLevel = new MenuLevel();
+        this.levelSelection = new MenuLevel();
     }
 
     /**
@@ -40,28 +37,42 @@ public class LevelMenuView {
      * @param startHandler L'interface pour gérer le démarrage du jeu
      */
     public void showLevelSelection(Stage stage, Scene sceneMenu, StartHandler startHandler) {
-        VBox levelBox = new VBox(); //on crée une nouvelle VBox pour ne pas utiliser la même pour plusieurs scènes
-
-        levelBox.setAlignment(Pos.CENTER); //aligne tous les éléments de levelBox au centre
-        levelBox.setPrefSize(width, height);
-        levelBox.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
-
-        Node menuLevelContent = menuLevel.getLevelBox();
-        VBox.setVgrow(menuLevelContent, Priority.ALWAYS);
-
-        levelBox.getChildren().add(menuLevel.getLevelBox()); //on ajoute le contenu de menulevel à vbox
-
-        Scene levelScene = new Scene(levelBox, width, height);
-        levelScene.getStylesheets().add("org/openjfx/styles.css");
-        stage.setScene(levelScene);
-
-        //configure les actions pour chaque bouton de niveau
-        for (int i = 0; i < menuLevel.getLevelButtons().length; i++) {
+         // Réinitialiser le contenu de la scène actuelle
+        stage.getScene().setRoot(levelSelection.getLevelBox());
+        
+        // Ajout des styles et gestionnaires d'événements comme avant
+        stage.getScene().getStylesheets().add("org/openjfx/styles.css");
+        //Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
+        //levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
+        //stage.setScene(levelScene);
+        gameStarted = false;
+    
+        // Gestionnaire d'événements pour les boutons de niveau aleatoires
+        for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
             final int level = i + 1;
-            menuLevel.getLevelButtons()[i].setOnAction(e -> startHandler.startGame(stage, level));
+            levelSelection.getLevelButtons()[i].setOnAction(e -> {
+                startHandler.startGame(stage, level);
+            });
+        }
+        // Gestionnaire d'événements pour les boutons de niveau lu par des fichier
+        for (int i=0; i< levelSelection.getSpecificLevelButtons().length; i++){
+            final int level = i+11;
+            levelSelection.getSpecificLevelButtons()[i].setOnAction(e -> {
+                startHandler.startGame(stage,level);
+            });
         }
 
-        menuLevel.getBtnRetour().setOnAction(e -> stage.setScene(sceneMenu));
+        // si au moins un niveaux est deja cree par le joueur au paravent le bouton fait start game en lissant le fichier niveaux 20 qui contient le dernier niveaux editer par le joueur
+        if(levelSelection.getShowEditorLevel()){
+            levelSelection.getBtnEditeur().setOnAction(e -> {
+            startHandler.startGame(stage,20);
+        });
+        }
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        levelSelection.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMenu);
+        });
     }
 
     /**

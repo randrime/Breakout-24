@@ -15,8 +15,10 @@ public class Raquette {
     private int racketHeight ;
     /** Couleur de la raquette */
     private Color racketColor ;
-    /** Vitesse de la raquette */
-    private int racketSpeed ;
+    private double racketSpeed;
+    private double racketSpeedMin;
+    private double racketSpeedMax;
+
     
     /** Indique si la raquette est en dash */
     private boolean dashInUse ;
@@ -34,7 +36,9 @@ public class Raquette {
         this.racketWidth = 50;
         this.racketHeight = 20;
         this.racketColor = Color.BLUE;
-        this.racketSpeed = 3;
+        this.racketSpeed = 5;
+        this.racketSpeedMin = 1;
+        this.racketSpeedMax = 5;
         this.dashInUse = false;
         this.dashCooldown = false;
         this.dashCooldownaux = false;
@@ -46,7 +50,7 @@ public class Raquette {
     public int getRacketWidth(){ return racketWidth ;}
     public int getRacketHeight(){ return racketHeight ;}
     public Color getRacketColor(){ return racketColor ; }
-    public int getRacketSpeed(){ return racketSpeed ;}
+    public double getRacketSpeed(){ return racketSpeed ;}
     public boolean getDashInUse(){return dashInUse ;}
     public boolean getDashCooldown(){return dashCooldown ;}
     public boolean getDashCooldownaux(){return dashCooldownaux ;}
@@ -54,7 +58,7 @@ public class Raquette {
 
     // ---------- SETTER ----------
     public void setRacketColor(Color c){this.racketColor=c;} 
-    public void setRacketSpeed(int i){this.racketSpeed=i;} 
+    public void setRacketSpeed(double i){this.racketSpeed=i;} 
     public void setDashInUse(boolean b){this.dashInUse=b;}
     public void setDashCooldown(boolean b){this.dashCooldown=b;} 
     public void setDashCooldownaux(boolean b){this.dashCooldownaux=b;} ;
@@ -89,6 +93,13 @@ public class Raquette {
         // Déplacement fluide vers la droite
         return racketXPos + this.racketSpeed ;
     }
+
+    //-----------CHANGEMENT VITESSE-----------
+    public void changeSpeedRaq(double nbr){
+        this.racketSpeed += nbr ; 
+        //vérifier que la vitesse soit dans l'intervalle limite
+        this.racketSpeed = Math.max(racketSpeedMin, Math.min(racketSpeed, racketSpeedMax));
+    } 
 
     // ---------- DASH ----------
     /**

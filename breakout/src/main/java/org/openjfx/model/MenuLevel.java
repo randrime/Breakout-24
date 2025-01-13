@@ -15,7 +15,10 @@ public class MenuLevel {
 
     private VBox levelBox;
     private Button[] levelButtons;
+    private Button[] specificLevelButtons;
     private Button btnRetour;
+    private Button btnEditorLevel;
+    public static boolean showLevelEditorBtn=false;
 
     public MenuLevel() {
         this.levelBox = new VBox(20);
@@ -23,11 +26,11 @@ public class MenuLevel {
         this.levelBox.setAlignment(Pos.CENTER);
 
         //Créer le titre 
-        Label titleLabel = new Label("Séléction de niveaux ");
+        Label titleLabel = new Label("Jouer en aléatoire");
         titleLabel.setStyle("-fx-font-size: 50;");
         titleLabel.getStyleClass().add("titre-menu");
 
-        //Créer une grille pour les boutons de niveaux  
+        //Créer une grille pour les boutons de niveaux aleatoires 
         GridPane gridPane = new GridPane();
         gridPane.setHgap(10);
         gridPane.setVgap(10);
@@ -40,12 +43,38 @@ public class MenuLevel {
             levelButtons[i].getStyleClass().add("arcade-button");
         }
 
+        Label titleLabel2 = new Label("Selectionner un niveau");
+        titleLabel2.setStyle("-fx-font-size: 50;");
+        titleLabel2.getStyleClass().add("titre-menu");
+
+        //Créer une grille pour les boutons de niveaux lu par des fichier texte  
+        GridPane gridPane2 = new GridPane();
+        gridPane2.setHgap(10);
+        gridPane2.setVgap(10);
+        gridPane2.setAlignment(Pos.CENTER);
+
+        this.specificLevelButtons = new Button[10];
+        for (int i = 0; i < 10; i++) {
+            this.specificLevelButtons[i] = new Button("Niveau : " + (i + 1));
+            gridPane2.add(specificLevelButtons[i], i % 5, i / 5); // 5 boutons par ligne
+            specificLevelButtons[i].getStyleClass().add("arcade-button");
+        }
+
         //Bouton retour
         this.btnRetour = new Button("Retour au menu");
         btnRetour.getStyleClass().add("arcade-button");
 
-        //Ajouter les éléments à la boîte principale 
-        this.levelBox.getChildren().addAll(titleLabel, gridPane, btnRetour);
+        // Initialiser le bouton, même si on ne l’ajoute pas immédiatement
+        this.btnEditorLevel = new Button("Personelle");
+        btnEditorLevel.getStyleClass().add("arcade-button");
+
+        // Ajouter le bouton seulement si showLevelEditorBtn est vrai
+        if (showLevelEditorBtn) {
+            this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnEditorLevel, btnRetour);
+        } else {
+            this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnRetour);
+        }
+
 
         // Ajouter un background à la VBox
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
@@ -55,6 +84,8 @@ public class MenuLevel {
         levelBox.setBackground(bgMenu);
 
     }
+
+
     //Accesseurs
 
     public VBox getLevelBox() {
@@ -65,7 +96,23 @@ public class MenuLevel {
         return this.levelButtons;
     }
 
+    public Button[] getSpecificLevelButtons() {
+        return this.specificLevelButtons;
+    }
+
     public Button getBtnRetour() {
         return this.btnRetour;
+    }
+
+    public Button getBtnEditeur() {
+        return this.btnEditorLevel;
+    }
+
+    public void setShowEditorLevel(boolean b) {
+        this.showLevelEditorBtn = b;
+    }
+
+    public boolean getShowEditorLevel(){
+        return this.showLevelEditorBtn;
     }
 }

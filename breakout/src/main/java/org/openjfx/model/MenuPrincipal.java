@@ -18,6 +18,7 @@ public class MenuPrincipal {
     private Button btnMeilleursScores;
     private Button btnQuitter;
     private Button btnNiveaux;
+    private Button btnEditeur; // pour pouvoir editer un niveau
 
     public MenuPrincipal() {
         menuBox = new VBox(40);
@@ -34,9 +35,10 @@ public class MenuPrincipal {
         btnMeilleursScores = new Button("Meilleurs scores");
         btnQuitter = new Button("Quitter");
         btnNiveaux = new Button("Niveaux");
+        btnEditeur = new Button("Editeur");
 
         // Ajout des boutons dans la box du menu
-        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnQuitter);
+        menuBox.getChildren().addAll(titleLabel, btnJouer, btnOption, btnMeilleursScores, btnNiveaux, btnEditeur, btnQuitter);
 
         // Ajouter un background à la VBox
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
@@ -57,6 +59,7 @@ public class MenuPrincipal {
         btnMeilleursScores.getStyleClass().add("arcade-button");
         btnQuitter.getStyleClass().add("arcade-button");
         btnNiveaux.getStyleClass().add("arcade-button");
+        btnEditeur.getStyleClass().add("arcade-button");
     }
 
     public VBox getMenuBox() {
@@ -75,11 +78,19 @@ public class MenuPrincipal {
         return btnMeilleursScores;
     }
 
+    public Button getBoutonMeilleursScores() {
+        return btnMeilleursScores;
+    }
+
     public Button getBoutonQuitter() {
         return btnQuitter;
     }
 
     public Button getBoutonNiveaux() {
         return btnNiveaux;
+    }
+    
+    public Button getBoutonEditeur() {
+        return btnEditeur;
     }
 }

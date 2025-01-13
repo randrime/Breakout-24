@@ -49,3 +49,61 @@
 
 ### Fixed
 - Séléction de niveaux depuis le menu.
+
+## [Fractionnement du code partie 2 #38] 08-12-2024 - Luane
+### Added
+- Packages model, view, controller pour améliorer la structure du code
+- Classe abstraite LoadImages servant de base pour charger les images du jeu à partir d'un chemin spécifié
+- Classe BricksView héritant de LoadImages qui gère l'affichage des briques. La méthode loadBricksImages() charge les images en fonction de la résistance de la brique(low, mid, high). Les résistances sont stockées dans un tableau de taille 3 : la plus faible est à la position 0 et la plus forte à la position 2. La méthode drawBricks parcourt un tableau de String et détermine si la brique existe. Si elle existe, elle affiche l'image corresponde ou colorie la brique si l'image n'est pas trouvée.
+- Classe RacketView héritant de LoadImages qui gère l'affichage de la raquette. La méthode loadRacketImages charge les images en fonction de l'état de la raquette(basique, dash, cooldown). Les états sont stockés dans un tableau de String de taille 3 : la raquette par défaut est à la position 0 et celle en cooldown à la position 2. La méthode drawRacket détermine quelle image utiliser en fonction de l'état de la raquette.
+
+### Changed
+- Retrait de afficheBricks et afficheRacket dans BreakOut
+- Retrait du chargement des images des briques et de la raquette dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 09-12-2024 - Luane
+### Added
+- Classe RacketController qui gère les contrôles et les mouvements de la raquette. La fonction isPress() détecte quelle touche est pressée et met à jour les booléens correspondants. Ensuite, la fonction racketMovement() détecte les booléens et déplace la raquette soir à droite soit à gauche. Enfin la méthode dash() active le dash si la barre d'espace est pressée.
+- Classe BallController qui gère les mouvements et les collisions de la balle avec les bords de l'écran et la raquette. 
+- Classe BallView héritant de LoadImages qui gère l'affichage de la balle dans le jeu. Le constructeur charge l'image en fonction du monde dans lequel on se trouve puis la méthode drawBall() la dessine si elle est trouvée. Elle dessine un cercle coloré sinon
+- Classe BackgroundView héritant de LoadImages qui gère l'affichage de l'image de fond. Le constructeur charge l'image et la méthode drawBackground() la dessine en respectant la taille de l'écran de jeu. Elle dessine un fond noir si l'image n'a pas pu être chargée.
+
+### Changed
+- Retrait du chargement des images de la balle et du fond dans BreakOut
+- Retrait des fonctions liées à la raquette et à la balle qui se trouvaient dans Level
+
+## [Fractionnement du code partie 2 #38] 15-12-2024 - Luane
+### Added
+- Classe MenuPauseController qui contient la fonction configurePauseControl() qui permet de mettre le jeu en pause lorsqu'on appuie sur ECHAP
+- Classe MainMenuView qui contient la fonction showMainMenu() qui permet de retourner au menu principal
+
+### Changed
+- Retrait des fonctions liées au menu pause qui se trouvaient dans BreakOut
+
+## [Fractionnement du code partie 2 #38] 16-12-2024 - Luane
+### Added
+- Classe LevelMenuView permettant d'afficher le menu de sélection de niveaux et de gérer l'interaction avec les boutons
+- Commentaires javadocs dans les classes Score et Raquette
+
+## [BrickBonus] 16-12-2024 - Lea Charafeddine
+### Added
+- Ajout d'une fonctionnalité brique bonus dans la méthode setTab(int lvl) :
+
+    Au maximum, deux briques sont choisies aléatoirement pour offrir une nouvelle balle au joueur.
+    Au maximum, deux autres briques augmentent la vitesse et la taille de la balle.
+    Les briques bonus ne peuvent pas être situées sur les deux premières rangées de briques.
+
+- Fonctionnement des briques bonus :
+
+    Pour les briques qui offrent une balle : un stock de balles a été créé. Lorsqu'une brique contenant une balle est détruite, une balle est ajoutée au stock.
+    Lorsqu'une balle en jeu ne touche pas la raquette, une balle du stock remplace la balle et ce positionne a a la position de la balle par défaut.
+    Le même principe s'applique à la gestion de la raquette pour refléter les changements.
+
+## [Éditeur De Niveaux] 10-01-2025 - Lea Charafeddine
+### Ajouté
+
+  - Création de la classe LectureDeNiveaux qui contient une unique méthode pour lire le contenu d'un fichier décrivant un niveau donné en paramètre.
+  - Les fichiers des niveaux contiennent uniquement une matrice 12*5 qui représente le jeu de briques : 0 → une résistance, 1 → deux résistances, 2 → trois résistances, 3 → brique bonus nouvelle balle, 4 → brique bonus vitesse ou taille.
+  -Nouvelle méthode dans la classe Level pour setTab des niveaux lus par des fichiers.
+  - Création d'une classe ÉditeurNiveaux qui contient une méthode pour l'écran d'éditeur où une grille 12*5 de boutons est présente. En dessous, une ligne de boutons représente le type de brique que le joueur peut sélectionner pour remplir la grille, et enfin un bouton "sauvegarder et jouer" où tous les changements que le joueur a apportés à la grille seront sauvegardés avec la méthode saveLevelFile dans la même classe dans un fichier unique pour les niveaux édités.
+  - Une méthode est présente pour changer le type des briques selon la sélection du joueur.    

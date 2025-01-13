@@ -18,10 +18,10 @@ public class ScoreView {
      * @param width La largeur de la zone de dessin
      * @param height La hauteur de la zone de dessin
      */
-    public static void drawScore(GraphicsContext gc, Score score, double width, double height) {
+    public static void drawScore(GraphicsContext gc, Score score, int level, double width, double height) {
         gc.setFill(Color.WHITE);
         gc.setFont(Font.font(25));
         gc.fillText("Score: " + score.getCurrentScore(), width / 2, height / 2);
-        gc.fillText("High Score: " + score.getHighScore(), 100, 50);
+        gc.fillText("High Score: " + score.getHighScore(level), 100, 50);
     }
 }

@@ -1,6 +1,8 @@
 // ---------- TOUT CE QUI PERMET D'AFFICHER ET DE METTRE A JOUR L'AFFICHAGE  ----------
 package org.openjfx;
 
+import java.io.File;
+
 import org.openjfx.controller.BallController;
 import org.openjfx.controller.MenuPauseController;
 import org.openjfx.controller.RacketController;
@@ -10,6 +12,8 @@ import org.openjfx.model.Level;
 import org.openjfx.model.MenuLevel;
 import org.openjfx.model.MenuPause;
 import org.openjfx.model.MenuPrincipal;
+import org.openjfx.model.MenuScore;
+import org.openjfx.model.gameOver;
 import org.openjfx.view.BackgroundView;
 import org.openjfx.view.BallView;
 import org.openjfx.view.BricksView;
@@ -35,7 +39,7 @@ public class BreakOut extends Application {
 
     // ---------- TAILLE JEU ----------
     private static final int width = 1024;
-	private static final int height = 768;
+	private static final int height = 968;
 
     // ---------- POSITION RAQUETTE ----------
     private static double racketXPos = width / 2.;
@@ -55,6 +59,9 @@ public class BreakOut extends Application {
     private MenuLevel levelSelection = new MenuLevel() ;
     private MenuPrincipal menu = new MenuPrincipal();
     private MenuPause menuPause;
+    private MenuPause menuPauseAfterNewLife;
+    private MenuScore menuScore; 
+    private gameOver gameOver;
     private Scene sceneMainMenu;
     private Scene sceneJeu;
     private Timeline tl;
@@ -76,6 +83,8 @@ public class BreakOut extends Application {
     public int getHeight(){ return height ; }
     public double getRaquetteXPos(){ return this.racketXPos ;}
     public double getRaquetteYPos(){ return this.racketYPos ;}
+    public int getLevelScore(){ return l.getScore().getCurrentScore();}
+    public Level getLevel(){return l;} 
 
     // ---------- FONCTIONS PRINCIPALES ----------
     @Override
@@ -86,6 +95,10 @@ public class BreakOut extends Application {
             this::restartLevel,
             () -> mainMenuView.showMainMenu(stage)
         );
+        menuPauseAfterNewLife = new MenuPause(() -> pauseController.resume());
+        
+        //On initialise le menu High score
+        menuScore = new MenuScore(l.getScore());
 
         // Création d'une scène pour le menu principal
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
@@ -100,11 +113,25 @@ public class BreakOut extends Application {
             System.exit(0); // Exit the JVM
         });
 
+        //Ajout du gestionnaire d'evenement pour le bouton d'editeur de niveaux 
+        menu.getBoutonEditeur().setOnAction(e ->{
+            showLevelEditor(stage);
+        });
+
         // Ajout du gestionnaire d'événements pour le bouton Niveaux
         menu.getBoutonNiveaux().setOnAction(event -> {
+            // a chaque fois que le bouton niveaux est ciquer on verifie si on peut afficher le bouton du niveaux editer
+            MenuLevel.showLevelEditorBtn = fileCheck();
+
             // ---------- AFFICHAGE MENU LEVEL ---------- 
             levelMenuView.showLevelSelection(stage, sceneMainMenu, this::startGame);
         });
+
+        //Ajout du gestionnaire d'évènements pour le boutons "Meilleures scores"
+        menu.getBoutonMeilleursScores().setOnAction(event->{
+            //---------Affichage du menu Meilleurs scores-------
+            showMenuScore(stage);
+        }); 
         
         // Ajout du event handler pour commencer le jeu
         // Modification du gestionnaire d'événements pour le bouton Jouer
@@ -115,15 +142,25 @@ public class BreakOut extends Application {
 
     private void startGame(Stage stage, int level){
         gameStarted = false;
+        // pour avoir le bon level. si le level donner est superieure a 10 le niveaux doit etre lu par un fichier sinon il est generer aleatoirement 
+        int levelActuelle;
+        if(level>10 && level != 20){ levelActuelle = level-10; }
+        else{ levelActuelle = level; }
+
         // ---------- MASQUER LE MENU PAUSE --------
         menuPause.hideMenu();
+        menuPauseAfterNewLife.hideMenu();
+        //Initialistion de GameOver
+        gameOver = new gameOver();
+        gameOver.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
+        gameOver.setStage(stage);
 
         // ---------- SET LEVEL ----------
         l.setTab(level);
 
         // ---------- PROPRIETES INITIALES DE LA BALLE ----------
-        l.getBall().resetToBallDefault(); 
-        l.getBall().changeColor(l.getColorForLevel(level));
+        l.getBall().resetToBallDefault();
+        l.getBall().changeColor(l.getColorForLevel(levelActuelle));
 
         // ---------- FENETRE POUR JOUER ------------
         StackPane gameContent = new StackPane();
@@ -160,7 +197,7 @@ public class BreakOut extends Application {
         racketController.isPress(sceneJeu);
 
         Level gameLevel = new Level();
-        gameLevel.initializeLevel(level);
+        gameLevel.initializeLevel(levelActuelle);
 
         stage.show();
         tl.play();
@@ -202,10 +239,6 @@ public class BreakOut extends Application {
             // ---------- MOUVEMENT DE LA BALLE ----------
             ballXPos = ballController.ballMovementX(ballXPos,width) ;
             ballYPos = ballController.ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
-             
-            // ---------- GAME OVER ----------
-            // TODO : tout ce qui est en rapport avec le gameover
-            isGameOver();
 
             // ---------- AFFICHAGE BRIQUES ----------
             BricksView.drawBricks(gc, l.getBricks(), l.getBricksRows(), l.getBricksCols(), l.getCurrentLevel());
@@ -214,36 +247,69 @@ public class BreakOut extends Application {
             l.updateBrick(ballXPos, ballYPos);
 
             // ---------- AFFICHAGE SCORE ----------
-            ScoreView.drawScore(gc, l.getScore(), width, height);
+            ScoreView.drawScore(gc, l.getScore(), l.getCurrentLevel(), width, height);
 
+            // ---------- AFFICHAGE BALL EN STOCK -----------
+            gc.setFill(Color.WHITE);
+            gc.fillText("Stock Ball: " + l.getStockBall(), width/2, height/2+60);
+
+            //-----------RETENTER DE JOUER-------------
+
+            // ---------- GAME OVER ET UPDATE LE LEVEL ----------
+            if(isGameOver()){
+                GameOver();
+                l.setCurrentLevel(l.getCurrentLevel());
+            }
+            else{
             // ---------- NEXT LEVEL ----------
             l.nextLevel() ;
 
-		} else {
-			gc.setStroke(Color.YELLOW);
-			gc.setTextAlign(TextAlignment.CENTER);
-			gc.strokeText("Click to Start", width / 2, height / 2);
-			ballXPos = width / 2;
-			ballYPos = height / 2;
-		}
 
-	}
+		} 
+
+        }else {
+            gc.setStroke(Color.YELLOW);
+            gc.setTextAlign(TextAlignment.CENTER);
+            gc.strokeText("Click to Start", width / 2, height / 2);
+            ballXPos = width / 2;
+            ballYPos = height / 2;
+        }
+    }
 
     public static void main(String[] args) {
         launch(args);
     }
 
-
-    // ---------- FONCTIONS ANNEXE ----------
-    // TODO : Reset du nombre de dash, de la position de la raquette et des briques
-    public void isGameOver(){
+    //---------- FONCTION POUR GAMEOVER ----------
+    //voir si jeu gameOver
+    public boolean isGameOver(){
         if ((ballYPos > height) || (ballYPos > racketYPos)) {
+            if(l.getStockBall()>0){ // si une balle est presente dans le stock
+                resetBallPos(); // on repositione la balle
+                resetRacketPos(); // on repositione la raquette
+                l.removeBallFromStock(); // on enleve une balle du stock actuelle de balle
+                tl.pause(); // on arrete le timeline
+                menuPauseAfterNewLife.showPauseMenu(); // Pour le moment le menu pausse ne s'affiche pas donc pour continuer apres avec une nouvelle balle presser sur Esc et faire resume
+                return false; // ce n'est pas gameOver c'est une nouvelle vie
+            }
+            return true;
+        }
+        return false;   
+    }
+
+    public void GameOver(){
             gameStarted = false; // Fin de partie si la balle dépasse l'écran en bas
             resetBallPos();
+            tl.stop();
+
+            gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()));
+            //pour le moment le bouton restart augmenta la vitesse aucune idee pourquoi donc attention ne cliquez pas sur restart
+            Scene gameOverScene = new Scene(gameOver, width, height);
+            
+            gameOver.getStage().setScene(gameOverScene);
             l.getScore().resetScore();
             ballController.resetBall(); // Réinitialise les propriétés de la balle
             bgMusic.stopMusic();
-        }
     }
 
     // ---------- RESET DE LA POSITION DE LA BALLE ----------
@@ -256,6 +322,36 @@ public class BreakOut extends Application {
     public static void resetRacketPos(){
         racketXPos = width / 2.;
     }
+
+    //-----------------StartEditorLevel---------------------
+    public void playEditorLevel(Stage stage){
+        startGame(stage,20);
+    }
+
+    // --------- AFFICHAGE MENU MEILLEURS SCORE --------
+    private void showMenuScore(Stage stage) {
+        menuScore = new MenuScore(l.getScore());
+        Scene sceneScore = new Scene(menuScore.getScoreBox(), width, height);
+        sceneScore.getStylesheets().add("org/openjfx/styles.css");
+        stage.setScene(sceneScore);
+        gameStarted = false;
+    
+        // Gestionnaire d'événements pour le bouton de retour
+        menuScore.getBtnRetour().setOnAction(e -> {
+            stage.setScene(sceneMainMenu);
+        });
+    }
+
+    private void showLevelEditor(Stage stage){
+        EditeurNiveau editor = new EditeurNiveau();
+        editor.show(stage, sceneMainMenu,this);
+    }
+
+
+
+    public void resetAll(){
+        resetBallPos();
+    }    
 
     //---------FONCTIONS POUR LE MENU PAUSE---------
         public void restartLevel(){
@@ -273,4 +369,14 @@ public class BreakOut extends Application {
             gameStarted = false;
             tl.play();
         }
+
+        // --------------VERIFIER SI LE FICHIER D"EDITEUR EST PRESENT------------
+        public boolean fileCheck(){
+            String file = "src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt";
+            File filecheck = new File(file);
+            if(filecheck.exists()){
+                return true;
+            }
+            return false;
+    } 
 }
