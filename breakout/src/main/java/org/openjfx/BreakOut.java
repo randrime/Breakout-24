@@ -130,10 +130,10 @@ public class BreakOut extends Application {
         tl.setCycleCount(Timeline.INDEFINITE);
 
         canvas.setOnMouseClicked(e -> {
-            bgMusic.playSoundEffect("start"); // Rajout du son lorsqu'on clique
             gameStarted = true;
-            bgMusic.stopMusic();
+            bgMusic.stopMenuMusic();
             if(!bgMusic.isMusicPlaying()){
+                bgMusic.playSoundEffect("start"); // Rajout du son lorsqu'on clique
                 bgMusic.playBackgroundMusic(l);
             }
         });
