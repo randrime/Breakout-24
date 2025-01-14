@@ -30,26 +30,40 @@ public class RacketController {
      * met à jour les booléens correspondants
      * @param scene La scène dans laquelle les événements de clavier sont détectés
      */
-    public void isPress(Scene scene){
+    public void isPress(Scene scene) {
         scene.setOnKeyPressed(e -> {
             switch (e.getCode()) {
-                case LEFT -> leftPressed = true;  // La touche gauche est maintenue
-                case RIGHT -> rightPressed = true; // La touche droite est maintenue
-                case SPACE -> spacePressed = true; // La touche espace est maintenue
-                default -> {
-                }
+                case LEFT:
+                    leftPressed = true; // La touche gauche est maintenue
+                    break;
+                case RIGHT:
+                    rightPressed = true; // La touche droite est maintenue
+                    break;
+                case SPACE:
+                    spacePressed = true; // La touche espace est maintenue
+                    break;
+                default:
+                    break;
             }
         });
+        
         scene.setOnKeyReleased(e -> {
             switch (e.getCode()) {
-                case LEFT -> leftPressed = false; // La touche gauche est relâchée
-                case RIGHT -> rightPressed = false; // La touche droite est relâchée
-                case SPACE -> spacePressed = false; // La touche espace est relâchée
-                default -> {
-                }
+                case LEFT:
+                    leftPressed = false; // La touche gauche est relâchée
+                    break;
+                case RIGHT:
+                    rightPressed = false; // La touche droite est relâchée
+                    break;
+                case SPACE:
+                    spacePressed = false; // La touche espace est relâchée
+                    break;
+                default:
+                    break;
             }
-        });    
+        });
     }
+    
 
     // ---------- MOUVEMENT RAQUETTE ----------
     /**
