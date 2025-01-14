@@ -3,6 +3,8 @@ package org.openjfx;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.model.Score;
+
 import java.io.File;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -10,6 +12,7 @@ public class TestScore {
 
     private Score score;
     private final String HIGHSCORE_FILE = "tempTestDir/highscore.txt"; // Chemin du fichier highscore
+
 
     @BeforeEach
     public void setUp() {

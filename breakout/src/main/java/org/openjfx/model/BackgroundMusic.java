@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;

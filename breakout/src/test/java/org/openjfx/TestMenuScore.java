@@ -2,6 +2,9 @@ package org.openjfx;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.model.MenuScore;
+import org.openjfx.model.Score;
+
 import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;

@@ -1,12 +1,9 @@
-package org.openjfx;
-
-import java.io.File;
+package org.openjfx.model;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
@@ -21,7 +18,7 @@ public class MenuLevel {
     private Button[] specificLevelButtons;
     private Button btnRetour;
     private Button btnEditorLevel;
-    static boolean showLevelEditorBtn=false;
+    public static boolean showLevelEditorBtn=false;
 
     public MenuLevel() {
         this.levelBox = new VBox(20);
@@ -67,16 +64,14 @@ public class MenuLevel {
         this.btnRetour = new Button("Retour au menu");
         btnRetour.getStyleClass().add("arcade-button");
 
-        //Bouton pour le level editer par le joueur si il a deja fait une premiere fois sinon le bouton ne sera pas ajouter
-        if(showLevelEditorBtn){
-            this.btnEditorLevel = new Button("Personelle");
-            btnEditorLevel.getStyleClass().add("arcade-button");
+        // Initialiser le bouton, même si on ne l’ajoute pas immédiatement
+        this.btnEditorLevel = new Button("Personelle");
+        btnEditorLevel.getStyleClass().add("arcade-button");
 
-            //Ajouter les éléments à la boîte principale 
+        // Ajouter le bouton seulement si showLevelEditorBtn est vrai
+        if (showLevelEditorBtn) {
             this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnEditorLevel, btnRetour);
-        }
-        else{
-            //Ajouter les éléments à la boîte principale 
+        } else {
             this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnRetour);
         }
 

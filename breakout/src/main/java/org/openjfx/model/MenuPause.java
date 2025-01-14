@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
