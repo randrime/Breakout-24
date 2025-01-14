@@ -10,23 +10,27 @@ import javafx.stage.Stage;
  */
 public class LevelMenuView {
     /** Largeur de la fenêtre */
-    private final int width;
-    /** Hauteur de la fenêtre */
-    private final int height;
+    // private final int width;
+    // /** Hauteur de la fenêtre */
+    // private final int height;
     /** Instance de MenuLevel */
     private final MenuLevel levelSelection;
-    private boolean gameStarted;
+    // private boolean gameStarted;
+    private Scene sceneLevel ;
 
     /**
      * Constructeur de LevelMenuView
      * 
      * @param width Largeur de la fenêtre
      * @param height Hauteur de la fenêtre
+     *
      */
-    public LevelMenuView(int width, int height) {
-        this.width = width;
-        this.height = height;
-        this.levelSelection = new MenuLevel();
+    public LevelMenuView(int width, int height, MenuLevel menuLevel) {
+        // this.width = width;
+        // this.height = height;
+        this.levelSelection = menuLevel;
+        // On crée une scène avec un le menu level
+        this.sceneLevel = new Scene(levelSelection.getLevelBox(), width, height) ;
     }
 
     /**
@@ -37,15 +41,12 @@ public class LevelMenuView {
      * @param startHandler L'interface pour gérer le démarrage du jeu
      */
     public void showLevelSelection(Stage stage, Scene sceneMenu, StartHandler startHandler) {
-         // Réinitialiser le contenu de la scène actuelle
-        stage.getScene().setRoot(levelSelection.getLevelBox());
+        // Mettre la scène sceneLevel sur le stage
+        stage.setScene(sceneLevel);
         
         // Ajout des styles et gestionnaires d'événements comme avant
         stage.getScene().getStylesheets().add("org/openjfx/styles.css");
-        //Scene levelScene = new Scene(levelSelection.getLevelBox(), width, height);
-        //levelScene.getStylesheets().add("org/openjfx/styles.css"); // Connecter le stylesheet à la VBox
-        //stage.setScene(levelScene);
-        gameStarted = false;
+        // gameStarted = false;
     
         // Gestionnaire d'événements pour les boutons de niveau aleatoires
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
@@ -68,11 +69,9 @@ public class LevelMenuView {
             startHandler.startGame(stage,20);
         });
         }
-    
+
         // Gestionnaire d'événements pour le bouton de retour
-        levelSelection.getBtnRetour().setOnAction(e -> {
-            stage.setScene(sceneMenu);
-        });
+        levelSelection.getBtnRetour().setOnAction(e -> stage.setScene(sceneMenu));
     }
 
     /**

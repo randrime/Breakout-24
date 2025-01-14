@@ -69,7 +69,7 @@ public class BreakOut extends Application {
     private MainMenuView mainMenuView;
     private RacketController racketController;
     private MenuPauseController pauseController;
-    private LevelMenuView levelMenuView = new LevelMenuView(width, height);
+    private LevelMenuView levelMenuView = new LevelMenuView(width, height, levelSelection);
     // ---------- ATTRIBUTS BALLE ----------
     private Ball ball;
     private BallView ballView;
@@ -123,7 +123,7 @@ public class BreakOut extends Application {
             // a chaque fois que le bouton niveaux est ciquer on verifie si on peut afficher le bouton du niveaux editer
             MenuLevel.showLevelEditorBtn = fileCheck();
 
-            // ---------- AFFICHAGE MENU LEVEL ---------- 
+            // ---------- AFFICHAGE MENU LEVEL ----------
             levelMenuView.showLevelSelection(stage, sceneMainMenu, this::startGame);
         });
 
