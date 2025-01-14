@@ -7,7 +7,7 @@ import javafx.scene.image.Image;
  * Cette classe fournit une base pour le chargement d'images
  */
 public abstract class LoadImages {
-     /** L'image chargée. */
+    /** L'image chargée. */
     private Image image;
     
     /**
@@ -27,9 +27,7 @@ public abstract class LoadImages {
 
     /**
      *Getter de LoadImages pour récupérer l'image chargée
-     * @return L'image chargée ou l'image par défaut si le chargement a échoué.
+     * @return {@code image} L'image chargée ou l'image par défaut si le chargement a échoué.
      */
-    public Image getImage() {
-        return image;
-    }
+    public Image getImage() {return image;}
 }

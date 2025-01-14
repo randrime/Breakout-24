@@ -1,10 +1,6 @@
 package org.openjfx.model; 
 
-import java.io.BufferedReader;
-import java.io.FileReader ; 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
 
 /**
 * Classe qui représente le système de score du jeu.
@@ -12,10 +8,13 @@ import java.io.PrintWriter;
 */
 public class Score {
     /** Le score actuel */
-    private int currentScore ; 
-    private int[] highScore ; // Tableau pour stocker les highscores de chaque niveau
-    private static final String HIGHSCORE_FILE = "highscore.txt"; //fichier pour sauvegarder localement le highscore
-    private static final int max_levels = 10 ; // Nombre maximum de niveaux
+    private int currentScore ;
+    /** Tableau pour stocker les highscores de chaque niveau */ 
+    private int[] highScore ;
+    /** fichier pour sauvegarder localement le highscore */
+    private static final String HIGHSCORE_FILE = "highscore.txt";
+    /** Nombre maximum de niveaux */
+    private static final int MAX_LEVELS = 10 ;
 
     /**
      * Constructeur de Score.
@@ -23,42 +22,35 @@ public class Score {
      */
     public Score (){
         this.currentScore = 0 ; 
-        this.highScore = new int[max_levels]; 
+        this.highScore = new int[MAX_LEVELS]; 
         loadHighScore();// Chargement des highscores depuis le fichier
     }
 
-    // ---------- GETTER ----------
     /**
-     * Retourne le score actuel
-     * @return Le score acuel
+     * Réinitialise le score actuel (le met à 0)
      */
-    public int getCurrentScore(){return this.currentScore ;}
-
-    public int getHighScore(int level){return this.highScore[level-1] ;} // Les niveaux commencent à 1, mais les indices à 0
+    public void resetScore(){this.currentScore = 0;}
 
     /**
-     * Réinitialise le score actuel
+     * Incrémente le score actuel et met à jour le meilleur score pour un niveau donné
+     * @param points les points à ajouter
+     * @param level le niveau actuel
      */
-    public void resetScore(){
-        this.currentScore = 0; 
-    }
-
-    //Incrémentation du currentScore et mis à jour du highScore
     public void incrementScore(int points, int level){
         this.currentScore += points ; 
         if (this.currentScore > getHighScore(level)){
             this.highScore[level-1] = this.currentScore ; 
-            saveHighScore();// Sauvegarde des highscores après mise à jour
+            saveHighScore();
         }
     }
 
     /**
-     * Sauvegarde le meilleur score dans un fichier
+     * Sauvegarde le meilleur score dans le fichier {@code HIGHSCORE_FILE}
      */
     private void saveHighScore(){
         try {
             PrintWriter writer = new PrintWriter(new FileWriter(HIGHSCORE_FILE)); 
-            for (int i = 0; i < max_levels; i++) {
+            for (int i = 0; i < MAX_LEVELS; i++) {
                 writer.println(highScore[i]);
             }
             writer.close(); 
@@ -76,17 +68,35 @@ public class Score {
             BufferedReader reader = new BufferedReader(new FileReader(HIGHSCORE_FILE));
             String line;
             int i = 0;
-            while ((line = reader.readLine()) != null && i < max_levels) {
+            while ((line = reader.readLine()) != null && i < MAX_LEVELS) {
                 highScore[i] = Integer.parseInt(line);
                 i++;
             }
+            reader.close();
         } catch (Exception e) {  // En cas d'erreur
             System.out.println("Erreur lors du chargement du high score : " + e.getMessage());
         }
     }
 
-    // Retourne une copie du tableau des highscores
-    public int[] getAllHighScores() {
-        return highScore.clone();
-    }
+    // GETTERS
+
+    /**
+     * Retourne une copie du tableau des meilleurs scores de chaque niveau
+     * @return Le tableau contenant les meilleurs scores de chaque niveau
+     */
+    public int[] getAllHighScores() {return highScore.clone();}
+
+    /**
+     * Retourne le score actuel
+     * @return Le score acuel
+     */
+    public int getCurrentScore(){return this.currentScore ;}
+
+    /**
+     * Retourne le meilleur score pour un niveau donné
+     * @param level le niveau pour lequel on veut le meilleur score
+     * @return le meilleur score pour le niveau donné
+     */
+    public int getHighScore(int level){return this.highScore[level-1] ;}
+
 }
