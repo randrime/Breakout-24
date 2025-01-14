@@ -16,7 +16,7 @@ public class BallView extends LoadImages{
      * @param world Le monde actuel du jeu
      */
     public BallView(String ball, int world) {
-        super("/org/openjfx/images/world_" + world + "/ball_world_" + ball + ".png");
+        super("/org/openjfx/images/world_" + world + "/ball.png");
     }
 
     /**

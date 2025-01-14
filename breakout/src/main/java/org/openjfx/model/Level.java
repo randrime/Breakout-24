@@ -100,10 +100,10 @@ public class Level {
     String fichier = "src/main/resources/org/openjfx/fichierNiveaux/niveaux"+lvl+".txt";
         try {
             List<List<Integer>> niveau = LectureNiveaux.lireFichier(fichier);
+            System.out.println(niveau);
             for (int i = 0; i < brickRows; i++) {
                 for (int j = 0; j < brickCols; j++) {
-                    System.out.println(niveau.get(i).get(j));
-                    this.bricks[i][j] = new Bricks(niveau.get(i).get(j) < 3 ? niveau.get(i).get(j) : 2);
+                    this.bricks[i][j] = new Bricks(niveau.get(i).get(j) < 3 ? niveau.get(i).get(j) : 3);
                     switch(niveau.get(i).get(j)) {
                         case 3 : this.bricks[i][j].setBonusBall(true); break;
                         case 4 : this.bricks[i][j].setBonusVitesseTaille(true); break;

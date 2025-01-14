@@ -19,10 +19,10 @@ public abstract class LoadImages {
     public LoadImages(String path) {
         try {
             this.image = new Image(getClass().getResource(path).toExternalForm());
-        } catch (Exception e) {
-            System.err.println("Error loading image: " + path);
-            this.image = null;
-        }
+            return;
+        } catch (Exception e) {}
+        path = path.substring(0, 26) + "1" + path.substring(27, path.length());
+        this.image = new Image(getClass().getResource(path).toExternalForm());
     }
 
     /**

@@ -21,7 +21,7 @@ public class BackgroundView extends LoadImages{
      * @param height La hauteur de l'écran de jeu
      */
     public BackgroundView(String bg, int world, int width, int height) {
-        super("/org/openjfx/images/world_" + world + "/background_world_" + bg + ".png");
+        super("/org/openjfx/images/world_" + world + "/background.png");
         this.width = width;
         this.height = height;
     }
