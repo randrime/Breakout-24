@@ -14,7 +14,7 @@ import javafx.stage.Stage;
 public class EditeurNiveau {
     private int rows = 5; // nombre lignes de boutons
     private int cols = 12; // nombre de boutons sur chaque ligne
-    private int[][] grid = new int[rows][cols]; // le grid qui contient tout les boutons
+    public int[][] grid = new int[rows][cols]; // le grid qui contient tout les boutons
     private Button[][] buttons = new Button[rows][cols]; // tableau de bouton
     private int currentType = 1; // le type de brick de base est blanc
 
@@ -64,7 +64,7 @@ public class EditeurNiveau {
         saveButton.setOnAction(e -> {
 
             //sauvegarder la partie dans un fichier texte pour pouvoir retanter sa chance une deuxieme fois 
-            saveLevelFichier();
+            saveLevelFichier("src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt");
 
             //Commencer la partie cree
             breakout.playEditorLevel(stage);
@@ -120,8 +120,8 @@ public class EditeurNiveau {
         }
     }
 
-    public void saveLevelFichier() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt"))) { // pour effacer tout le contenu ancien du fichier ou cree un nouveaux si il n'existe pas encore
+    public void saveLevelFichier(String file) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) { // pour effacer tout le contenu ancien du fichier ou cree un nouveaux si il n'existe pas encore
             for (int[] row : grid) {
                 for (int cell : row) {
                     //lire le contenu du grid de l'editeur niveaux actuelle et ajouter casse par case la valeur dans le fichier pour le relire et cree la partie
