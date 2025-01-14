@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
