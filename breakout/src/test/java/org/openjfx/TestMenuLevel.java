@@ -21,14 +21,14 @@ public class TestMenuLevel {
      */
     @BeforeAll
     static void initJavaFX() throws Exception {
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.startup(latch::countDown);
-        try {
-            latch.await();
-        } catch (InterruptedException e) {
-            throw new IllegalStateException("Erreur lors de l'attente de JavaFX : " + e.getMessage());
-        }
+          System.setProperty("java.awt.headless", "true");
+          CountDownLatch latch = new CountDownLatch(1);
+          Platform.startup(() -> {
+              latch.countDown();
+          });
+          latch.await();
     }
+
 
     /**
      * Initialiser une nouvelle instance de `MenuLevel` avant chaque test.
