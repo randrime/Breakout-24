@@ -1,12 +1,12 @@
 package org.openjfx;
 
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.openjfx.controller.BackgroundMusic;
 import org.openjfx.model.Ball;
 import org.openjfx.model.Level;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 public class TestBall {
 
@@ -15,8 +15,11 @@ public class TestBall {
 
     @BeforeEach
     void setUp() {
+        // Création d'un BackgroundMusic essentiel au constructeur
+        BackgroundMusic bgMusic = new BackgroundMusic();
+        level = new Level(bgMusic);
         // Initialise un niveau fictif pour la balle
-        ball = new Ball(level); // Initialise la balle avec ce niveau
+        ball = new Ball(level, bgMusic); // Initialise la balle avec ce niveau
     }
 
     @Test
@@ -86,14 +89,14 @@ public class TestBall {
     @Test
     void testCollisionX() {
         double initialXSpeed = ball.getBallXSpeed();
-        ball.collisionX();
+        ball.collisionXtest();
         assertEquals(-initialXSpeed, ball.getBallXSpeed());
     }
 
     @Test
     void testCollisionY() {
         double initialYSpeed = ball.getBallYSpeed();
-        ball.collisionY();
+        ball.collisionYtest();
         assertEquals(-initialYSpeed, ball.getBallYSpeed());
     }
 

@@ -2,7 +2,9 @@ package org.openjfx.model;
 
 import java.io.IOException;
 import java.util.List;
+
 import org.openjfx.BreakOut;
+import org.openjfx.controller.BackgroundMusic;
 import org.openjfx.controller.LectureNiveaux;
 
 /**
@@ -26,12 +28,14 @@ public class Level {
     private Score score;
     /** Le niveau actuel */
     private int currentLevel;
+    private BackgroundMusic bgMusic;
     
     /**
      * Constructeur de la classe Level
      */
-    public Level(){
-        this.balle = new Ball(this) ;
+    public Level(BackgroundMusic bgMusic){
+        this.bgMusic = bgMusic;
+        this.balle = new Ball(this, bgMusic) ;
         this.racket = new Racket();
         this.brickCols = 12;
         this.brickRows = 5;
@@ -136,7 +140,7 @@ public class Level {
     public void addBallToStock(){
         for (int i=0; i<this.stockBall.length; i++){
             if(this.stockBall[i]== null){
-                this.stockBall[i] = new Ball(this);
+                this.stockBall[i] = new Ball(this, bgMusic);
                 this.ballEnStock +=1;
                 break;
             }
@@ -246,6 +250,19 @@ public class Level {
         balle.changeSize(-0.25);
         BreakOut.resetBallPos();
     }
+
+    /**
+     * Retourne le niveau du monde actuel par rapport au level
+     * 
+     */
+    public int worldLevel() {
+        if (currentLevel <= 3) {return 1;}
+        else if (currentLevel <= 6) {return 2;}
+        else if (currentLevel <= 9) {return 3;}
+        else if (currentLevel == 10) {return 4;}
+        else {return -1;}
+    }
+
 
     // GETTERS
 

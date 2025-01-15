@@ -1,14 +1,34 @@
 // ---------- TOUT CE QUI PERMET D'AFFICHER ET DE METTRE A JOUR L'AFFICHAGE  ----------
 package org.openjfx;
 
-import org.openjfx.controller.*;
-import org.openjfx.model.*;
-import org.openjfx.view.*;
-import javafx.animation.*;
+import org.openjfx.controller.BackgroundMusic;
+import org.openjfx.controller.Keyboard;
+import org.openjfx.controller.LectureNiveaux;
+import org.openjfx.model.Level;
+import org.openjfx.view.BackgroundView;
+import org.openjfx.view.BallView;
+import org.openjfx.view.BricksView;
+import org.openjfx.view.LevelMenuView;
+import org.openjfx.view.MainMenuView;
+import org.openjfx.view.MenuLevel;
+import org.openjfx.view.MenuOptions;
+import org.openjfx.view.MenuPause;
+import org.openjfx.view.MenuPrincipal;
+import org.openjfx.view.MenuScore;
+import org.openjfx.view.RacketView;
+import org.openjfx.view.ScoreView;
+import org.openjfx.view.gameOver;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.application.Application;
 import javafx.scene.*;
 import javafx.scene.canvas.*;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -16,6 +36,9 @@ import javafx.scene.text.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+/**
+ * Classe principale du jeu BreakOut
+ */
 /**
  * Classe principale du jeu BreakOut
  */
@@ -37,12 +60,18 @@ public class BreakOut extends Application {
     private static double ballYPos = height / 2 ;
     /** Indique si le jeu a commencé */
     private boolean gameStarted = false;
-    /** Nouveau niveau */
-    private Level level = new Level();
     /** Menu de selection de niveau */
     private MenuLevel levelSelection = new MenuLevel();
     /** Menu principal */
     private MenuPrincipal menu = new MenuPrincipal();
+    /** Musique de fond */
+    private BackgroundMusic bgMusic = new BackgroundMusic();
+    /** Nouveau niveau */
+    private Level level = new Level(bgMusic);
+    /** Menu Options */
+    private MenuOptions options = new MenuOptions(bgMusic);
+    /** Scene du menu options */
+    private Scene sceneOptions = new Scene(options.getMenuBox(), width, height);
     /** Menu de pause*/
     private MenuPause menuPause;
     /** Menu de pause après une nouvelle vie */
@@ -69,8 +98,7 @@ public class BreakOut extends Application {
     private LevelMenuView levelMenuView = new LevelMenuView(width, height, levelSelection);
     /** Vue de la balle */
     private BallView ballView;
-    /** Musique de fond */
-    private BackgroundMusic bgMusic = new BackgroundMusic();
+    
 
     /** Constructeur de la classe BreakOut */
     public BreakOut(){super();}
@@ -82,33 +110,44 @@ public class BreakOut extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         menuPause = new MenuPause(
+            bgMusic,
             () -> keyboard.resume(),
             this::restartLevel,
-            () -> mainMenuView.showMainMenu(stage)
+            () -> mainMenuView.showMainMenu(stage),
+            () -> mainMenuView.showOptions(stage, options, sceneOptions, sceneJeu)
         );
-        menuPauseAfterNewLife = new MenuPause(() -> keyboard.resume());
+        menuPauseAfterNewLife = new MenuPause(bgMusic, () -> keyboard.resume());
         menuScore = new MenuScore(level.getScore());
         sceneMainMenu = new Scene(menu.getMenuBox(), width, height);
         sceneMainMenu.getStylesheets().add("org/openjfx/styles.css");
         stage.setScene(sceneMainMenu);
         stage.show();
+        bgMusic.playMenuMusic();
 
         this.mainMenuView = new MainMenuView(bgMusic, sceneMainMenu);
         menu.getBoutonQuitter().setOnAction(e -> {
+            bgMusic.playSoundEffect("button");
             System.exit(0);
         });
 
+        menu.getBoutonOptions().setOnAction(e -> {
+            mainMenuView.showOptions(stage, options, sceneOptions, mainMenuView.getScene());
+        });
+
         menu.getBoutonEditeur().setOnAction(e ->{
+            bgMusic.playSoundEffect("button");
             showLevelEditor(stage);
         });
 
         menu.getBoutonNiveaux().setOnAction(event -> {
+            bgMusic.playSoundEffect("button");
             MenuLevel.showLevelEditorBtn = LectureNiveaux.fileCheck();
-            levelMenuView.showLevelSelection(stage, sceneMainMenu, this::startGame);
+            levelMenuView.showLevelSelection(bgMusic, stage, sceneMainMenu, this::startGame);
         });
 
-        menu.getBoutonMeilleursScores().setOnAction(event->{showMenuScore(stage);}); 
-        menu.getBoutonJouer().setOnAction(event -> { 
+        menu.getBoutonMeilleursScores().setOnAction(event->{bgMusic.playSoundEffect("button");showMenuScore(stage);}); 
+        menu.getBoutonJouer().setOnAction(event -> {
+            bgMusic.playSoundEffect("button");
             startGame(stage, 1);
         });
     }
@@ -133,20 +172,25 @@ public class BreakOut extends Application {
         StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(gameWidth, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        // CODE POUR LA COLONNE D'INFO
         infoColonne.setPrefSize(width*0.15, height);
-        // infoColonne.getStylesheets().addAll("org/openjfx/style.css") ;
-        infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 15;");
+        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
+        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, new BackgroundSize(100, 100, true, true, false, true));
+        Background bgMenu = new Background(bgImage);
+        infoColonne.setBackground(bgMenu);
 
-        // mainLayout.getChildren().addAll(infoColonne, canvas);
-
+        infoColonne.setStyle("-fx-padding: 15;");
 
         timeline = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         timeline.setCycleCount(Timeline.INDEFINITE);
         canvas.setOnMouseClicked(e -> {
             gameStarted = true;
             keyboard.setGameStarted(true);
+            bgMusic.stopMenuMusic();
             if(!bgMusic.isMusicPlaying()){
-                bgMusic.playBackgroundMusic();
+                bgMusic.playSoundEffect("start");
+                bgMusic.playBackgroundMusic(this.level);
             }
         });
 
@@ -160,16 +204,16 @@ public class BreakOut extends Application {
         stage.setTitle("Breakout");;
         keyboard.isPress(sceneJeu);
 
-        Level gameLevel = new Level();
+        Level gameLevel = new Level(bgMusic);
         gameLevel.initializeLevel(levelActuelle);
 
         stage.show();
         timeline.play();
     
-        BricksView.loadBricksImages(this.level.getCurrentLevel());
-        RacketView.loadRacketImages(this.level.getCurrentLevel());
-        bgView = new BackgroundView(String.valueOf(this.level.getCurrentLevel()), this.level.getCurrentLevel(), width, height);
-        ballView = new BallView(String.valueOf(this.level.getCurrentLevel()), this.level.getCurrentLevel());
+        BricksView.loadBricksImages(this.level.worldLevel());
+        RacketView.loadRacketImages(this.level.worldLevel());
+        bgView = new BackgroundView(String.valueOf(this.level.worldLevel()), this.level.worldLevel(), width, height);
+        ballView = new BallView(String.valueOf(this.level.worldLevel()), this.level.worldLevel());
     }
 
     /**
@@ -196,11 +240,15 @@ public class BreakOut extends Application {
             ballYPos = this.level.getBall().ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
             BricksView.drawBricks(gc, this.level.getBricks(), this.level.getBricksRows(), this.level.getBricksCols(), this.level.getCurrentLevel());
             this.level.updateBrick(ballXPos, ballYPos);
+            // CODE POUR LA COLONNE D'INFO
             infoColonne.getChildren().clear();
             ScoreView.drawScore(gc, this.level.getScore(), this.level.getCurrentLevel(), infoColonne);
             Label leveLabel = new Label("Niveau : "+level.getCurrentLevel()) ;
             Label dashLabel = new Label("Dash : "+level.getRaquette().getRacketDash()) ;
             Label stockball = new Label("Stock Ball : "  + this.level.getStockBall()) ;
+            leveLabel.setStyle("-fx-text-fill: #00FF00;");
+            dashLabel.setStyle("-fx-text-fill: #00FF00;");
+            stockball.setStyle("-fx-text-fill: #00FF00;");
             infoColonne.getChildren().addAll(leveLabel, dashLabel, stockball) ;
             if(isGameOver()){
                 GameOver();
@@ -243,8 +291,10 @@ public class BreakOut extends Application {
         gameStarted = false;
         resetBallPos();
         timeline.stop();
+        bgMusic.playSoundEffect("over");
+        gameOver.showGameOver(bgMusic, this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()), this);
 
-        gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()), this);
+        gameOver.showGameOver(bgMusic, this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()), this);
         Scene gameOverScene = new Scene(gameOver, width, height);
             
         gameOver.getStage().setScene(gameOverScene);
@@ -283,6 +333,7 @@ public class BreakOut extends Application {
         stage.setScene(sceneScore);
         gameStarted = false;
         menuScore.getBtnRetour().setOnAction(e -> {
+            bgMusic.playSoundEffect("button");
             stage.setScene(sceneMainMenu);
         });
     }

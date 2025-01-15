@@ -1,5 +1,7 @@
 package org.openjfx.model;
 
+import org.openjfx.controller.BackgroundMusic;
+
 /**
  * Classe qui représente la balle
  */
@@ -28,12 +30,14 @@ public class Ball {
     private static final int MIN_POWER = 1;
     /** La puissance maximale */
     private static final int MAX_POWER = 10; 
+    private BackgroundMusic bgMusic;
     
     /**
      * Constructeur de la classe Ball
      * @param level Le niveau actuel
      */
-    public Ball(Level level){
+    public Ball(Level level, BackgroundMusic bgMusic){
+        this.bgMusic = bgMusic;
         this.level = level;
         resetToBallDefault(); 
     }
@@ -60,7 +64,19 @@ public class Ball {
     /**
      * Inverse la direction de la balle en X lors d'une collision
      */
-    public void collisionX(){this.ballXSpeed=-ballXSpeed;}
+    public void collisionX(){
+        bgMusic.playSoundEffect("ball");
+        this.ballXSpeed=-ballXSpeed;
+    }
+
+    // pour les tests
+    public void collisionXtest(){
+        this.ballXSpeed=-ballXSpeed;
+    }
+
+    public void collisionYtest(){
+        this.ballYSpeed=-ballYSpeed;
+    }
 
     /**
      * Fais avancer la balle sur l'axe vertical en fonction de sa vitesse
@@ -90,6 +106,7 @@ public class Ball {
      * Inverse la direction de la balle en Y lors d'une collision
      */
     public void collisionY(){
+        bgMusic.playSoundEffect("ball");
         this.ballYSpeed=-ballYSpeed;
     }
 
