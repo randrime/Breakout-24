@@ -23,7 +23,7 @@ import javafx.util.Duration;
 public class BreakOut extends Application {
 
     /** Largeur de la fenetre de jeu */
-    private static final int width = 1024;
+    private static final int width = 1178;
     /** Hauteur de la fenetre de jeu */
 	private static final int height = 968;
     /** Largeur du canvas de jeu */
@@ -132,15 +132,15 @@ public class BreakOut extends Application {
         this.level.setTab(level);
         this.level.getBall().resetToBallDefault();
         StackPane gameContent = new StackPane();
-        HBox mainLayout = new HBox() ;
-        mainLayout.setPrefSize(width, height);
+        // HBox mainLayout = new HBox() ;
+        // mainLayout.setPrefSize(width, height);
         Canvas canvas = new Canvas(gameWidth, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         infoColonne.setPrefSize(width*0.15, height);
         // infoColonne.getStylesheets().addAll("org/openjfx/style.css") ;
         infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 10;");
 
-        mainLayout.getChildren().addAll(infoColonne, canvas);
+        // mainLayout.getChildren().addAll(infoColonne, canvas);
 
 
         timeline = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
@@ -154,7 +154,7 @@ public class BreakOut extends Application {
         });
 
         gameContent.getChildren().clear();
-        gameContent.getChildren().addAll(mainLayout,menuPause);
+        gameContent.getChildren().addAll(infoColonne, canvas,menuPause);
 
         sceneJeu = new Scene(gameContent, width, height);
         stage.setScene(sceneJeu);
