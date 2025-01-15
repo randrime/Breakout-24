@@ -1,83 +1,133 @@
 package org.openjfx.model;
-import javafx.scene.paint.Color;
 
+/**
+ * Classe qui représente la balle
+ */
 public class Ball {
-    private double ballYSpeed ;
-	private double ballXSpeed ;
-    private double ballSize ;
-    private Color ballColor ; 
-    private int ballPower ;   
 
+    /** La direction Y */
+    private double ballYSpeed;
+    /** La direction X */
+	private double ballXSpeed;
+    /** La taille de la balle */
+    private double ballSize;
+    /** La puissance de la balle */
+    private int ballPower;
+    /** Le niveau actuel */
+    private Level level;
+
+    /** La vitesse minimale */
     private static final double MIN_SPEED = 0.9;
+    /** La vitesse maximale */
     private static final double MAX_SPEED = 2.5;
+    /** La taille minimale */
     private static final int MIN_SIZE = 20;
+    /** La taille maximale */
     private static final int MAX_SIZE = 30;
+    /** La puissance minimale */
     private static final int MIN_POWER = 1;
+    /** La puissance maximale */
     private static final int MAX_POWER = 10; 
     
-    public Ball(){
-       resetToBallDefault(); 
+    /**
+     * Constructeur de la classe Ball
+     * @param level Le niveau actuel
+     */
+    public Ball(Level level){
+        this.level = level;
+        resetToBallDefault(); 
     }
 
-    // ---------- GETTER ----------
-    public double getBallXSpeed(){ return this.ballXSpeed ;}
-    public double getBallYSpeed(){ return this.ballYSpeed ;}
-    public double getBallSize(){ return this.ballSize ;}
-    public Color getBallColor(){ return this.ballColor;}
-    public int getBallPower(){ return this.ballPower;}
+    /**
+     * Fais avancer la balle sur l'axe horizontal en fonction de sa vitesse
+     * @param ballXPos La position Y actuelle de la balle
+     * @return La nouvelle position Y de la balle
+     */
+    public double ballMovementX(double ballXPos){return ballXPos+ballXSpeed;}
 
-    // ---------- SETTER -----------
-    public void setBallXSpeed(double speed){ this.ballXSpeed = Math.max(MIN_SPEED, Math.min(speed, MAX_SPEED));}
-    public void setBallYSpeed(double speed){ this.ballYSpeed = Math.max(MIN_SPEED, Math.min(speed, MAX_SPEED));}
-    public void setBallSize(int size){ this.ballSize = Math.max(MIN_SIZE, Math.min(size, MAX_SIZE));}
-    public void setBallPower(int power){ this.ballPower = Math.max(MIN_POWER, Math.min(power, MAX_POWER));}
-
-    // ---------- MVT BALLE EN X ----------
-    public double ballMovementX(double ballXPos){
-        return ballXPos+ballXSpeed;
-    }
-    public void collisionX(){
-        this.ballXSpeed=-ballXSpeed;
+    /**
+     * Gère le mouvement horizontal de la balle en détectant les collisions avec les bordures de l'écran
+     * 
+     * @param ballXPos La position X actuelle de la balle
+     * @param width La largeur de l'écran de jeu
+     * @return La nouvelle position X de la balle
+     */
+    public double ballMovementX(double ballXPos, int width){
+        if (ballXPos <= 0 || ballXPos >= width - this.getBallSize()) this.collisionX();
+        return this.ballMovementX(ballXPos) ;
     }
 
-    // ---------- MVT BALLE EN Y ----------
-    public double ballMovementY(double ballYPos){
-        return ballYPos+ballYSpeed ;
+    /**
+     * Inverse la direction de la balle en X lors d'une collision
+     */
+    public void collisionX(){this.ballXSpeed=-ballXSpeed;}
+
+    /**
+     * Fais avancer la balle sur l'axe vertical en fonction de sa vitesse
+     * @param ballYPos La position Y actuelle de la balle
+     * @return La nouvelle position Y de la balle
+     */
+    public double ballMovementY(double ballYPos){return ballYPos+ballYSpeed;}
+
+    /**
+     * Gère le mouvement vertical de la balle en détectant les les collisions avec les bords
+     * de l'écran et avec la raquette
+     * 
+     * @param ballYPos La position X actuelle de la balle
+     * @param ballXPos La position Y actuelle de la balle
+     * @param racketXPos La position X actuelle de la raquette
+     * @param racketYPos La position Y actuelle de la raquette
+     * @return La nouvelle position Y de la balle
+     */
+    public double ballMovementY(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+        if (ballYPos <= 0 || isBallTouchingRacket(ballYPos, ballXPos, racketXPos, racketYPos)) {
+            this.collisionY();
+        }
+        return this.ballMovementY(ballYPos) ;
     }
+
+    /**
+     * Inverse la direction de la balle en Y lors d'une collision
+     */
     public void collisionY(){
         this.ballYSpeed=-ballYSpeed;
     }
 
-    // ---------- METHODE POUR MODIFIER LES ATTRIBUTS -----------
-
-    // VITESSE : 
+    /**
+     * Change la vitesse de la balle en respectant les limites
+     * @param nbr La valeur à ajouter à la vitesse de la balle
+     */
     public void changeSpeed(double nbr){
         this.ballXSpeed += nbr ; 
         this.ballYSpeed += nbr; 
-        //vérifier que la vitesse soit dans l'intervalle limite
         this.ballXSpeed = Math.max(MIN_SPEED, Math.min(ballXSpeed, MAX_SPEED));
         this.ballYSpeed = Math.max(MIN_SPEED, Math.min(ballYSpeed, MAX_SPEED));
     }
 
-    // TAILLE :
+    /**
+     * Change la taille de la balle en respectant les limites
+     * @param nbr La valeur à ajouter à la taille de la balle
+     */
     public void changeSize(double nbr){
         this.ballSize += nbr; 
-         //vérifier que la vitesse soit dans l'intervalle limite
         this.ballSize = Math.max(MIN_SIZE, Math.min(ballSize, MAX_SIZE));
     }
 
-    // PUISSANCE : 
+    /**
+     * Change la puissance de la balle en respectant les limites
+     * @param nbr La valeur à ajouter à la puissance de la balle
+     */
     public void changePower(int nbr){
         this.ballPower += nbr;
         ballPower = Math.max(MIN_POWER, Math.min(ballPower, MAX_POWER));
     }
 
-    // COULEUR : 
-    public void changeColor(Color newcolor){
-        this.ballColor = newcolor ; 
-    }
-
-    //----------- CONFIGURER LES ATTRIBUTS DE LA BALLE -----------
+    /**
+     * Change les paramètres de la balle en fonction du niveau actuel
+     * @param speed La vitesse de la balle
+     * @param size La taille de la balle
+     * @param power La puissance de la balle
+     */
     public void setLevelProperties(double speed, int size, int power){
         setBallXSpeed(speed);
         setBallYSpeed(speed);
@@ -85,22 +135,95 @@ public class Ball {
         setBallPower(power);
     }
 
+    /**
+     * Remet les attributs de la balle à leur valeur par défaut
+     */
     public void resetToBallDefault(){
         setBallXSpeed(1.5);
         setBallYSpeed(1.5);
-        setBallSize(25); //l'ancienne taille max etait de 25 mais puisq'on a une brick bonus qui augmente la taille dans le jeux j'ai changer la taille max pour 30.
+        setBallSize(25);
         setBallPower(1);
-        this.ballColor = Color.WHITE; 
     }
 
-    // ---------- COLLISION BALLE/RAQUETTE ----------
-    public double collisionRacket(double racketYPos, int racketHeight){
-        return racketYPos - racketHeight / 2 - ballSize ;
+    /**
+     * Gère la collision de la balle avec la raquette
+     * @param racketYPos La position Y actuelle de la raquette
+     * @param racketHeight La hauteur de la raquette
+     * @return La nouvelle position Y de la balle
+     */
+    public double collisionRacket(double racketYPos, int racketHeight){return racketYPos - racketHeight / 2 - ballSize ;}
+    
+    /**
+     * Change la vitesse de la balle pour le prochain niveau
+     */
+    public void setNextLevelSpeed(){changeSpeed(0.2);}
+
+     /**
+     * Vérifie si la balle entre en collision avec la raquette
+     *
+     * @param ballYPos La position actuelle Y de la balle
+     * @param ballXPos La position actuelle X de la balle
+     * @param racketXPos La position actuelle X de la raquette
+     * @param racketYPos La position actuelle Y de la raquette
+     * @return {@code true} si la balle touche la raquette, {@code false} sinon
+     */
+    private boolean isBallTouchingRacket(double ballYPos, double ballXPos, double racketXPos, double racketYPos){
+        boolean collisionY = ballYPos + this.getBallSize() >= racketYPos - level.getRaquette().getRacketHeight() / 2 && ballYPos <= racketYPos + level.getRaquette().getRacketHeight() / 2;
+        boolean collisionX = ballXPos + this.getBallSize() >= racketXPos - level.getRaquette().getRacketWidth() / 2 && ballXPos <= racketXPos + level.getRaquette().getRacketWidth() / 2;
+        return collisionY && collisionX;
     }
-    // ---------- VITESSE NEXT LEVEL ----------
-    public void setNextLevelSpeed(){ 
-        changeSpeed(0.2);
-    }
+
+    // GETTERS
+
+    /**
+     * Retourne la direction de la balle en X
+     * @return {@code ballXSpeed} La direction de la balle en X
+     */
+    public double getBallXSpeed(){ return this.ballXSpeed;}
+
+    /**
+     * Retourne la direction de la balle en Y
+     * @return {@code ballYSpeed} La direction de la balle en Y
+     */
+    public double getBallYSpeed(){ return this.ballYSpeed;}
+
+    /**
+     * Retourne la taille de la balle
+     * @return {@code ballSize} La taille de la balle
+     */
+    public double getBallSize(){ return this.ballSize;}
+
+    /**
+     * Retourne la puissance de la balle
+     * @return {@code ballPower} La puissance de la balle
+     */
+    public int getBallPower(){ return this.ballPower;}
+
+    // SETTERS
+
+    /**
+     * Change la direction de la balle en X
+     * @param speed La nouvelle direction de la balle en X
+     */
+    public void setBallXSpeed(double speed){ this.ballXSpeed = Math.max(MIN_SPEED, Math.min(speed, MAX_SPEED));}
+
+    /**
+     * Change la direction de la balle en Y
+     * @param speed La nouvelle direction de la balle en Y
+     */
+    public void setBallYSpeed(double speed){ this.ballYSpeed = Math.max(MIN_SPEED, Math.min(speed, MAX_SPEED));}
+
+    /**
+     * Change la taille de la balle
+     * @param size La nouvelle taille de la balle
+     */
+    public void setBallSize(int size){ this.ballSize = Math.max(MIN_SIZE, Math.min(size, MAX_SIZE));}
+
+    /**
+     * Change la puissance de la balle
+     * @param power La nouvelle puissance de la balle
+     */
+    public void setBallPower(int power){ this.ballPower = Math.max(MIN_POWER, Math.min(power, MAX_POWER));}
 
 }
 

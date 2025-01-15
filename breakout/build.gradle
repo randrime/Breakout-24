@@ -19,15 +19,14 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.9.3'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.8.1'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.1'
-    
-
    }
 
 test {
     useJUnitPlatform()
     testLogging {
-        events "passed", "skipped", "failed"
-    }
+		events "passed", "skipped", "failed"
+	}
+    jvmArgs = ['--add-opens', 'javafx.graphics/javafx.application=ALL-UNNAMED']
 }
 
 javafx {
@@ -59,4 +58,9 @@ sourceSets {
 processResources {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
+
+application {
+    mainClass = 'org.openjfx.BreakOut'
+}
+
 

@@ -1,11 +1,6 @@
 package org.openjfx.model; 
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader ; 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.PrintWriter;
+import java.io.*;
 import java.util.Arrays;
 
 /**
@@ -14,82 +9,80 @@ import java.util.Arrays;
 */
 public class Score {
     /** Le score actuel */
-    private int currentScore ; 
-    private int[] highScore ; // Tableau pour stocker les highscores de chaque niveau
-    private static final String HIGHSCORE_FILE = "highscore.txt"; //fichier pour sauvegarder localement le highscore
-    private static final int max_levels = 10 ; // Nombre maximum de niveaux
+    private int currentScore ;
+    /** Tableau pour stocker les highscores de chaque niveau */ 
+    private int[] highScore ;
+    /** Nombre maximum de niveaux */
+    private static final int MAX_LEVELS = 10;
+    /** Chemin du fichier de highscore */
     private String highScoreFilePath;
 
     /**
      * Constructeur de Score.
      * Initialise le score actuel à 0 et charge le meilleur score
+     * @param highScoreFilePath Le chemin du fichier de highscore
      */
     public Score (String highScoreFilePath){
         this.highScoreFilePath = highScoreFilePath;
         this.currentScore = 0 ; 
-        this.highScore = new int[max_levels]; 
-        Arrays.fill(highScore, 0); // Remplir le tableau de high scores avec des valeurs par défaut de 0
-        loadHighScore();// Chargement des highscores depuis le fichier
+        this.highScore = new int[MAX_LEVELS]; 
+        Arrays.fill(highScore, 0);
+        loadHighScore();
     }
 
+    /**
+     * Constructeur de Score.
+     * Initialise le score actuel à 0 et charge le meilleur score
+     */
     public Score() {
-        // Utilisation par défaut pour le fichier highscore.txt
         this("highscore.txt");
     }
 
-
-    // ---------- GETTER ----------
     /**
-     * Retourne le score actuel
-     * @return Le score acuel
+     * Récupère le meilleur score pour un niveau donné
+     * @param level Le niveau
+     * @return Le meilleur score pour ce niveau
      */
-    public int getCurrentScore(){return this.currentScore ;}
-
     public int getHighScore(int level) {
-        if (level < 1 || level > max_levels) {
-            throw new IllegalArgumentException("Niveau invalide"); // Ajouter un contrôle sur le niveau
+        if (level < 1 || level > MAX_LEVELS) {
+            throw new IllegalArgumentException("Niveau invalide");
         }
         return this.highScore[level - 1];
     }
 
-
+    /**
+     * Réinitialise le score actuel (le met à 0)
+     */
+    public void resetScore(){this.currentScore = 0;}
 
     /**
-     * Réinitialise le score actuel
+     * Incrémente le score actuel et met à jour le meilleur score pour un niveau donné
+     * @param points Les points à ajouter
+     * @param level Le niveau actuel
      */
-    public void resetScore(){
-        this.currentScore = 0; 
-    }
-
-    //Incrémentation du currentScore et mis à jour du highScore
     public void incrementScore(int points, int level) {
-        if (level < 1 || level > max_levels) {
+        if (level < 1 || level > MAX_LEVELS) {
             throw new IllegalArgumentException("Niveau invalide");
         }
         this.currentScore += points;
         if (this.currentScore > highScore[level - 1]) {
             highScore[level - 1] = this.currentScore;
-            saveHighScore(); // Sauvegardez immédiatement après la mise à jour
+            saveHighScore();
         }
     }
 
     /**
-     * Sauvegarde le meilleur score dans un fichier
+     * Sauvegarde le meilleur score dans le fichier {@code HIGHSCORE_FILE}
      */
     public void saveHighScore() {
         try {
             File file = new File(highScoreFilePath);
-            // Création des répertoires parents si nécessaire
-            file.getParentFile().mkdirs();
-            // Utilisation de try-with-resources pour fermer automatiquement le writer
             try (PrintWriter writer = new PrintWriter(new FileWriter(file))) {
                 for (int score : highScore) {
-                    // Écriture de chaque score sur une nouvelle ligne
                     writer.println(score);
                 }
             }
         } catch (IOException e) {
-            // Gestion des erreurs d'écriture dans le fichier
             throw new RuntimeException("Erreur lors de la sauvegarde des high scores: " + e.getMessage(), e);
         }
     }
@@ -105,34 +98,34 @@ public class Score {
             Arrays.fill(highScore, 0);
             return;
         }
-        // Utilisation de try-with-resources pour fermer automatiquement le reader
         try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
             String line;
             int i = 0;
-            while ((line = reader.readLine()) != null && i < max_levels) {
+            while ((line = reader.readLine()) != null && i < MAX_LEVELS) {
                 try {
-                    // Conversion de chaque ligne en entier
                     highScore[i] = Integer.parseInt(line.trim());
                 } catch (NumberFormatException e) {
-                    // En cas d'erreur de format, on met 0 comme score par défaut
                     highScore[i] = 0;
                 }
                 i++;
             }
         } catch (IOException e) {
-            // Gestion des erreurs de lecture du fichier
             throw new RuntimeException("Erreur lors du chargement des high scores: " + e.getMessage(), e);
         }
     }
-    
-    
-    
-    
-    
 
-    // Retourne une copie du tableau des high scores
-    public int[] getAllHighScores() {
-        return Arrays.copyOf(highScore, highScore.length); // Renvoie une copie du tableau pour éviter des modifications extérieures
-    }
+    // GETTERS
+
+    /**
+     * Récupère le score actuel
+     * @return {@code currentScore} Le score actuel
+     */
+    public int getCurrentScore(){return this.currentScore;}
+    
+    /**
+     * Récupère tous les meilleurs scores.
+     * @return Copie du tableau des meilleurs scores
+     */
+    public int[] getAllHighScores() {return Arrays.copyOf(highScore, highScore.length);}
     
 }

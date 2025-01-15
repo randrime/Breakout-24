@@ -1,10 +1,8 @@
 package org.openjfx.view;
 
 import org.openjfx.model.Bricks;
-
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
-import javafx.scene.paint.Color;
 
 /**
  * Classe qui gère l'affichage des briques dans le jeu.
@@ -28,8 +26,8 @@ public class BricksView extends LoadImages{
      * @param world Le monde actuel
      */
     public static void loadBricksImages(int world) {
-        brickImages = new Image[3];
-        String[] brickTypes = {"low", "mid", "high"};
+        brickImages = new Image[4];
+        String[] brickTypes = {"low", "mid", "high", "bonus"};
     
         for (int i = 0; i < brickTypes.length; i++) {
             try {
@@ -56,25 +54,15 @@ public class BricksView extends LoadImages{
                 if (bricks[i][j].getExist()) {
                     double brickX = j * (bricks[i][j].getBrickWidth() + 5);
                     double brickY = i * (bricks[i][j].getBrickHeight() + 5);
-                    Color brickColor = bricks[i][j].getColor();
+                    int resistance = bricks[i][j].getResistance();
                     Image brickImage = null;
-
-                    // Déterminer l'image de la brique en fonction du niveau et de la couleur
-                        if (brickColor == Color.WHITE) {
-                            brickImage = brickImages[0];
-                        } else if (brickColor == Color.BLUE) {
-                            brickImage = brickImages[1];
-                        } else if (brickColor == Color.VIOLET) {
-                            brickImage = brickImages[2];
-                        }
+                    
+                    if(bricks[i][j].getBonusBall() || bricks[i][j].getBonusVitesseTaille()) brickImage = brickImages[3];
+                    else brickImage = brickImages[resistance];
 
                     // Afficher l'image de la brique ou la couleur
-                    if (brickImage != null) {
-                        gc.drawImage(brickImage, brickX, brickY, bricks[i][j].getBrickWidth(), bricks[i][j].getBrickHeight());
-                    } else {
-                        gc.setFill(brickColor);
-                        gc.fillRect(brickX, brickY, bricks[i][j].getBrickWidth(), bricks[i][j].getBrickHeight());
-                    }
+                    if (brickImage != null) gc.drawImage(brickImage, brickX, brickY, bricks[i][j].getBrickWidth(), bricks[i][j].getBrickHeight());
+                    else gc.fillRect(brickX, brickY, bricks[i][j].getBrickWidth(), bricks[i][j].getBrickHeight());
                 }
             }
         }
