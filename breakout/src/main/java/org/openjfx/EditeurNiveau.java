@@ -150,4 +150,5 @@ public class EditeurNiveau {
     public void setGrid(int i, int j, int g){
         this.grid[i][j] = g;
     }
+    
 }

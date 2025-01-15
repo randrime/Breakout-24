@@ -1,5 +1,7 @@
 package org.openjfx.view;
 
+import org.openjfx.controller.BackgroundMusic;
+
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
@@ -29,27 +31,33 @@ public class LevelMenuView {
      * @param sceneMenu La scène du menu principal
      * @param startHandler L'interface pour gérer le démarrage du jeu
      */
-    public void showLevelSelection(Stage stage, Scene sceneMenu, StartHandler startHandler) {
+    public void showLevelSelection(BackgroundMusic bgMusic, Stage stage, Scene sceneMenu, StartHandler startHandler) {
         stage.setScene(sceneLevel);
         stage.getScene().getStylesheets().add("org/openjfx/styles.css");
         for (int i = 0; i < levelSelection.getLevelButtons().length; i++) {
             final int level = i + 1;
             levelSelection.getLevelButtons()[i].setOnAction(e -> {
+                bgMusic.playSoundEffect("button");
                 startHandler.startGame(stage, level);
             });
         }
         for (int i=0; i< levelSelection.getSpecificLevelButtons().length; i++){
             final int level = i+11;
             levelSelection.getSpecificLevelButtons()[i].setOnAction(e -> {
+                bgMusic.playSoundEffect("button");
                 startHandler.startGame(stage,level);
             });
         }
         if(levelSelection.getShowEditorLevel()){
             levelSelection.getBtnEditeur().setOnAction(e -> {
+                bgMusic.playSoundEffect("button");
                 startHandler.startGame(stage,20);
             });
         }
-        levelSelection.getBtnRetour().setOnAction(e -> stage.setScene(sceneMenu));
+        levelSelection.getBtnRetour().setOnAction(e -> {
+            bgMusic.playSoundEffect("button");
+            stage.setScene(sceneMenu);
+        });
     }
 
     /**
