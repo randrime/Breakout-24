@@ -60,6 +60,7 @@
 /* Nouveaux styles pour l'écran des scores */
 
 /* Style pour le ScrollPane contenant le tableau des scores */
+/* Style pour le ScrollPane contenant le tableau des scores */
 .score-scroll-pane {
     -fx-background-color: rgba(0, 0, 0, 0.7); /* Fond noir semi-transparent */
     -fx-border-color: #00ff00; /* Bordure verte néon */
@@ -72,8 +73,11 @@
 .score-grid {
     -fx-padding: 20; /* Espacement interne */
     -fx-alignment: center; /* Centrage du contenu */
+    -fx-padding: 20; /* Espacement interne */
+    -fx-alignment: center; /* Centrage du contenu */
 }
 
+/* Style pour les en-têtes du tableau (Niveaux et Scores) */
 /* Style pour les en-têtes du tableau (Niveaux et Scores) */
 .score-header {
     -fx-font-size: 40px; /* Taille de police grande pour les en-têtes */
@@ -116,22 +120,4 @@
     -fx-background-color: rgba(0, 0, 0, 0.5);
 }
 
-/* -------- SLIDERS ---------- */
 
-.slider .thumb {
-    -fx-background-color: rgb(19, 136, 34);;
-    -fx-background-radius: 15px;
-}
-
-.slider .track {
-    -fx-background-color: gray; /* Couleur de la piste */
-    -fx-background-height: 5px; /* Hauteur de la piste */
-}
-
-.slider .thumb:hover {
-    -fx-background-color: rgb(8, 61, 15);
-}
-
-.slider .thumb:focused {
-    -fx-background-color: navy;
-}

@@ -42,6 +42,11 @@ public class Ball {
         resetToBallDefault(); 
     }
 
+    public Ball(Level level){
+        this.level = level;
+        resetToBallDefault(); 
+    }
+
     /**
      * Fais avancer la balle sur l'axe horizontal en fonction de sa vitesse
      * @param ballXPos La position Y actuelle de la balle

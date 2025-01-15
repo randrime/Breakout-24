@@ -2,7 +2,6 @@ package org.openjfx.controller;
 
 import org.openjfx.model.Racket;
 import org.openjfx.view.MenuPause;
-
 import javafx.animation.Timeline;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
@@ -90,7 +89,6 @@ public class Keyboard {
      */
     //fonction pour afficher le menu PAUSE quand on appuie sur ECHAP
     public void configurePauseControl(Scene scene) {
-        scene.getStylesheets().add("org/openjfx/styles.css");
         scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> { //ajout d'un filtre d'event
             if (event.getCode() == KeyCode.ESCAPE) {
                 if(gameStarted){
