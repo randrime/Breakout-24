@@ -29,15 +29,11 @@ test:
 
 deploy:
   stage: deploy
-<<<<<<< HEAD
-  script:
+  script: echo "Define your deployment script!"
     - gradle -p "breakout" javadoc
     - mkdir -p javadoc
     - cp -r breakout/build/docs/javadoc/* javadoc/
   artifacts:
     paths:
       - javadoc
-=======
-  script: echo "Define your deployment script!"
->>>>>>> master
   environment: production
