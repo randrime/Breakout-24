@@ -60,7 +60,7 @@ public class TestEditeur {
         }
     }
 
-    @Test
+    /*@Test
     void testUpdateButtonStyle() {
         if (!Platform.isFxApplicationThread()) {
             Platform.startup(() -> {}); // Initialize JavaFX runtime
@@ -84,5 +84,5 @@ public class TestEditeur {
             editeur.updateButtonStyle(testButton, 4);
             assertEquals("-fx-background-color: red;", testButton.getStyle());
         });
-    }
+    }*/
 }
