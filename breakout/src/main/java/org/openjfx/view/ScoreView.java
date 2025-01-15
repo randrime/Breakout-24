@@ -5,8 +5,6 @@ import org.openjfx.model.Score;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 
 /**
  * Classe responsable de l'affichage du score sur l'écran de jeu

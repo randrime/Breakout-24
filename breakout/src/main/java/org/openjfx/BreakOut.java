@@ -118,7 +118,7 @@ public class BreakOut extends Application {
      * @param stage La scène du jeu
      * @param level Le niveau auquel démarrer le jeu
      */
-    private void startGame(Stage stage, int level){
+    public void startGame(Stage stage, int level){
         gameStarted = false; 
         int levelActuelle;
         if(level>10 && level != 20){ levelActuelle = level-10; }
@@ -244,7 +244,7 @@ public class BreakOut extends Application {
         resetBallPos();
         timeline.stop();
 
-        gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()));
+        gameOver.showGameOver(this.getLevelScore(), /*this::restartLevel2, */() -> mainMenuView.showMainMenu(gameOver.getStage()), this);
         Scene gameOverScene = new Scene(gameOver, width, height);
             
         gameOver.getStage().setScene(gameOverScene);
