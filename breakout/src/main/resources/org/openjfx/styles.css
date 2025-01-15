@@ -32,9 +32,92 @@
     -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.5), 5, 0, 0, 0); /* Ombre portée */
 }
 
+.arcade-button2 {
+    -fx-background-color: #000000; /* Couleur de fond noire */
+    -fx-text-fill: #00ff00; /* Couleur du texte (vert néon) */
+    -fx-font-family: "Impact"; /* Police d'arcade */
+    -fx-font-size: 15px; /* Taille de la police */
+    -fx-padding: 10px 20px; /* Espacement interne */
+    -fx-border-color: #00ff00; /* Couleur de la bordure */
+    -fx-border-width: 2px; /* Épaisseur de la bordure */
+    -fx-border-radius: 5px; /* Coins arrondis */
+    -fx-background-radius: 5px; /* Coins arrondis pour le fond */
+    -fx-effect: dropshadow(gaussian, rgba(0, 255, 0, 0.5), 5, 0, 0, 0); /* Ombre portée */
+}
+
 
 .arcade-button:hover {
     -fx-background-color: #00ff00; /* Changer la couleur de fond au survol */
     -fx-text-fill: #000000; /* Changer la couleur du texte au survol */
 }
+
+.score { /* !!!! affichage du score dans game over */
+    -fx-font-size: 20px;
+    -fx-fill: #00ff00;
+}
+
+
+/* Nouveaux styles pour l'écran des scores */
+
+/* Style pour le ScrollPane contenant le tableau des scores */
+/* Style pour le ScrollPane contenant le tableau des scores */
+.score-scroll-pane {
+    -fx-background-color: rgba(0, 0, 0, 0.7); /* Fond noir semi-transparent */
+    -fx-border-color: #00ff00; /* Bordure verte néon */
+    -fx-border-width: 2px; /* Épaisseur de la bordure */
+    -fx-border-radius: 10px; /* Coins arrondis pour la bordure */
+    -fx-background-radius: 10px; /* Coins arrondis pour le fond */
+}
+
+/* Style pour la grille contenant les scores */
+.score-grid {
+    -fx-padding: 20; /* Espacement interne */
+    -fx-alignment: center; /* Centrage du contenu */
+    -fx-padding: 20; /* Espacement interne */
+    -fx-alignment: center; /* Centrage du contenu */
+}
+
+/* Style pour les en-têtes du tableau (Niveaux et Scores) */
+/* Style pour les en-têtes du tableau (Niveaux et Scores) */
+.score-header {
+    -fx-font-size: 40px; /* Taille de police grande pour les en-têtes */
+    -fx-font-weight: bold; /* Texte en gras */
+    -fx-text-fill: #00ff00; /* Couleur de texte verte néon */
+    -fx-padding: 10 20; /* Espacement interne */
+    -fx-border-color: #00ff00; /* Bordure inférieure verte */
+    -fx-border-width: 0 0 2 0; /* Bordure uniquement en bas */
+}
+
+/* Style commun pour les cellules de score et de niveau */
+.score-cell, .score-cell-level {
+    -fx-font-size: 30px; /* Taille de police pour les scores */
+    -fx-padding: 8 15; /* Espacement interne */
+    -fx-alignment: center; /* Centrage du texte dans les cellules */
+}
+
+/* Style spécifique pour la ligne du meilleur score */
+.score-cell-best {
+    -fx-font-size: 35px; /* Taille de police légèrement plus grande */
+    -fx-font-weight: bold; /* Texte en gras */
+    -fx-text-fill: #ff9d00; /* Couleur orange pour le meilleur score */
+    -fx-padding: 15 20; /* Espacement interne plus important */
+    -fx-border-color: #ff9d00; /* Bordure supérieure orange */
+    -fx-border-width: 2 0 0 0; /* Bordure uniquement en haut */
+}
+
+/* Style pour le bouton de retour */
+.arcade-button {
+    -fx-font-size: 35px; /* Grande taille de police pour le bouton */
+    -fx-padding: 15 30; /* Espacement interne important */
+    -fx-margin: 20 0 0 0; /* Marge supérieure pour séparer du tableau */
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+}
+
 
