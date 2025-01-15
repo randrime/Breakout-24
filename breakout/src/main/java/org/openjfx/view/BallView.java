@@ -16,7 +16,7 @@ public class BallView extends LoadImages{
      * @param world Le monde actuel du jeu
      */
     public BallView(String ball, int world) {
-        super("/org/openjfx/images/world_" + world + "/ball_world_" + ball + ".png");
+        super("/org/openjfx/images/world_" + world + "/ball.png");
     }
 
     /**
@@ -27,12 +27,8 @@ public class BallView extends LoadImages{
      * @param l Le niveau actuel
      */
     public void drawBall(GraphicsContext gc, double ballXPos, double ballYPos, Level l) {
-            Image ballImage = getImage();
-            if (ballImage != null) {
-                gc.drawImage(ballImage, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
-            } else {
-                gc.setFill(l.getBall().getBallColor());
-                gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
-            }
+        Image ballImage = getImage();
+        if (ballImage != null) gc.drawImage(ballImage, ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
+        else gc.fillOval(ballXPos, ballYPos, l.getBall().getBallSize(), l.getBall().getBallSize());
     }
 }
