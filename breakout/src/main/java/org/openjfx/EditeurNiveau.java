@@ -89,7 +89,7 @@ public class EditeurNiveau {
         );
         Background bgMenu = new Background(bgImage);
         editorBox.setBackground(bgMenu);
-        Scene editorScene = new Scene(editorBox, 1024, 968);
+        Scene editorScene = new Scene(editorBox, 1200, 968);
         editorScene.getStylesheets().add(getClass().getResource("styles.css").toExternalForm()); // lier la styles sheet pour les boutons
         stage.setScene(editorScene);
     }
