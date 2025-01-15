@@ -1,12 +1,9 @@
-package org.openjfx;
-
-import java.io.File;
+package org.openjfx.model;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundImage;
@@ -21,8 +18,7 @@ public class MenuLevel {
     private Button[] specificLevelButtons;
     private Button btnRetour;
     private Button btnEditorLevel;
-    static boolean showLevelEditorBtn=false;
-    private Image backgroundImage;
+    public static boolean showLevelEditorBtn=false;
 
     public MenuLevel() {
         this.levelBox = new VBox(20);
@@ -68,26 +64,20 @@ public class MenuLevel {
         this.btnRetour = new Button("Retour au menu");
         btnRetour.getStyleClass().add("arcade-button");
 
-        //Bouton pour le level editer par le joueur si il a deja fait une premiere fois sinon le bouton ne sera pas ajouter
-        if(showLevelEditorBtn){
-            this.btnEditorLevel = new Button("Personelle");
-            btnEditorLevel.getStyleClass().add("arcade-button");
+        // Initialiser le bouton, même si on ne l’ajoute pas immédiatement
+        this.btnEditorLevel = new Button("Personelle");
+        btnEditorLevel.getStyleClass().add("arcade-button");
 
-            //Ajouter les éléments à la boîte principale 
+        // Ajouter le bouton seulement si showLevelEditorBtn est vrai
+        if (showLevelEditorBtn) {
             this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnEditorLevel, btnRetour);
-        }
-        else{
-            //Ajouter les éléments à la boîte principale 
+        } else {
             this.levelBox.getChildren().addAll(titleLabel, gridPane, titleLabel2, gridPane2, btnRetour);
         }
 
 
         // Ajouter un background à la VBox
-        try {
-            backgroundImage = new Image(getClass().getResource("/org/openjfx/images/Menu_briques.png").toExternalForm());
-        } catch (Exception e) {
-            backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
-        }
+        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
         BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
                 new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
         Background bgMenu = new Background(bgImage);

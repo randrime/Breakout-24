@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
@@ -30,7 +30,11 @@ public class BackgroundMusic {
     public void setMediaPlayer(MediaPlayer mediaPlayer){this.mediaPlayer = mediaPlayer;}
  
 
-    // Setters pour les volumes
+    /**
+     * Changer le volume de la musique (du MediaPlayer)
+     * 
+     * @param volume le nouveau volume que l'on souhaite mettre
+     */
     public void setBackgroundMusicVolume(double volume) {
         // Met le son à son volume initial si volume n'est pas dans l'interval [0, 1]
         if (!(volume > 1) && !(volume < 0)) {
@@ -40,6 +44,11 @@ public class BackgroundMusic {
         }
     }
 
+    /**
+     * Changer le volume des bruitages (AudioClip)
+     * 
+     * @param volume le nouveau volume que l'on souhaite mettre
+     */
     public void setSoundEffectVolume(double volume) {
         if (!(volume > 1) && !(volume < 0)) {
             this.soundEffectVolume = volume;
@@ -47,7 +56,12 @@ public class BackgroundMusic {
     }
 
 
-    // Jouer la musique de fond en fonction du niveau
+    /**
+     * Jouer la musique de fond en fonction du niveau (1/2/3 -> monde 1, 4/5/6 -> monde 2,
+     * 7/8/9 -> monde 3)
+     * 
+     * @param level Le niveau actuel du jeu
+    */
     public void playBackgroundMusic(Level level) {
         int world = level.worldLevel();
         try {
@@ -83,6 +97,11 @@ public class BackgroundMusic {
     }
 
 
+    /**
+     * Joue un bruitage
+     * 
+     * @param effect Le nom du bruitage que l'on veut jouer
+     */
     public void playSoundEffect(String effect) {
             try {
                 AudioClip sound = new AudioClip(getClass().getResource("/org/openjfx/music/sound_effects/" + effect + ".mp3").toExternalForm());

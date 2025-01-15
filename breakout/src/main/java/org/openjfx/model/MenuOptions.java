@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

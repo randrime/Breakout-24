@@ -1,4 +1,4 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -8,8 +8,10 @@ import javafx.scene.layout.VBox;
 
 public class MenuPause extends VBox{
     private BooleanProperty isPaused = new SimpleBooleanProperty(false);
+    private final BackgroundMusic bgMusic;
 
-    public MenuPause(Runnable resumeAction, Runnable restartAction, Runnable mainMenuAction, Runnable optionsAction){
+    public MenuPause(BackgroundMusic bgMusic, Runnable resumeAction, Runnable restartAction, Runnable mainMenuAction, Runnable optionMenuAction){
+        this.bgMusic = bgMusic;
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7); -fx-padding: 20;");
         
         VBox pauseBox = new VBox();
@@ -19,6 +21,7 @@ public class MenuPause extends VBox{
         //bouton pour reprendre le jeu
        Button resumeBtn = new Button("Resume");
        resumeBtn.setOnAction(event->{
+        bgMusic.playSoundEffect("button");
         isPaused.set(false);
         resumeAction.run();
        });
@@ -26,21 +29,22 @@ public class MenuPause extends VBox{
        //bouton pour relancer la partie
        Button restartBtn = new Button("Restart");
        restartBtn.setOnAction(event->{
+        bgMusic.playSoundEffect("button");
         isPaused.set(false);
         restartAction.run();
        });
 
        Button mainMenuBtn = new Button("Main Menu");
        mainMenuBtn.setOnAction(event->{
+        bgMusic.playSoundEffect("button");
         isPaused.set(false);
         mainMenuAction.run();
        });
 
-       // Bouton pour aller dans les options
        Button optionsBtn = new Button("Options");
-       optionsBtn.setOnAction(event->{
+       optionsBtn.setOnAction(event -> {
         isPaused.set(false);
-        optionsAction.run();
+        optionMenuAction.run();
        });
 
        //ajouter les boutons au menu
@@ -48,15 +52,15 @@ public class MenuPause extends VBox{
        this.getChildren().add(pauseBox);
        this.setVisible(false); //menu caché par défaut
 
-
        resumeBtn.getStyleClass().add("arcade-button");
        restartBtn.getStyleClass().add("arcade-button");
        mainMenuBtn.getStyleClass().add("arcade-button");
        optionsBtn.getStyleClass().add("arcade-button");
-
     }
 
-    public MenuPause(Runnable resumeAction){
+    public MenuPause(BackgroundMusic bgMusic, Runnable resumeAction){
+        this.bgMusic = bgMusic;
+        
         this.setStyle("-fx-background-color: rgba(0, 0, 0, 0.7); -fx-padding: 20;");
         VBox pauseBox = new VBox();
         pauseBox.setAlignment(Pos.CENTER);
@@ -65,6 +69,7 @@ public class MenuPause extends VBox{
         //bouton pour reprendre le jeu
        Button resumeBtn = new Button("Resume");
        resumeBtn.setOnAction(event->{
+        bgMusic.playSoundEffect("button");
         isPaused.set(false);
         resumeAction.run();
        });

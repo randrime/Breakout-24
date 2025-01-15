@@ -1,27 +1,37 @@
-package org.openjfx;
+package org.openjfx.model;
 
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
-
+/**
+* Classe qui représente la raquette
+*/
 public class Raquette {
-    
+    /** Largeur de la raquette */
     private int racketWidth ;
+    /** Hauteur de la raquette */
     private int racketHeight ;
+    /** Couleur de la raquette */
     private Color racketColor ;
     private double racketSpeed;
     private double racketSpeedMin;
     private double racketSpeedMax;
 
     
+    /** Indique si la raquette est en dash */
     private boolean dashInUse ;
+    /** Indique si le dash racharge */
     private boolean dashCooldown ;
     private boolean dashCooldownaux ;
+    /** Indique le nombre de dash disponibles */
     private int racketDash ;
     
-
+    /** 
+     * Constructeur de Raquette.
+     * Initialise les propriétés de la raquettes
+    */
     public Raquette(){
         this.racketWidth = 50;
         this.racketHeight = 20;
@@ -55,6 +65,11 @@ public class Raquette {
     public void setRacketDash(int i){this.racketDash=i;}
 
     // ---------- MOUVEMENT GAUCHE/DROITE ----------
+    /**
+     * Déplace la raquette vers la gauche
+     * @param racketXPos Position X actuelle de la raquette
+     * @return La nouvelle position X de la raquette
+     */
     public double moveLeft(double racketXPos){
         // Limite à gauche
         if (racketXPos-this.racketWidth/2 < 1) {
@@ -62,7 +77,14 @@ public class Raquette {
         }
         // Déplacement fluide vers la gauche
         return racketXPos - this.racketSpeed ;
-    }              
+    }
+    
+    /**
+     * Déplace la raquette vers la droite
+     * @param racketXPos Position X actuelle de la raquette
+     * @param width Largeur de la zone de jeu
+     * @return La nouvelle position X de la raquette
+     */
     public double moveRight(double racketXPos, int width){
         // Limite à droite
         if (racketXPos+this.racketWidth/2 > width - 1) {
@@ -80,6 +102,9 @@ public class Raquette {
     } 
 
     // ---------- DASH ----------
+    /**
+     * Active le dash de la raquette s'il est disponible
+     */
     public void dash(){
         if (racketDash>0) {
             if(!dashInUse && !dashCooldown) {
@@ -101,6 +126,10 @@ public class Raquette {
     }
 
     // ---------- COOLDOWN ----------
+    /**
+     * Gère le cooldown du dash.
+     * Change la couleur de la raquette pendant le cooldown
+     */
     public void cooldown(){
         if (dashCooldown&&dashCooldownaux) {
             dashCooldownaux = false ;
@@ -115,6 +144,9 @@ public class Raquette {
     }
 
     // ---------- RESET DU DASH ET DU COOLDOWN ----------
+    /**
+     * Réinitialise les propriétés du dash et du cooldown
+     */
     public void resetDashAndCD(){
         this.dashInUse = false;
         this.dashCooldown = false;
@@ -124,6 +156,9 @@ public class Raquette {
     }
 
     // ---------- RESET DE LA COULEUR ET DE LA VITESSE DE LA RAQUETTE ----------
+    /**
+     * Réinitialise la couleur et la vitessse de la raquette
+     */
     public void resetColorAndSpeed(){
         this.racketColor = Color.BLUE;
         this.racketSpeed = 3;
