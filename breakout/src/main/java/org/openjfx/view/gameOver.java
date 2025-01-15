@@ -1,5 +1,6 @@
 package org.openjfx.view;
 
+import org.openjfx.BreakOut;
 import org.openjfx.controller.BackgroundMusic;
 
 import javafx.geometry.Insets;
@@ -26,6 +27,8 @@ public class gameOver extends VBox{
     private VBox GOBox;
     /** Bouton de retour au menu */
     private Button menuButton;
+    /** Bouton de restart */
+    private Button restartButton ;
 
     /**
      * Constructeur de la classe
@@ -40,7 +43,8 @@ public class gameOver extends VBox{
      * @param score Score du joueur
      * @param Menu Runnable pour retourner au menu
      */
-    public void showGameOver(BackgroundMusic bgMusic, int score, /*Runnable restart,*/ Runnable Menu){
+    public void showGameOver(BackgroundMusic bgMusic, int score, /*Runnable restart,*/ Runnable Menu, BreakOut bk){
+        getChildren().clear();
         GOBox = new VBox(20);
         GOBox.setAlignment(Pos.CENTER);
         GOBox.getChildren().clear();
@@ -48,14 +52,14 @@ public class gameOver extends VBox{
         titleLabel.setStyle("-fx-font-size: 36; -fx-font-weight: bold;");
         Text scoreText = new Text("Score: " + score);
         scoreText.setFont(Font.font("Arial", 20));
-        //restartButton = new Button("Restart");
-        //restartButton.setOnAction(event -> restart.run());
+        restartButton = new Button("Restart");
+        restartButton.setOnAction(event -> bk.startGame(stage, bk.getLevel().getCurrentLevel()));
         menuButton = new Button("Retour au menu");
         menuButton.setOnAction(event -> {
             bgMusic.playSoundEffect("button");
             Menu.run();
         });
-        getChildren().addAll(titleLabel,scoreText,/*restartButton,*/menuButton);
+        getChildren().addAll(titleLabel,scoreText,restartButton,menuButton);
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
         BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, new BackgroundSize(100, 100, true, true, false, true));
         Background bgMenu = new Background(bgImage);
@@ -63,7 +67,7 @@ public class gameOver extends VBox{
         titleLabel.setStyle("-fx-font-size: 100;");
         titleLabel.getStyleClass().add("titre-menu");
         VBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0));
-        //restartButton.getStyleClass().add("arcade-button");
+        restartButton.getStyleClass().add("arcade-button");
         menuButton.getStyleClass().add("arcade-button");
         scoreText.getStyleClass().add("score");
         Scene scene = new Scene(GOBox, 1024, 768);
