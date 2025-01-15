@@ -29,7 +29,8 @@ public class MainMenuView {
     * Affiche le menu Options pour le réglage des sons du jeu
     *
     * @param stage 
-    * @param sceneMenu pour le retour au menu principal
+    * @param options pour afficher le menu options
+    * @param scene pour le retour au menu principal ou au jeu
     * @param sceneOptions pour afficher le menu options
     */
     public void showOptions(Stage stage, MenuOptions options, Scene sceneOptions, Scene scene) {
