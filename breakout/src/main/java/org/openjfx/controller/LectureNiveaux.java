@@ -1,33 +1,39 @@
 package org.openjfx.controller;
-import java.io.BufferedReader;
-import java.io.FileNotFoundException;
-import java.io.FileReader;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
+import java.io.*;
+import java.util.*;
+
+/**
+ * Classe qui permet de lire les niveaux depuis un fichier
+ */
 public class LectureNiveaux {
     
-    //retourne un tableau de tableau qui contient les valeurs relier au briques
+    /**
+     * Constructeur de la classe LectureNiveaux (vide)
+     */
+    public LectureNiveaux() {}
+
+    /**
+     * Fonction qui lit les niveaux depuis un fichier
+     * @param nomFichier Le nom du fichier
+     * @return {code niveaux} La liste des niveaux
+     * @throws IOException Si une erreur survient lors de la lecture du fichier
+     */
     public static List<List<Integer>> lireFichier(String nomFichier) throws IOException {
         List<List<Integer>> niveaux = new ArrayList<>();
-        int maxLignes = 5;  // Limite des lignes
-        int maxColonnes = 12; // Limite des colonnes
+        int maxLignes = 5;
+        int maxColonnes = 12;
     
         try (BufferedReader br = new BufferedReader(new FileReader(nomFichier))) {
-            String ligneBrique; // stocker une ligne de valeur
-            int ligneCount = 0; // pour limiter a la ligne 5 et ne plus continuer sur les lignes vides pour ne pas avoir des erreurs
+            String ligneBrique;
+            int ligneCount = 0;
     
             while ((ligneBrique = br.readLine()) != null && ligneCount < maxLignes) {
-                // Troncature à maxColonnes si nécessaire
                 ligneBrique = ligneBrique.length() > maxColonnes ? ligneBrique.substring(0, maxColonnes) : ligneBrique;
-    
-                // Conversion de la ligne en une liste d'entiers
                 List<Integer> ligne = new ArrayList<>();
                 for (char c : ligneBrique.toCharArray()) {
                     ligne.add(Character.getNumericValue(c));
                 }
-    
                 niveaux.add(ligne);
                 ligneCount++;
             }
@@ -38,7 +44,16 @@ public class LectureNiveaux {
             System.err.println("Erreur lors de la lecture du fichier");
             throw e;
         }
-    
         return niveaux;
+    }
+
+    /**
+     * Fonction qui vérifie si le fichier de niveaux existe
+     * @return {@code true} si le fichier existe, {@code false} sinon
+     */
+    public static boolean fileCheck(){
+        String file = "src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt";
+        File filecheck = new File(file);
+        return filecheck.exists();
     }
 }

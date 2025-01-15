@@ -1,4 +1,6 @@
-package org.openjfx.model;
+package org.openjfx.view;
+
+import org.openjfx.controller.BackgroundMusic;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;

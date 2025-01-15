@@ -1,4 +1,6 @@
-package org.openjfx.model;
+package org.openjfx.view;
+
+import org.openjfx.controller.BackgroundMusic;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -14,70 +16,76 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+/**
+ * Classe responsable de l'affichage de l'écran de fin de partie
+ */
 public class gameOver extends VBox{
+    /** Scène de jeu */
     private Stage stage;
+    /** Canvas de dessin */
     private VBox GOBox;
-    //private Button restartButton;
+    /** Bouton de retour au menu */
     private Button menuButton;
 
+    /**
+     * Constructeur de la classe
+     */
     public gameOver(){
         setAlignment(Pos.CENTER);
         setSpacing(20);
     }
 
-    public void showGameOver(int score, /*Runnable restart,*/ Runnable Menu){
+    /**
+     * Affiche l'écran de fin de partie
+     * @param score Score du joueur
+     * @param Menu Runnable pour retourner au menu
+     */
+    public void showGameOver(BackgroundMusic bgMusic, int score, /*Runnable restart,*/ Runnable Menu){
         GOBox = new VBox(20);
         GOBox.setAlignment(Pos.CENTER);
         GOBox.getChildren().clear();
-
         Label titleLabel = new Label("Game Over");
         titleLabel.setStyle("-fx-font-size: 36; -fx-font-weight: bold;");
-
         Text scoreText = new Text("Score: " + score);
         scoreText.setFont(Font.font("Arial", 20));
-
         //restartButton = new Button("Restart");
         //restartButton.setOnAction(event -> restart.run());
-
-
-        menuButton = new Button("Main Page");
-        menuButton.setOnAction(event -> Menu.run());
-        
+        menuButton = new Button("Retour au menu");
+        menuButton.setOnAction(event -> {
+            bgMusic.playSoundEffect("button");
+            Menu.run();
+        });
         getChildren().addAll(titleLabel,scoreText,/*restartButton,*/menuButton);
-
-         // Ajouter un background à la VBox
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
-        // Pas encore réussi à mettre une image en local -> à voir
-        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
-                new BackgroundSize(100, 100, true, true, false, true)); // Le dernier paramètre active le cover de la VBox
+        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, new BackgroundSize(100, 100, true, true, false, true));
         Background bgMenu = new Background(bgImage);
         this.setBackground(bgMenu);
-
-        // Modifications du label
         titleLabel.setStyle("-fx-font-size: 100;");
         titleLabel.getStyleClass().add("titre-menu");
-        GOBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0)); // Réhausse le titre
-
-        // Modifications des boutons
+        VBox.setMargin(titleLabel, new Insets(-200, 0, 0, 0));
         //restartButton.getStyleClass().add("arcade-button");
         menuButton.getStyleClass().add("arcade-button");
-
-        // Modification du scores:
         scoreText.getStyleClass().add("score");
-
-
         Scene scene = new Scene(GOBox, 1024, 768);
         stage.setScene(scene);
         stage.setTitle("Game Over");
-
     } 
 
-    public void setStage(Stage stage){
-        this.stage = stage;
-    }
+    // GETTERS
 
-    public Stage getStage(){
-        return this.stage;
-    }
+    /**
+     * Getter pour la scène de jeu
+     * @return {@code stage} La scène de jeu
+     */
+    public Stage getStage(){return this.stage;}
+
+    // SETTERS
+
+    /**
+     * Setter pour la scène de jeu
+     * @param stage La scène de jeu
+     */
+    public void setStage(Stage stage){this.stage = stage;}
+
 
 }

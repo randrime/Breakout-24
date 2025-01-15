@@ -1,7 +1,6 @@
 package org.openjfx.view;
 
-import org.openjfx.model.BackgroundMusic;
-import org.openjfx.model.MenuOptions;
+import org.openjfx.controller.BackgroundMusic;
 
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -14,8 +13,6 @@ public class MainMenuView {
     private final BackgroundMusic bgMusic;
     /** La scène du menu principal */
     private final Scene sceneMainMenu;
-    /** Indique si le jeu a commencé ou non */
-    private boolean gameStarted;
     
     /**
      * Constructeur de MainMenuView
@@ -26,10 +23,9 @@ public class MainMenuView {
     public MainMenuView(BackgroundMusic bgMusic, Scene sceneMainMenu) {
         this.bgMusic = bgMusic;
         this.sceneMainMenu = sceneMainMenu;
-        this.gameStarted = false;
     }
 
-   /**
+    /**
     * Affiche le menu Options pour le réglage des sons du jeu
     *
     * @param stage 
@@ -57,7 +53,6 @@ public class MainMenuView {
         bgMusic.stopMusic();
         bgMusic.playMenuMusic();
         stage.setScene(sceneMainMenu);
-        gameStarted = false;
     }
 
     public Scene getScene() {return sceneMainMenu;}
