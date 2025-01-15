@@ -7,7 +7,7 @@ public class JavaFXInitializer {
 
     public static void init() {
         if (!initialized) {
-            Platform.startup(() -> {}); // Initialise JavaFX
+            Platform.startup(() -> {}); // Start JavaFX runtime
             initialized = true;
         }
     }

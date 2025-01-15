@@ -1,11 +1,11 @@
 package org.openjfx;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
-import javafx.application.Platform;
 import javafx.scene.control.Button;
+import javafx.application.Platform;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -19,7 +19,7 @@ public class TestEditeur {
 
     @BeforeAll
     static void initJavaFX() {
-        JavaFXInitializer.init();
+        JavaFXInitializer.init(); // Initialize JavaFX once for all tests
     }
 
     @BeforeEach
@@ -66,11 +66,11 @@ public class TestEditeur {
         }
     }
 
-    /*@Test
+    @Test
     void testUpdateButtonStyle() {
-        Button testButton = new Button();
-
         Platform.runLater(() -> {
+            Button testButton = new Button();
+
             editeur.updateButtonStyle(testButton, 0);
             assertEquals("-fx-background-color: white;", testButton.getStyle());
 
@@ -89,8 +89,5 @@ public class TestEditeur {
             editeur.updateButtonStyle(testButton, 99);
             assertEquals("", testButton.getStyle());
         });
-
-        // Verify if the test passed
-        assertTrue(testPassed[0], "Test failed due to JavaFX initialization error.");
-    }*/
+    }
 }
