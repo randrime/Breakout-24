@@ -33,7 +33,7 @@ public class TestEditeur {
 
         for (int i = 0; i < simulatedGrid.length; i++) {
             for (int j = 0; j < simulatedGrid[i].length; j++) {
-                editeur.grid[i][j] = simulatedGrid[i][j];
+                editeur.setGrid(i, j, simulatedGrid[i][j]);
             }
         }
 
