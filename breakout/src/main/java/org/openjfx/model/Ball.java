@@ -69,6 +69,15 @@ public class Ball {
         this.ballXSpeed=-ballXSpeed;
     }
 
+    // pour les tests
+    public void collisionXtest(){
+        this.ballXSpeed=-ballXSpeed;
+    }
+
+    public void collisionYtest(){
+        this.ballYSpeed=-ballYSpeed;
+    }
+
     /**
      * Fais avancer la balle sur l'axe vertical en fonction de sa vitesse
      * @param ballYPos La position Y actuelle de la balle
