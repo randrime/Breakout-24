@@ -9,7 +9,6 @@ import javafx.application.Application;
 import javafx.scene.*;
 import javafx.scene.canvas.*;
 import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -23,7 +22,7 @@ import javafx.util.Duration;
 public class BreakOut extends Application {
 
     /** Largeur de la fenetre de jeu */
-    private static final int width = 1178;
+    private static final int width = 1200;
     /** Hauteur de la fenetre de jeu */
 	private static final int height = 968;
     /** Largeur du canvas de jeu */
@@ -132,13 +131,11 @@ public class BreakOut extends Application {
         this.level.setTab(level);
         this.level.getBall().resetToBallDefault();
         StackPane gameContent = new StackPane();
-        // HBox mainLayout = new HBox() ;
-        // mainLayout.setPrefSize(width, height);
         Canvas canvas = new Canvas(gameWidth, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
         infoColonne.setPrefSize(width*0.15, height);
         // infoColonne.getStylesheets().addAll("org/openjfx/style.css") ;
-        infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 10;");
+        infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 15;");
 
         // mainLayout.getChildren().addAll(infoColonne, canvas);
 
@@ -203,7 +200,7 @@ public class BreakOut extends Application {
             ScoreView.drawScore(gc, this.level.getScore(), this.level.getCurrentLevel(), infoColonne);
             Label leveLabel = new Label("Niveau : "+level.getCurrentLevel()) ;
             Label dashLabel = new Label("Dash : "+level.getRaquette().getRacketDash()) ;
-            Label stockball = new Label("Stock Ball :"  + this.level.getStockBall()) ;
+            Label stockball = new Label("Stock Ball : "  + this.level.getStockBall()) ;
             infoColonne.getChildren().addAll(leveLabel, dashLabel, stockball) ;
             if(isGameOver()){
                 GameOver();
