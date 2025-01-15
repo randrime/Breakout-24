@@ -139,4 +139,8 @@ public class EditeurNiveau {
             e.printStackTrace();
         }
     }
+
+    public void setGrid(int i, int j, int g){
+        this.grid[i][j] = g;
+    }
 }
