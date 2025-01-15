@@ -15,14 +15,13 @@ public class BackgroundView extends LoadImages{
 
     /**
      * Constructeur de BackgroundView.
-     * 
      * @param bg Le numéro de l'image de fond à charger
      * @param world Le monde actuel du jeu
      * @param width La largeur de l'écran de jeu
      * @param height La hauteur de l'écran de jeu
      */
     public BackgroundView(String bg, int world, int width, int height) {
-        super("/org/openjfx/images/world_" + world + "/background_world_" + bg + ".png");
+        super("/org/openjfx/images/world_" + world + "/background.png");
         this.width = width;
         this.height = height;
     }
@@ -31,7 +30,6 @@ public class BackgroundView extends LoadImages{
      * Dessine le fond sur le contexte graphique donné.
      * Si une image de fond est chargée, elle est dessinée.
      * Sinon, un fond noir est dessiné.
-     *
      * @param gc Le contexte graphique sur lequel dessiner le fond
      */
     public void drawBackground(GraphicsContext gc) {
