@@ -15,6 +15,7 @@ import javafx.stage.Stage;
  * Classe qui gère l'éditeur de niveaux
  */
 public class EditeurNiveau {
+
     /** Nombre de lignes pour les boutons */
     private int rows = 5;
     /** Nombre de colonnes pour les boutons */
@@ -70,7 +71,9 @@ public class EditeurNiveau {
         Button saveButton = new Button("Sauvegarder et Jouer");
         saveButton.getStyleClass().add("arcade-button2");
         saveButton.setOnAction(e -> {
-            saveLevelFichier();
+
+            //sauvegarder la partie dans un fichier texte pour pouvoir retanter sa chance une deuxieme fois 
+            saveLevelFichier("src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt");
             breakout.playEditorLevel(stage);
         });
         Button backButton = new Button("Retour au menu");
@@ -122,8 +125,8 @@ public class EditeurNiveau {
     /**
      * Sauvegarder le niveau dans un fichier
      */
-    public void saveLevelFichier() {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("src/main/resources/org/openjfx/fichierNiveaux/niveaux20.txt"))) { // pour effacer tout le contenu ancien du fichier ou cree un nouveaux si il n'existe pas encore
+    public void saveLevelFichier(String file) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) { // pour effacer tout le contenu ancien du fichier ou cree un nouveaux si il n'existe pas 
             for (int[] row : grid) {
                 for (int cell : row) {
                     //lire le contenu du grid de l'editeur niveaux actuelle et ajouter casse par case la valeur dans le fichier pour le relire et cree la partie
@@ -135,5 +138,9 @@ public class EditeurNiveau {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void setGrid(int i, int j, int g){
+        this.grid[i][j] = g;
     }
 }
