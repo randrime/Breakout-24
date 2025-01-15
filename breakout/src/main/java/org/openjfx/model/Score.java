@@ -20,6 +20,7 @@ public class Score {
     /**
      * Constructeur de Score.
      * Initialise le score actuel à 0 et charge le meilleur score
+     * @param highScoreFilePath Le chemin du fichier de highscore
      */
     public Score (String highScoreFilePath){
         this.highScoreFilePath = highScoreFilePath;
