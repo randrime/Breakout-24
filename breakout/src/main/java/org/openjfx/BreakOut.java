@@ -8,7 +8,10 @@ import javafx.animation.*;
 import javafx.application.Application;
 import javafx.scene.*;
 import javafx.scene.canvas.*;
+import javafx.scene.control.Label;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.*;
 import javafx.stage.Stage;
@@ -23,12 +26,14 @@ public class BreakOut extends Application {
     private static final int width = 1024;
     /** Hauteur de la fenetre de jeu */
 	private static final int height = 968;
+    /** Largeur du canvas de jeu */
+    private static final int gameWidth = (width*85)/100 ;
     /** Position de la raquette en X */
     private static double racketXPos = width / 2.;
     /** Position de la raquette en Y */
 	private double racketYPos = height - 40 ;
     /** Position de la balle en X */
-    private static double ballXPos = width / 2 ;
+    private static double ballXPos = gameWidth / 2 ;
     /** Position de la balle en Y */
     private static double ballYPos = height / 2 ;
     /** Indique si le jeu a commencé */
@@ -57,6 +62,8 @@ public class BreakOut extends Application {
     private BackgroundView bgView;
     /** Canvas principal */
     private MainMenuView mainMenuView;
+    /** VBox d'informations */
+    private VBox infoColonne = new VBox(10);
     /** Clavier */
     private Keyboard keyboard;
     /** Menu de selection de niveau */
@@ -125,8 +132,17 @@ public class BreakOut extends Application {
         this.level.setTab(level);
         this.level.getBall().resetToBallDefault();
         StackPane gameContent = new StackPane();
-        Canvas canvas = new Canvas(width, height);
+        HBox mainLayout = new HBox() ;
+        mainLayout.setPrefSize(width, height);
+        Canvas canvas = new Canvas(gameWidth, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+        infoColonne.setPrefSize(width*0.15, height);
+        // infoColonne.getStylesheets().addAll("org/openjfx/style.css") ;
+        infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 10;");
+
+        mainLayout.getChildren().addAll(infoColonne, canvas);
+
+
         timeline = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         timeline.setCycleCount(Timeline.INDEFINITE);
         canvas.setOnMouseClicked(e -> {
@@ -138,7 +154,7 @@ public class BreakOut extends Application {
         });
 
         gameContent.getChildren().clear();
-        gameContent.getChildren().addAll(canvas,menuPause);
+        gameContent.getChildren().addAll(mainLayout,menuPause);
 
         sceneJeu = new Scene(gameContent, width, height);
         stage.setScene(sceneJeu);
@@ -175,17 +191,20 @@ public class BreakOut extends Application {
 
 		if(gameStarted) {
             bgView.drawBackground(gc);
-            RacketView.drawRacket(gc, this.level.getRaquette(), racketXPos, width);
+            RacketView.drawRacket(gc, this.level.getRaquette(), racketXPos, gameWidth);
             keyboard.dash();
             ballView.drawBall(gc, ballXPos, ballYPos, this.level);
-            racketXPos = keyboard.racketMovement(racketXPos, width); 
-            ballXPos = this.level.getBall().ballMovementX(ballXPos,width) ;
+            racketXPos = keyboard.racketMovement(racketXPos, gameWidth); 
+            ballXPos = this.level.getBall().ballMovementX(ballXPos, gameWidth) ;
             ballYPos = this.level.getBall().ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
             BricksView.drawBricks(gc, this.level.getBricks(), this.level.getBricksRows(), this.level.getBricksCols(), this.level.getCurrentLevel());
             this.level.updateBrick(ballXPos, ballYPos);
-            ScoreView.drawScore(gc, this.level.getScore(), this.level.getCurrentLevel(), width, height);
-            gc.setFill(Color.WHITE);
-            gc.fillText("Stock Ball: " + this.level.getStockBall(), width/2, height/2+60);
+            infoColonne.getChildren().clear();
+            ScoreView.drawScore(gc, this.level.getScore(), this.level.getCurrentLevel(), infoColonne);
+            Label leveLabel = new Label("Niveau : "+level.getCurrentLevel()) ;
+            Label dashLabel = new Label("Dash : "+level.getRaquette().getRacketDash()) ;
+            Label stockball = new Label("Stock Ball :"  + this.level.getStockBall()) ;
+            infoColonne.getChildren().addAll(leveLabel, dashLabel, stockball) ;
             if(isGameOver()){
                 GameOver();
                 this.level.setCurrentLevel(this.level.getCurrentLevel());
@@ -195,8 +214,8 @@ public class BreakOut extends Application {
         else {
             gc.setStroke(Color.YELLOW);
             gc.setTextAlign(TextAlignment.CENTER);
-            gc.strokeText("Cliquer pour démarrer", width / 2, height / 2);
-            ballXPos = width / 2;
+            gc.strokeText("Cliquer pour démarrer", gameWidth / 2, height / 2);
+            ballXPos = gameWidth / 2;
             ballYPos = height / 2;
         }
     }
@@ -241,14 +260,14 @@ public class BreakOut extends Application {
      * Fonction qui reset la position de la balle
      */
     public static void resetBallPos(){
-        ballXPos = width / 2;
+        ballXPos = gameWidth / 2;
         ballYPos = height / 2;
     }
 
     /**
      * Fonction qui reset la position de la raquette
      */
-    public static void resetRacketPos(){racketXPos = width / 2;}
+    public static void resetRacketPos(){racketXPos = gameWidth / 2;}
 
     /**
      * Fonction qui démarre le jeu à partir de l'éditeur de niveaux

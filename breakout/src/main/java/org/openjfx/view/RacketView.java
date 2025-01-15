@@ -59,7 +59,6 @@ public class RacketView extends LoadImages{
         if (racketImage != null) gc.drawImage(racketImage, racketXPos - racket.getRacketWidth() / 2, racketYPos, racket.getRacketWidth(), racket.getRacketHeight());
         else gc.fillRect(racketXPos - racket.getRacketWidth() / 2, racketYPos, racket.getRacketWidth(), racket.getRacketHeight());
         gc.setFill(Color.WHITE);
-        gc.fillText("Dash : " + racket.getRacketDash(), width / 2, gc.getCanvas().getHeight() - 360);
     }
 
     /**
