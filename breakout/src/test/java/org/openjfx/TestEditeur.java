@@ -1,7 +1,6 @@
 package org.openjfx;
 
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 
 import javafx.scene.control.Button;
@@ -16,11 +15,6 @@ import java.io.IOException;
 
 public class TestEditeur {
     private EditeurNiveau editeur;
-
-    @BeforeAll
-    static void initJavaFX() {
-        JavaFXInitializer.init(); // Initialize JavaFX once for all tests
-    }
 
     @BeforeEach
     void setUp() {
@@ -68,6 +62,10 @@ public class TestEditeur {
 
     @Test
     void testUpdateButtonStyle() {
+        if (!Platform.isFxApplicationThread()) {
+            Platform.startup(() -> {}); // Initialize JavaFX runtime
+        }
+
         Platform.runLater(() -> {
             Button testButton = new Button();
 
