@@ -1,24 +1,35 @@
-package org.openjfx; 
-
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.openjfx.model.MenuScore;
-import org.openjfx.model.Score;
+package org.openjfx;
 
 import javafx.application.Platform;
 import javafx.scene.control.Button;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.VBox;
-import static org.junit.jupiter.api.Assertions.*;
-import java.util.concurrent.CountDownLatch;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openjfx.model.MenuScore;
+import org.openjfx.model.Score;
+import org.testfx.framework.junit5.ApplicationTest;
 
-public class TestMenuScore {
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+// Étend ApplicationTest pour bénéficier des utilitaires de test JavaFX
+public class TestMenuScore extends ApplicationTest {
     private MenuScore menuScore;
     private Score mockScore;
 
+    // Initialise l'environnement JavaFX avant tous les tests
+    @BeforeAll
+    public static void initJfxRuntime() {
+        Platform.startup(() -> {});
+    }
+
     @BeforeEach
     public void setUp() {
-        // Initialize mock score (mocking the getAllHighScores method)
+        // Crée un mock de Score pour les tests
         mockScore = new Score() {
             @Override
             public int[] getAllHighScores() {
@@ -26,17 +37,9 @@ public class TestMenuScore {
             }
         };
 
-        // Use Platform.runLater to make sure JavaFX UI initialization happens in the application thread
-        CountDownLatch latch = new CountDownLatch(1);
-        Platform.runLater(() -> {
-            menuScore = new MenuScore(mockScore);  // Initialize the MenuScore in the JavaFX application thread
-            latch.countDown();  // Signal that initialization is complete
-        });
-        try {
-            latch.await();  // Wait until initialization is completed
-        } catch (InterruptedException e) {
-            throw new RuntimeException("Failed to initialize JavaFX components", e);
-        }
+        // Initialise MenuScore dans le thread JavaFX
+        Platform.runLater(() -> menuScore = new MenuScore(mockScore));
+        waitForFxEvents(); // Attend que les événements JavaFX soient traités
     }
 
     @Test
@@ -46,7 +49,7 @@ public class TestMenuScore {
             assertNotNull(scoreBox, "La VBox scoreBox ne doit pas être null.");
             assertFalse(scoreBox.getChildren().isEmpty(), "La VBox scoreBox doit contenir des éléments.");
         });
-        waitForRunLater();
+        waitForFxEvents();
     }
 
     @Test
@@ -56,28 +59,27 @@ public class TestMenuScore {
             assertNotNull(btnRetour, "Le bouton Retour ne doit pas être null.");
             assertEquals("Retour au menu", btnRetour.getText(), "Le texte du bouton Retour est incorrect.");
         });
-        waitForRunLater();
+        waitForFxEvents();
     }
 
     @Test
     void testHighScoresDisplay() {
         Platform.runLater(() -> {
             VBox scoreBox = menuScore.getScoreBox();
-            assertTrue(scoreBox.getChildren().stream().anyMatch(node ->
-                    node instanceof javafx.scene.control.ScrollPane),
-                "Le ScrollPane des scores doit exister.");
+            assertTrue(scoreBox.getChildren().stream().anyMatch(node -> node instanceof ScrollPane),
+                    "Le ScrollPane des scores doit exister.");
         });
-        waitForRunLater();
+        waitForFxEvents();
     }
 
     @Test
     void testMaxHighScoreCalculation() {
         Platform.runLater(() -> {
             int[] highScores = mockScore.getAllHighScores();
-            int expectedMaxScore = menuScore.MaxHighScore(highScores); // Utilise la méthode de `MenuScore`.
+            int expectedMaxScore = menuScore.MaxHighScore(highScores);
             assertEquals(50, expectedMaxScore, "Le score maximum calculé est incorrect.");
         });
-        waitForRunLater();
+        waitForFxEvents();
     }
 
     @Test
@@ -85,19 +87,21 @@ public class TestMenuScore {
         Platform.runLater(() -> {
             VBox scoreBox = menuScore.getScoreBox();
             assertTrue(scoreBox.getChildren().stream().anyMatch(node -> node instanceof ScrollPane),
-                "Le ScrollPane des scores doit exister.");
+                    "Le ScrollPane des scores doit exister.");
         });
-        waitForRunLater();
+        waitForFxEvents();
     }
 
-    private void waitForRunLater() {
-        // This function ensures that JavaFX runLater tasks are completed before proceeding.
+    // Méthode utilitaire pour attendre que les événements JavaFX soient traités
+    private void waitForFxEvents() {
         CountDownLatch latch = new CountDownLatch(1);
         Platform.runLater(latch::countDown);
         try {
-            latch.await();  // Wait until runLater task is complete
+            if (!latch.await(5, TimeUnit.SECONDS)) {
+                throw new AssertionError("Timeout en attendant les événements FX");
+            }
         } catch (InterruptedException e) {
-            throw new IllegalStateException("Error while waiting for runLater: " + e.getMessage());
+            throw new AssertionError("Interruption pendant l'attente des événements FX", e);
         }
     }
 }
