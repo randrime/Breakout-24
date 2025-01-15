@@ -34,6 +34,9 @@ import javafx.util.Duration;
 /**
  * Classe principale du jeu BreakOut
  */
+/**
+ * Classe principale du jeu BreakOut
+ */
 public class BreakOut extends Application {
 
     /** Largeur de la fenetre de jeu */
