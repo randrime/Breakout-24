@@ -27,7 +27,7 @@ test:
       - build
       - .gradle
 
-generate-javadoc:
+deploy:
   stage: deploy
   script:
     - gradle -p "breakout" javadoc
@@ -36,8 +36,4 @@ generate-javadoc:
   artifacts:
     paths:
       - javadoc
-
-deploy:
-  stage: deploy
-  script: echo "Define your deployment script!"
   environment: production
