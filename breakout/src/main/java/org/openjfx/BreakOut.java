@@ -9,6 +9,10 @@ import javafx.application.Application;
 import javafx.scene.*;
 import javafx.scene.canvas.*;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundImage;
+import javafx.scene.layout.BackgroundSize;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
@@ -133,12 +137,15 @@ public class BreakOut extends Application {
         StackPane gameContent = new StackPane();
         Canvas canvas = new Canvas(gameWidth, height);
         GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        // CODE POUR LA COLONNE D'INFO
         infoColonne.setPrefSize(width*0.15, height);
-        // infoColonne.getStylesheets().addAll("org/openjfx/style.css") ;
-        infoColonne.setStyle("fx-fx-background-color: lightgray; -fx-padding: 15;");
+        Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
+        BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, new BackgroundSize(100, 100, true, true, false, true));
+        Background bgMenu = new Background(bgImage);
+        infoColonne.setBackground(bgMenu);
 
-        // mainLayout.getChildren().addAll(infoColonne, canvas);
-
+        infoColonne.setStyle("-fx-padding: 15;");
 
         timeline = new Timeline(new KeyFrame(Duration.millis(10), e -> run(gc)));
         timeline.setCycleCount(Timeline.INDEFINITE);
@@ -196,11 +203,15 @@ public class BreakOut extends Application {
             ballYPos = this.level.getBall().ballMovementY(ballYPos, ballXPos, racketXPos, racketYPos) ;
             BricksView.drawBricks(gc, this.level.getBricks(), this.level.getBricksRows(), this.level.getBricksCols(), this.level.getCurrentLevel());
             this.level.updateBrick(ballXPos, ballYPos);
+            // CODE POUR LA COLONNE D'INFO
             infoColonne.getChildren().clear();
             ScoreView.drawScore(gc, this.level.getScore(), this.level.getCurrentLevel(), infoColonne);
             Label leveLabel = new Label("Niveau : "+level.getCurrentLevel()) ;
             Label dashLabel = new Label("Dash : "+level.getRaquette().getRacketDash()) ;
             Label stockball = new Label("Stock Ball : "  + this.level.getStockBall()) ;
+            leveLabel.setStyle("-fx-text-fill: #00FF00;");
+            dashLabel.setStyle("-fx-text-fill: #00FF00;");
+            stockball.setStyle("-fx-text-fill: #00FF00;");
             infoColonne.getChildren().addAll(leveLabel, dashLabel, stockball) ;
             if(isGameOver()){
                 GameOver();

@@ -5,8 +5,6 @@ import org.openjfx.model.Score;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 
 /**
  * Classe responsable de l'affichage du score sur l'écran de jeu
@@ -29,6 +27,8 @@ public class ScoreView {
     public static void drawScore(GraphicsContext gc, Score score, int level, VBox infoColonne) {
         Label highscoreLabel = new Label("Max Score : "+score.getHighScore(level)) ;
         Label scoreLabel = new Label("Score : " + score.getCurrentScore()) ;
+        highscoreLabel.setStyle("-fx-text-fill: #00FF00;");
+        scoreLabel.setStyle("-fx-text-fill: #00FF00;");
         infoColonne.getChildren().addAll(highscoreLabel,scoreLabel);
     }
 }
