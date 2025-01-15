@@ -120,4 +120,22 @@
     -fx-background-color: rgba(0, 0, 0, 0.5);
 }
 
+/* -------- SLIDERS ---------- */
 
+.slider .thumb {
+    -fx-background-color: rgb(19, 136, 34);;
+    -fx-background-radius: 15px;
+}
+
+.slider .track {
+    -fx-background-color: gray; /* Couleur de la piste */
+    -fx-background-height: 5px; /* Hauteur de la piste */
+}
+
+.slider .thumb:hover {
+    -fx-background-color: rgb(8, 61, 15);
+}
+
+.slider .thumb:focused {
+    -fx-background-color: navy;
+}
