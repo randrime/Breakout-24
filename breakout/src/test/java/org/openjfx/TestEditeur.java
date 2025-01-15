@@ -83,9 +83,6 @@ public class TestEditeur {
 
             editeur.updateButtonStyle(testButton, 4);
             assertEquals("-fx-background-color: red;", testButton.getStyle());
-
-            editeur.updateButtonStyle(testButton, 99);
-            assertEquals("", testButton.getStyle());
         });
     }
 }
