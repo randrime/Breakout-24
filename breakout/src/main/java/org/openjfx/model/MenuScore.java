@@ -34,6 +34,7 @@ public class MenuScore {
         Label titleLabel = new Label("Meilleurs scores"); // Correction : "Meilleurs scores" au pluriel
         titleLabel.setStyle("-fx-font-size: 50;");
         titleLabel.getStyleClass().add("titre-menu");
+        
 
         // -----------------------------TABLEAUX HIGHSCORES PAR NIVEAUX -------------------------------------------
 
@@ -71,6 +72,7 @@ public class MenuScore {
             
             
         }
+        
         //------------------------------------------------------------------------------------
 
 
@@ -113,6 +115,21 @@ public class MenuScore {
         scrollPane.setPrefViewportHeight(400);
         scrollPane.getStyleClass().add("score-scroll-pane");
 
+        // Ajuster la taille et le style du titre
+        titleLabel.setStyle("-fx-font-size: 60px; -fx-padding: 20px 0;");
+
+        // Ajuster la taille du GridPane
+        scoresGrid.setMaxWidth(600);
+        scoresGrid.setHgap(20); // Espacement horizontal entre les colonnes
+        scoresGrid.setVgap(10); // Espacement vertical entre les lignes
+
+        // Ajuster la taille du ScrollPane
+        scrollPane.setPrefViewportHeight(500);
+        scrollPane.setMaxWidth(620);
+
+        // Ajouter un padding au scoreBox
+        this.scoreBox.setPadding(new javafx.geometry.Insets(20, 0, 20, 0));
+
         // Création du bouton de retour
         this.btnRetour = new Button("Retour au menu");
         btnRetour.getStyleClass().add("arcade-button");
@@ -123,12 +140,13 @@ public class MenuScore {
         // Ajouter un background à la VBox       
         Image backgroundImage;
         try {
-           backgroundImage = new Image("\"https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg", true); // Le second paramètre tente de charger en arrière-plan.
+           backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg", true);
            BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null,
            new BackgroundSize(100, 100, true, true, false, true));
            scoreBox.setBackground(new Background(bgImage));
         } catch (Exception e) {
            System.out.println("Image d'arrière-plan introuvable : " + e.getMessage());
+           e.printStackTrace();
         }
 
     } 
