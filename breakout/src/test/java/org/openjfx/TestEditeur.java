@@ -1,9 +1,11 @@
 package org.openjfx;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
 
-import javafx.scene.control.Button;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 import javafx.application.Platform;
+import javafx.scene.control.Button;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -15,6 +17,11 @@ import java.io.IOException;
 public class TestEditeur {
     private EditeurNiveau editeur;
 
+    @BeforeAll
+    static void initJavaFX() {
+        JavaFXInitializer.init();
+    }
+
     @BeforeEach
     void setUp() {
         editeur = new EditeurNiveau();
@@ -22,7 +29,6 @@ public class TestEditeur {
 
     @Test
     void testSaveLevelFichier() {
-        // Simuler une grille avec différents types
         int[][] simulatedGrid = {
             {0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1},
             {1, 2, 3, 4, 0, 1, 2, 3, 4, 0, 1, 2},
@@ -31,18 +37,14 @@ public class TestEditeur {
             {4, 0, 1, 2, 3, 4, 0, 1, 2, 3, 4, 0}
         };
 
-        // Injecter la grille simulée dans l'éditeur
         for (int i = 0; i < simulatedGrid.length; i++) {
             for (int j = 0; j < simulatedGrid[i].length; j++) {
-                editeur.grid[i][j] = simulatedGrid[i][j]; // Set the values in the grid
+                editeur.grid[i][j] = simulatedGrid[i][j];
             }
         }
-        
 
-        // Sauvegarder la grille dans un fichier
         editeur.saveLevelFichier("niveaux20.txt");
 
-        // Vérifier le contenu du fichier
         File file = new File("niveaux20.txt");
         assertTrue(file.exists(), "Le fichier n'a pas été créé.");
 
@@ -59,50 +61,33 @@ public class TestEditeur {
             }
         } catch (IOException e) {
             fail("Erreur lors de la lecture du fichier : " + e.getMessage());
-        }
-        finally{
+        } finally {
             file.delete();
         }
     }
 
     @Test
     void testUpdateButtonStyle() {
-        // Create a latch to wait for JavaFX thread execution
-        final boolean[] testPassed = {true}; // seul facon pour pouvoir modifier une valeur dans le catch 
+        Button testButton = new Button();
 
-        // Run the JavaFX-dependent test logic on the JavaFX application thread
-        Platform.startup(() -> {
-            try {
-                Button testButton = new Button();
+        Platform.runLater(() -> {
+            editeur.updateButtonStyle(testButton, 0);
+            assertEquals("-fx-background-color: white;", testButton.getStyle());
 
-                // Test for each type and verify the button's style
-                editeur.updateButtonStyle(testButton, 0);
-                assertEquals("-fx-background-color: white;", testButton.getStyle());
+            editeur.updateButtonStyle(testButton, 1);
+            assertEquals("-fx-background-color: blue;", testButton.getStyle());
 
-                editeur.updateButtonStyle(testButton, 1);
-                assertEquals("-fx-background-color: blue;", testButton.getStyle());
+            editeur.updateButtonStyle(testButton, 2);
+            assertEquals("-fx-background-color: violet;", testButton.getStyle());
 
-                editeur.updateButtonStyle(testButton, 2);
-                assertEquals("-fx-background-color: violet;", testButton.getStyle());
+            editeur.updateButtonStyle(testButton, 3);
+            assertEquals("-fx-background-color: red;", testButton.getStyle());
 
-                editeur.updateButtonStyle(testButton, 3);
-                assertEquals("-fx-background-color: red;", testButton.getStyle());
+            editeur.updateButtonStyle(testButton, 4);
+            assertEquals("-fx-background-color: red;", testButton.getStyle());
 
-                editeur.updateButtonStyle(testButton, 4);
-                assertEquals("-fx-background-color: red;", testButton.getStyle());
-
-                // Test invalid type
-                editeur.updateButtonStyle(testButton, 99); // Invalid type
-                assertEquals("", testButton.getStyle());
-            } catch (AssertionError e) {
-                testPassed[0] = false; // Capture assertion failure
-                throw e;
-            } finally {
-                Platform.exit(); // Close the JavaFX runtime
-            }
+            editeur.updateButtonStyle(testButton, 99);
+            assertEquals("", testButton.getStyle());
         });
-
-        // Verify if the test passed
-        assertTrue(testPassed[0], "Test failed due to JavaFX initialization error.");
     }
 }
