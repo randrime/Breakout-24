@@ -1,5 +1,7 @@
 package org.openjfx.view;
 
+import org.openjfx.controller.BackgroundMusic;
+
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -38,7 +40,7 @@ public class gameOver extends VBox{
      * @param score Score du joueur
      * @param Menu Runnable pour retourner au menu
      */
-    public void showGameOver(int score, /*Runnable restart,*/ Runnable Menu){
+    public void showGameOver(BackgroundMusic bgMusic, int score, /*Runnable restart,*/ Runnable Menu){
         GOBox = new VBox(20);
         GOBox.setAlignment(Pos.CENTER);
         GOBox.getChildren().clear();
@@ -49,7 +51,10 @@ public class gameOver extends VBox{
         //restartButton = new Button("Restart");
         //restartButton.setOnAction(event -> restart.run());
         menuButton = new Button("Retour au menu");
-        menuButton.setOnAction(event -> Menu.run());
+        menuButton.setOnAction(event -> {
+            bgMusic.playSoundEffect("button");
+            Menu.run();
+        });
         getChildren().addAll(titleLabel,scoreText,/*restartButton,*/menuButton);
         Image backgroundImage = new Image("https://static.vecteezy.com/ti/vecteur-libre/p2/7233624-brique-noir-mur-texture-fond-brique-sombre-motif-bloc-pierre-structure-toile-de-fond-mur-brique-sombre-modele-realiste-abstrait-moderne-fond-d-ecran-conception-illustrationle-vectoriel.jpg");
         BackgroundImage bgImage = new BackgroundImage(backgroundImage, null, null, null, new BackgroundSize(100, 100, true, true, false, true));
