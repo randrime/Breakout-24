@@ -124,6 +124,7 @@ public class EditeurNiveau {
 
     /**
      * Sauvegarder le niveau dans un fichier
+     * @param file Nom du fichier
      */
     public void saveLevelFichier(String file) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) { // pour effacer tout le contenu ancien du fichier ou cree un nouveaux si il n'existe pas 
@@ -140,6 +141,12 @@ public class EditeurNiveau {
         }
     }
 
+    /**
+     * Setter pour la grille de l'éditeur de niveaux
+     * @param i Ligne
+     * @param j Colonne
+     * @param g Valeur
+     */
     public void setGrid(int i, int j, int g){
         this.grid[i][j] = g;
     }
