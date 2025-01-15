@@ -16,6 +16,8 @@ public class Bricks {
         this.brickWidth = 80 ;
         this.brickHeight = 20 ;
         this.resistance = resistance;
+        this.isBonusBall = false;
+        this.isBonusVitesseTaille = false;
     }
 
     // ---------- GETTER ----------
@@ -31,6 +33,7 @@ public class Bricks {
     public void setExist(boolean b){ this.exist=b;}
     public void setBonusBall(boolean b){ this.isBonusBall=b;}
     public void setBonusVitesseTaille(boolean b){ this.isBonusVitesseTaille=b;}
+    public void setColor(Color color) {this.color = color;}
 
     // ---------- COLLISION BALLE/BRIQUE ----------
     public void updateBrick(Level lvl){
@@ -53,4 +56,5 @@ public class Bricks {
             }
         }
     }  
+
 }
