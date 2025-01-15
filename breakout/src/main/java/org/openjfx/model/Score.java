@@ -134,5 +134,13 @@ public class Score {
     public int[] getAllHighScores() {
         return Arrays.copyOf(highScore, highScore.length); // Renvoie une copie du tableau pour éviter des modifications extérieures
     }
+
+    public void setAllHighScores(int[] highScores) {
+        if (highScores == null) {
+            throw new IllegalArgumentException("High scores array cannot be null.");
+        }
+        this.highScore = highScores;
+    }
+    
     
 }
